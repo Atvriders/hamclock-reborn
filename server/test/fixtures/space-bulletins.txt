@@ -1,0 +1,251 @@
+Space Weather Message Code: ALTXMF
+Serial Number: 543
+Issue Time: 2026 Oct 10 1509 UTC
+ALERT: X-Ray Flux exceeded M5 
+Threshold Reached: 2026 Oct 10 1507 UTC
+Noaa Scale: R2 - Moderate
+Comment: 
+NOAA Scale: R2 - Moderate
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: SUMXM5
+Serial Number: 328
+Issue Time: 2026 Oct 10 1527 UTC
+SUMMARY: X-ray Event exceeded M5 
+Begin Time: 2026 Oct 10 1458 UTC
+Maximum Time: 2026 Oct 10 1510 UTC
+End Time: 2026 Oct 10 1520 UTC
+Xray Class: M6.4
+Optical Class: 
+Location: N08W50
+Noaa Scale: R2 - Moderate
+Comment: 
+NOAA Scale: R2 - Moderate
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: SUMX01
+Serial Number: 220
+Issue Time: 2026 Jul 04 2116 UTC
+SUMMARY: X-ray Event exceeded X1 
+Begin Time: 2026 Jul 04 2029 UTC
+Maximum Time: 2026 Jul 04 2041 UTC
+End Time: 2026 Jul 04 2047 UTC
+Xray Class: X1.3
+Optical Class: 
+Location: N15W75
+Noaa Scale: R3 - Strong
+Comment: 
+NOAA Scale: R3 - Strong
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: SUM10R
+Serial Number: 930
+Issue Time: 2026 Oct 19 0909 UTC
+SUMMARY: 10cm Radio Burst 
+Begin Time: 2026 Oct 19 0858 UTC
+Maximum Time: 2026 Oct 19 0859 UTC
+End Time: 2026 Oct 19 0859 UTC
+Peak Flux: 430 sfu
+Duration: 1 minutes
+Latest Penticton Noon Flux: 137 sfu
+Comment:
+====
+Space Weather Message Code: WARSUD
+Serial Number: 259
+Issue Time: 2026 Oct 10 1445 UTC
+WARNING: Geomagnetic Sudden Impulse expected 
+Valid From: 2026 Oct 10 1510 UTC
+Valid To: 2026 Oct 10 1550 UTC
+Ip Shock: 2026-10-10 14:43
+Comment:
+====
+Space Weather Message Code: SUMSUD
+Serial Number: 303
+Issue Time: 2026 Oct 10 1524 UTC
+SUMMARY: Geomagnetic Sudden Impulse 
+Observed: 2026 Oct 10 1516 UTC
+Deviation: 56 nT
+Station: NGK
+Comment:
+====
+Space Weather Message Code: WARK06
+Serial Number: 673
+Issue Time: 2026 Oct 31 1908 UTC
+WARNING: Geomagnetic K-index of 6 expected 
+Valid From: 2026 Oct 31 1908 UTC
+Valid To: 2026 Oct 31 2359 UTC
+Warning Conditions: Onset
+Noaa Scale: G2 - Moderate
+Comment: 
+NOAA Scale: G2 - Moderate
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: ALTK06
+Serial Number: 729
+Issue Time: 2026 Oct 31 1914 UTC
+ALERT: Geomagnetic K-index of 6 
+Threshold Reached: 2026 Oct 31 1914 UTC
+Synoptic Period: 1800-2100
+Active Warning: YES
+Noaa Scale: G2 - Moderate
+Comment: 
+NOAA Scale: G2 - Moderate
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: WARK07
+Serial Number: 153
+Issue Time: 2026 Oct 10 1742 UTC
+WARNING: Geomagnetic K-index of 7 or greater expected 
+Valid From: 2026 Oct 10 1742 UTC
+Valid To: 2026 Oct 10 2359 UTC
+Warning Conditions: Onset
+Noaa Scale: G3 - Greater
+Comment: 
+NOAA Scale: G3 - Greater
+====
+Space Weather Message Code: ALTK07
+Serial Number: 220
+Issue Time: 2026 Oct 10 1927 UTC
+ALERT: Geomagnetic K-index of 7 
+Threshold Reached: 2026 Oct 10 1926 UTC
+Synoptic Period: 1800-2100
+Active Warning: YES
+Noaa Scale: G3 - Strong
+Comment: 
+NOAA Scale: G3 - Strong
+====
+Space Weather Message Code: ALTK08
+Serial Number: 59
+Issue Time: 2026 Jan 21 0008 UTC
+ALERT: Geomagnetic K-index of 8, 9-
+Synoptic Period: 2100-2400 UTC
+Active Warning: Yes
+NOAA Scale: G4 - Severe
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: ALTK09
+Serial Number: 8
+Issue Time: 2024 May 11 1139 UTC
+ALERT: Geomagnetic K-index of 9o
+Synoptic Period: 0900-1200 UTC
+Active Warning: Yes
+NOAA Scale: G5 - Extreme
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: WATA30
+Serial Number: 286
+Issue Time: 2026 Oct 11 1702 UTC
+CANCEL WATCH: Geomagnetic Storm Category G2 Predicted 
+Cancel Serial Number: 285
+Original Issue Time: 2026 Oct 09 1636 UTC
+Cancelled Level Predicted:
+Oct 11  : None (Below G1)  
+Conditions no longer warrant a G2 Watch.
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: WATA50
+Serial Number: 100
+Issue Time: 2026 Jun 08 2117 UTC
+CANCELLED WATCH: Geomagnetic Storm Category G3 Predicted 
+Cancel Serial Number: 99
+Original Issued Time: 2026 Jun 06 2211 UTC
+Due to current conditions no longer reflecting CME influence, the G3 Watch for 08 Jun and the G2 Watch for 09 Jun are cancelled.
+Due to current conditions no longer reflecting CME influence, the G3 Watch for 08 Jun and the G2 Watch for 09 Jun are cancelled.
+====
+Space Weather Message Code: WATA99
+Serial Number: 13
+Issue Time: 2026 Jan 19 1203 UTC
+WATCH: Geomagnetic Storm Category G4 or Greater Predicted
+Highest Storm Level Predicted by Day:
+Jan 20:  G4 (Severe)   Jan 21:  G1 (Minor)   Jan 22:  None (Below G1)
+THIS SUPERSEDES ANY/ALL PRIOR WATCHES IN EFFECT
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: ALTPC0
+Serial Number: 58
+Issue Time: 2026 Sep 05 1556 UTC
+ALERT: Proton Event 100MeV Integral Flux exceeded 1pfu 
+Begin Time: 2026 Sep 05 1552 UTC
+Comment:
+====
+Space Weather Message Code: SUMPC0
+Serial Number: 41
+Issue Time: 2026 Sep 05 2341 UTC
+SUMMARY: Proton Event 100MeV Integral Flux exceeded 1pfu 
+Begin Time: 2026 Sep 05 1545 UTC
+Maximum Time: 2026 Sep 05 1550 UTC
+End Time: 2026 Sep 05 1615 UTC
+Maximum 100MeV Flux: 1 pfu
+Comment:
+====
+Space Weather Message Code: WARPC0
+Serial Number: 124
+Issue Time: 2026 Sep 05 2339 UTC
+CANCEL WARNING: Proton 100MeV Integral Flux above 1pfu expected 
+Cancel Serial Number: 123
+Original Issue Time: 2026 Sep 05 1555 UTC
+Conditions for this Warning are no longer present.
+====
+Space Weather Message Code: ALTPX1
+Serial Number: 368
+Issue Time: 2026 Sep 05 1633 UTC
+ALERT: Proton Event 10meV Integral Flux exceeded 10pfu 
+Begin Time: 2026 Sep 05 1615 UTC
+Noaa Scale: S1 - Minor
+Comment: 
+NOAA Scale: S1 - Minor
+====
+Space Weather Message Code: WARPX1
+Serial Number: 632
+Issue Time: 2026 Sep 05 2358 UTC
+EXTENDED WARNING: Proton 10MeV Integral Flux above 10pfu expected
+Extension to Serial Number: 631
+Valid From: 2026 Sep 05 1620 UTC
+Now Valid Until: 2026 Sep 06 1200 UTC
+Warning Condition: Persistence
+NOAA Scale: S1 - Minor
+====
+Space Weather Message Code: SUMPX1
+Serial Number: 134
+Issue Time: 2026 Sep 06 1155 UTC
+SUMMARY: Proton Event 10MeV Integral Flux exceeded 10pfu 
+Begin Time: 2026 Sep 05 1615 UTC
+Maximum Time: 2026 Sep 05 1645 UTC
+End Time: 2026 Sep 05 2135 UTC
+Maximum 10MeV Flux: 18 pfu
+Noaa Scale: S1 - Minor
+Comment: 
+NOAA Scale: S1 - Minor
+====
+Space Weather Message Code: ALTPX4
+Serial Number: 2
+Issue Time: 2026 Jan 19 1819 UTC
+ALERT: Proton Event 10MeV Integral Flux exceeded 10000pfu
+Begin Time: 2026 Jan 19 1810 UTC
+NOAA Scale: S4 - Severe
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: SUMPX2
+Serial Number: 59
+Issue Time: 2026 Jan 21 0155 UTC
+SUMMARY: Proton Event 10MeV Integral Flux exceeded 100pfu
+Begin Time: 2026 Jan 19 0440 UTC
+Maximum Time: 2026 Jan 19 1915 UTC
+End Time: 2026 Jan 20 1335 UTC
+Maximum 10MeV Flux: 37000 pfu
+NOAA Scale: S4 - Severe
+www.swpc.noaa.gov/noaa-scales-explanation
+====
+Space Weather Message Code: ALTPAV
+ Serial Number:         8649
+ Issue Time: 2019 Nov 18  2211 UT
+ 
+ ATTENTION: Satellite Data Available 
+ 
+ Comment:
+ GOES satellite data are now available for estimating 
+ radiation levels at flight altitudes.  
+ 
+ More information at
+ http://www.faa.gov/data_research/research/med_humanfacs/
+ aeromedical/radiobiology/

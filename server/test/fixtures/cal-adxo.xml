@@ -1,0 +1,186 @@
+<?xml version="1.0" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+ >
+
+<channel>
+<title>ADXO</title>
+<atom:link href="http://www.ng3k.com/adxo.xml" rel="self" type="application/rss+xml" />
+<description>RSS feed of ADXO listed DX announcements</description>
+<link>http://www.ng3k.com/Misc/adxo.html</link>
+<docs>http://blogs.law.harvard.edu/tech/rss</docs>
+<copyright>Copyright 1996-2024, Bill Feidt</copyright>
+
+
+<item>
+<title>Uganda: Nov 8-Dec 29, 2026 -- 5X7W -- QSL via: LoTW</title>
+<description>
+Nov 8-Dec 29, 2026 --
+Uganda --
+5X7W --
+QSL: LoTW --
+Source: TDDX (Oct 26, 2026) --
+By SM0HPL; also using 5X1Q when running QRP; 80-10m; slow CW FT8 FT4; QRV for CQWW DX CW; QSL via M0OXO or Club Log OQRS
+</description>
+<link>https://www.qrz.com/db/5X7W</link>
+</item>
+
+
+<item>
+<title>Falkland Is: Nov 26, 2026-Jan 6, 2027 -- VP8TAB -- QSL via: VP8TAB</title>
+<description>
+Nov 26, 2026-Jan 6, 2027 --
+Falkland Is --
+VP8TAB --
+QSL: VP8TAB --
+Source: 425DXN (Nov 26, 2026) --
+By MW0DST; 40-10m; SSB FT8; QSL via MS7DST
+</description>
+<link>https://www.qrz.com/db/VP8TAA</link>
+</item>
+
+
+<item>
+<title>Sierra Leone: Dec 8-22, 2026 -- 9L1BXU -- QSL via: G7BXU</title>
+<description>
+Dec 8-22, 2026 --
+Sierra Leone --
+9L1BXU --
+QSL: G7BXU --
+Source: TDDX (Dec 7, 2026) --
+By G7BXU fm Freetown; HF; 100w; G5RV
+</description>
+<link>https://www.qrz.com/db/9L1BXU</link>
+</item>
+
+
+<item>
+<title>Sri Lanka: Dec 17-26, 2026 -- 4S6 -- QSL via: OE3GEA (B/d)</title>
+<description>
+Dec 17-26, 2026 --
+Sri Lanka --
+4S6 --
+QSL: OE3GEA (B/d) --
+Source: MM0NDX (Dec 8, 2026) --
+By OE3GEA as TBA; HF; CW; 100w; dipole
+</description>
+<link>http://www.ng3k.com/Misc/adxo.html</link>
+</item>
+
+
+<item>
+<title>Canary Is: Dec 22, 2026-Jan 3, 2027 -- EA8 -- QSL via: QSL World</title>
+<description>
+Dec 22, 2026-Jan 3, 2027 --
+Canary Is --
+EA8 --
+QSL: QSL World --
+Source: TDDX (Dec 10, 2026) --
+By M9WHU as EA8/M9WHU fm Caleta de Fuste, Fuerteventura I; HF; SSB + digital
+</description>
+<link>https://www.qrz.com/db/M9WHU?aliasFrom=EA8/M9WHU</link>
+</item>
+
+
+<item>
+<title>Seychelles: Dec 28, 2026-Jan 8, 2027 -- S79 -- QSL via: LoTW</title>
+<description>
+Dec 28, 2026-Jan 8, 2027 --
+Seychelles --
+S79 --
+QSL: LoTW --
+Source: MM0NDX (Dec 4, 2026) --
+By OK2ZA OK6DJ as S79/OL1T; 160-10m; CW SSB + digital; QSL via Club Log OQRS or OK6DJ (B/d)
+</description>
+<link>http://www.ng3k.com/Misc/adxo.html</link>
+</item>
+
+
+<item>
+<title>Minami Torishima: Jan 6-31, 2027 -- JD1 -- QSL via: JD8NQJ Buro</title>
+<description>
+Jan 6-31, 2027 --
+Minami Torishima --
+JD1 --
+QSL: JD8NQJ Buro --
+Source: TDDX (Dec 7, 2026) --
+By JD8NQJ as JG8NQJ/JD1; HF; mainly CW; 50W; spare time operation; QSL via JA8CJY direct w/ SAE + USD; operation to continue for 3 months
+</description>
+<link>https://www.qrz.com/db/JG8NQJ?aliasFrom=JG8NQJ/JD1</link>
+</item>
+
+
+<item>
+<title>Palau: Jan 7-10, 2027 -- JD1 -- QSL via: LoTW</title>
+<description>
+Jan 7-10, 2027 --
+Palau --
+JD1 --
+QSL: LoTW --
+Source: TDDX (Dec 14, 2026) --
+By JI1IZS as JD1/JI1IZS fm Chichijima (IOTA AS-031); 40-15m; CW SSB FT8; POTA and WWFF activations; QSL via Club Log OQRS
+</description>
+<link>https://www.qrz.com/db/JI1IZS?aliasFrom=JD1/JI1IZS</link>
+</item>
+
+
+<item>
+<title>Palau: Jan 7-14, 2027 -- T8 -- QSL via: LoTW</title>
+<description>
+Jan 7-14, 2027 --
+Palau --
+T8 --
+QSL: LoTW --
+Source: TDDX (Dec 7, 2026) --
+By HL1BRU as T88RU, also JA6EGL (T88SM) and JA6KYU (T88HS); 160-6m; CW SSB FT8; 500w; wires; LoTW upload after 6 months; QSL via Club Log OQRS
+</description>
+<link>http://www.ng3k.com/Misc/adxo.html</link>
+</item>
+
+
+<item>
+<title>Cocos Keeling: Jan 19-22, 2027 -- VK9 -- QSL via: OE3GEA (B/d)</title>
+<description>
+Jan 19-22, 2027 --
+Cocos Keeling --
+VK9 --
+QSL: OE3GEA (B/d) --
+Source: MM0NDX (Dec 8, 2026) --
+By OE3GEA as VK9/OE3GEA fm IOTA OC-003; HF; CW; 100w; dipole
+</description>
+<link>https://www.qrz.com/db/VK9/OE3GEA</link>
+</item>
+
+
+<item>
+<title>Peter I: Feb 1-28, 2027 -- 3Y0L -- QSL via: LoTW</title>
+<description>
+Feb 1-28, 2027 --
+Peter I --
+3Y0L --
+QSL: LoTW --
+Source: MM0NDX (Apr 9, 2026) --
+By 12 ops for 2 weeks during February
+</description>
+<link>https://3y0l.com/</link>
+</item>
+
+
+<item>
+<title>Somalia: Feb 15-27, 2027 -- 6O6X -- QSL via: TBA</title>
+<description>
+Feb 15-27, 2027 --
+Somalia --
+6O6X --
+QSL: TBA --
+Source: MM0NDX (Jul 2, 2026) --
+By ops fm Berbera (LK20mk); 160-6m; EME and QO-100
+</description>
+<link>https://www.dx-adventure.com/en/home-eng/</link>
+</item>
+
+
+</channel>
+</rss>

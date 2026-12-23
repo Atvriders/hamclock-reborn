@@ -31,6 +31,9 @@ services:
       # It also holds ip-salt, the per-install random salt used to hash
       # submitter IPs. Losing that silently re-anonymises every future report
       # under different hashes, so repeat submissions stop correlating.
+      #
+      # And /app/data/cache: the last good answer of every data source, so that
+      # an update doesn't begin with an empty screen. That part may be deleted.
       - hamclock-telemetry:/app/data
     networks:
       - hamclock

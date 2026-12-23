@@ -1,0 +1,32 @@
+.vhf { container-type: inline-size; }
+.vhf-in { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.vhf-lines { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.vhf-lines li { flex: 1 1 1.04rem; min-height: 0; max-height: 1.6rem; display: flex; }
+.vhf-lines li[data-told] { flex: 2.6 1 3.2rem; max-height: 4rem; }
+.vhf-in[data-curve] .vhf-lines { flex: none; }
+.vhf-in[data-curve] .vhf-lines li { flex: none; min-height: 1.32rem; }
+.vhf-line { flex: 1; min-width: 0; display: grid; grid-template-columns: 0.62rem 4.6rem auto minmax(0, 1fr); column-gap: 0.5rem; align-items: center; align-content: center; white-space: nowrap; }
+.vhf-line b { font: 560 0.9rem/1.1 var(--display); }
+.vhf-state { font-size: 0.8rem; line-height: 1.15; color: var(--ink-2); min-width: 3.4rem; }
+.vhf-state[data-open] { color: var(--open-4); font-weight: 600; }
+.vhf-proof { font-size: 0.8rem; line-height: 1.15; color: var(--ink-2); text-align: right; overflow: hidden; text-overflow: ellipsis; }
+.vhf-line p { grid-column: 2 / -1; font-size: 0.79rem; line-height: 1.28; color: var(--ink-2); white-space: normal; padding: 0.1rem 0 0.2rem; }
+button.vhf-line:hover { background: var(--raised); }
+
+.vhf-curve { flex: 1 1 4rem; min-height: 0; display: flex; flex-direction: column; }
+.vhf-curve h3 { font: 520 0.84rem/1.3 var(--display); color: var(--ink-2); }
+.vhf-curve .chart { min-height: 2.6rem; }
+
+.vhf-in[data-big] { flex: none; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.6rem; }
+.vhf-in[data-big] .vhf-lines li { flex: none; max-height: none; padding: 0.3rem 0; }
+.vhf-in[data-big] .vhf-lines li + li { border-top: 1px solid var(--line); }
+.vhf-in[data-big] .vhf-line { grid-template-columns: 0.62rem auto auto minmax(0, 1fr); }
+.vhf-in[data-big] .vhf-line b { font-size: 1rem; }
+.vhf-in[data-big] .vhf-line small { justify-self: end; font-size: 0.76rem; color: var(--ink-3); }
+.vhf-in[data-big] .vhf-line p { font-size: 0.84rem; line-height: 1.35; }
+.vhf-charts { display: flex; flex-direction: column; gap: 0.6rem; min-height: 0; }
+.vhf .table .vhf-place { text-align: left; color: var(--ink-2); }
+@container (max-width: 40rem) {
+  .vhf-in[data-big] { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .vhf-in[data-big] .vhf-curve { flex: none; height: 9rem; }
+}

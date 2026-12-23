@@ -1,0 +1,30 @@
+.outlook-in { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.outlook-best { flex: none; font-size: 0.84rem; line-height: 1.3; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.outlook-best b { font: 620 1.02rem/1.2 var(--display); color: var(--ink); }
+
+/* Names in a narrow column at the left, two charts on the same days at the right */
+.outlook-plot { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); grid-template-rows: minmax(0, 4fr) minmax(0, 7fr); row-gap: 0.15rem; }
+.outlook-name { font: 520 0.8rem/1.1 var(--display); color: var(--ink-2); align-self: center; }
+.outlook-plot .outlook-name:last-of-type { padding-bottom: 1.1rem; }
+.outlook-back { position: absolute; left: 2.1rem; right: 0; top: 0; bottom: 1.15rem; }
+.outlook-back i, .outlook-back b { position: absolute; top: 0; bottom: 0; }
+.outlook-back i { background: var(--raised); opacity: 0.8; }
+.outlook-back b { background: color-mix(in srgb, var(--open-2) 34%, transparent); border-top: 2px solid var(--open-4); }
+.outlook-kp { container-type: size; position: relative; min-height: 0; border-bottom: 1px solid var(--line-2); }
+.outlook-kp span { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 1px; }
+.outlook-kp i { flex: none; border-radius: 2px 2px 0 0; background: var(--open-3); }
+.outlook-kp em { font: 600 0.72rem/1 var(--display); color: var(--ink); text-align: center; }
+/* Too low for a number on top of a bar */
+@container (max-height: 1.75rem) { .outlook-kp em { display: none; } }
+.outlook-kp span[data-tone='watch'] i { background: var(--gold); }
+.outlook-kp span[data-tone='bad'] i { background: var(--coral); }
+.outlook-plot .chart { min-height: 0; position: relative; }
+
+.outlook-tables { flex: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); overflow: visible; }
+.large .outlook-in { min-height: 15rem; }
+.outlook-tables .table { align-self: start; }
+.outlook-tables tr[data-weekend] > * { background: color-mix(in srgb, var(--raised) 60%, transparent); }
+.outlook-tables tr[data-best] > th { color: var(--open-4); font-weight: 600; }
+.outlook-tables th:first-child { padding-left: 0.4rem; text-align: left; }
+.outlook-tables td[data-tone='watch'] { color: var(--gold); font-weight: 600; }
+.outlook-tables td[data-tone='bad'] { color: var(--coral); font-weight: 600; }

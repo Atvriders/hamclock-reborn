@@ -1,39 +1,69 @@
-/* Operator's Bench — design tokens
- * Warm dark slate + single phosphor-amber accent.
- * All tokens live on :root so they cascade everywhere.
- */
+/* Every colour on the screen comes from here; the canvases read the same names.
+   Contrast on --panel: ink 14, ink-2 9, ink-3 5.8, all accents above 6. */
 :root {
-  /* -------- Color tokens — warm slate + single phosphor amber -------- */
-  --ob-bg:            #1A1714;   /* warm anthracite, not pure black */
-  --ob-panel:         #252220;   /* brushed-aluminum mid-tone */
-  --ob-panel-recess:  #34302C;   /* recessed inset (display wells) */
-  --ob-fg:            #E8E2D6;   /* bone white, screen-print ink */
-  --ob-muted:         #8A8378;   /* etched legend gray */
-  --ob-amber:         #C6A24A;   /* THE accent — Nixie/Burroughs amber, used SPARINGLY */
-  --ob-good:          #4FB3D9;   /* instrument blue, CVD-safe */
-  --ob-fair:          #E89B3C;   /* warning amber, distinct from --ob-amber */
-  --ob-poor:          #D85E7A;   /* magenta — never red/green pair */
-  --ob-grid-line:     rgba(46,42,38,0.08);  /* engraved 8-unit grid */
-  --ob-chamfer-hi:    rgba(255,255,255,0.04);
-  --ob-chamfer-lo:    rgba(0,0,0,0.35);
+  color-scheme: dark;
+  --ground: #08171a;
+  --panel: #0f2327;
+  --panel-soft: rgb(15 35 39 / 0.93);
+  --raised: #193135;
+  --line: #2a4346;
+  --line-2: #435e60;
+  --ink: #edf2ed;
+  --ink-2: #b5c5c2;
+  --ink-3: #899f9e;
 
-  /* -------- Typography scale — fluid clamp() for 1366→3440 viewports -------- */
-  --ob-text-xs:   clamp(13px, 0.85vw, 16px);   /* small caption only */
-  --ob-text-sm:   clamp(14px, 0.95vw, 17px);   /* secondary label */
-  --ob-text-base: clamp(16px, 1.05vw, 19px);   /* body floor */
-  --ob-text-md:   clamp(18px, 1.2vw, 22px);    /* data row default */
-  --ob-text-lg:   clamp(22px, 1.5vw, 28px);    /* panel header */
-  --ob-text-xl:   clamp(28px, 2.0vw, 40px);    /* hero readout */
-  --ob-text-2xl:  clamp(40px, 3.2vw, 64px);    /* callsign / UTC seconds */
-  --ob-text-3xl:  clamp(56px, 4.5vw, 92px);    /* nothing should be bigger than this */
+  /* how open a band is: one hue, darker to lighter */
+  --open-1: #28584f;
+  --open-2: #2f8571;
+  --open-3: #4bba9a;
+  --open-4: #90f8ce;
+  --on-open: #06211b;
+  --ring: rgb(8 23 26 / 0.55);  /* around a dot, to lift it off its ground */
 
-  /* -------- Spacing scale -------- */
-  --ob-space-1:   4px;
-  --ob-space-2:   8px;
-  --ob-space-3:   12px;
-  --ob-space-4:   16px;
-  --ob-space-5:   24px;
-  --ob-space-6:   32px;
-  --ob-space-7:   48px;
-  --ob-space-8:   64px;
+  --gold: #eac55c;   /* sun, greyline, the time you're looking at */
+  --coral: #fc8075;  /* trouble */
+  --sky: #87c5f6;    /* moon and satellites */
+
+  --sea-day: #1d4259;
+  --sea-night: #07141d;
+  --land-day: #5c6d6b;
+  --coast: #93aaa8;
+  --lights: #ffd38a;
+  --aurora: #7dfab0;
+
+  --display: 'Saira Variable', 'Arial Narrow', sans-serif;
+  --text: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', sans-serif;
+  --radius: 0.5rem;
+  --gap: 0.625rem;
+}
+
+:root[data-theme='day'] {
+  color-scheme: light;
+  --ground: #dfe7e3;
+  --panel: #f6f8f5;
+  --panel-soft: rgb(246 248 245 / 0.94);
+  --raised: #e6ece8;
+  --line: #c6d2cd;
+  --line-2: #93a6a1;
+  --ink: #10262a;
+  --ink-2: #3a5255;
+  --ink-3: #566c6d;
+
+  --open-1: #b9dccf;
+  --open-2: #79bfa6;
+  --open-3: #2f8d72;
+  --open-4: #0c5b46;
+  --on-open: #ffffff;
+  --ring: rgb(246 248 245 / 0.6);
+
+  --gold: #8a5f00;
+  --coral: #b3261e;
+  --sky: #1f669c;
+
+  --sea-day: #c3d9de;
+  --sea-night: #7f9ba6;
+  --land-day: #f1f2e8;
+  --coast: #6c8783;
+  --lights: #7a5200;
+  --aurora: #0f8a4a;
 }

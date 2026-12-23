@@ -1,0 +1,22 @@
+{
+  "note": "Regions of the world as a DXer thinks of them. Boxes are [latMin, latMax, lonMin, lonMax], first match in list order wins; anything unmatched goes to the nearest anchor. Used by the server (reception by region) and the client (planner, map, brief). Keep ids stable: they are stored in users' settings.",
+  "regions": [
+    { "id": "car", "name": "Caribbean & Central America", "short": "Caribbean", "anchor": [18, -76], "boxes": [[7.5, 25, -92, -58], [7.5, 22, -118, -92]] },
+    { "id": "nae", "name": "Eastern North America", "short": "East NA", "anchor": [41, -75], "boxes": [[25, 78, -82, -50], [59, 84, -82, -40]] },
+    { "id": "nac", "name": "Central North America", "short": "Central NA", "anchor": [40, -94], "boxes": [[22, 78, -104, -82]] },
+    { "id": "naw", "name": "Western North America", "short": "West NA", "anchor": [38, -120], "boxes": [[22, 78, -170, -104], [50, 60, -180, -170]] },
+    { "id": "sa", "name": "South America", "short": "S. America", "anchor": [-23, -49], "boxes": [[-60, 13, -96, -30]] },
+    { "id": "euw", "name": "Western Europe", "short": "W. Europe", "anchor": [49, 4], "boxes": [[37.4, 72, -32, 15], [35, 40, -40, -32], [36, 37.4, -32, -1], [36.4, 37.4, 12.2, 15.7], [35.7, 36.4, 14, 14.7]] },
+    { "id": "eue", "name": "Eastern Europe", "short": "E. Europe", "anchor": [52, 27], "boxes": [[36.5, 72, 15, 60], [34, 36.5, 19, 34.9]] },
+    { "id": "me", "name": "Middle East", "short": "Mid East", "anchor": [27, 48], "boxes": [[11, 42, 34, 62]] },
+    { "id": "afn", "name": "North & West Africa", "short": "N. Africa", "anchor": [16, -4], "boxes": [[3, 38, -32, 34]] },
+    { "id": "afs", "name": "Southern & East Africa", "short": "S. Africa", "anchor": [-25, 28], "boxes": [[-45, 11, -20, 62]] },
+    { "id": "ins", "name": "India & South Asia", "short": "S. Asia", "anchor": [19, 77], "boxes": [[-10, 37, 62, 92]] },
+    { "id": "sea", "name": "Southeast Asia", "short": "SE Asia", "anchor": [8, 108], "boxes": [[-11, 23, 92, 130]] },
+    { "id": "jas", "name": "Japan & East Asia", "short": "Japan", "anchor": [36, 138], "boxes": [[23, 50, 105, 150]] },
+    { "id": "cas", "name": "Siberia & Central Asia", "short": "Siberia", "anchor": [55, 85], "boxes": [[37, 80, 60, 180], [60, 80, -180, -170]] },
+    { "id": "aus", "name": "Australia", "short": "Australia", "anchor": [-33, 147], "boxes": [[-46, -10, 110, 156], [-10, -5, 130, 156]] },
+    { "id": "nzp", "name": "New Zealand & South Pacific", "short": "New Zealand", "anchor": [-40, 175], "boxes": [[-65, -5, 156, 180], [-65, -5, -180, -100]] },
+    { "id": "pac", "name": "Hawaii & Pacific", "short": "Pacific", "anchor": [20, -157], "boxes": [[-5, 35, 130, 180], [-5, 35, -180, -118]] }
+  ]
+}

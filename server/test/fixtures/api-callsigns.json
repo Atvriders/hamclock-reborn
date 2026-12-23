@@ -1,0 +1,77 @@
+{
+ "note": "Real answers of callook.info and HamDB for the ARRL headquarters club station and for calls they do not know; personal details removed.",
+ "callook": {
+  "status": "VALID",
+  "type": "CLUB",
+  "current": {
+   "callsign": "W1AW",
+   "operClass": ""
+  },
+  "name": "ARRL HQ OPERATORS CLUB",
+  "address": {
+   "line1": "",
+   "line2": "NEWINGTON, CT 06111",
+   "attn": ""
+  },
+  "location": {
+   "latitude": "41.714707",
+   "longitude": "-72.728411",
+   "gridsquare": "FN31pr"
+  }
+ },
+ "callookUnknown": {
+  "status": "INVALID"
+ },
+ "hamdb": {
+  "hamdb": {
+   "version": "1",
+   "callsign": {
+    "call": "W1AW",
+    "class": "",
+    "expires": "02/26/2031",
+    "status": "A",
+    "grid": "FN31pr",
+    "lat": "41.7146626",
+    "lon": "-72.7284655",
+    "fname": "",
+    "mi": "",
+    "name": "ARRL HQ OPERATORS CLUB",
+    "suffix": "",
+    "addr1": "",
+    "addr2": "NEWINGTON",
+    "state": "CT",
+    "zip": "06111",
+    "country": "United States"
+   },
+   "messages": {
+    "status": "OK"
+   }
+  }
+ },
+ "hamdbUnknown": {
+  "hamdb": {
+   "version": "1",
+   "callsign": {
+    "call": "NOT_FOUND",
+    "class": "NOT_FOUND",
+    "expires": "NOT_FOUND",
+    "status": "NOT_FOUND",
+    "grid": "NOT_FOUND",
+    "lat": "NOT_FOUND",
+    "lon": "NOT_FOUND",
+    "fname": "NOT_FOUND",
+    "mi": "NOT_FOUND",
+    "name": "NOT_FOUND",
+    "suffix": "NOT_FOUND",
+    "addr1": "NOT_FOUND",
+    "addr2": "NOT_FOUND",
+    "state": "NOT_FOUND",
+    "zip": "NOT_FOUND",
+    "country": "NOT_FOUND"
+   },
+   "messages": {
+    "status": "NOT_FOUND"
+   }
+  }
+ }
+}

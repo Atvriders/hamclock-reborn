@@ -1,0 +1,36 @@
+.sun { container-type: size; }
+.sun-in { flex: 1; min-height: 0; display: flex; align-items: stretch; gap: 0.8rem; }
+/* The disc leaves the row of buttons beside it its full width */
+.sun-disc { position: relative; flex: none; align-self: center; height: min(100cqh, 100cqw - 14.3rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; display: grid; place-items: center; }
+.sun-disc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; user-select: none; }
+.sun-disc[data-ready] img { opacity: 1; }
+.sun-disc p { padding: 0 1rem; text-align: center; font-size: 0.78rem; line-height: 1.3; color: #b5c5c2; }
+.sun-side { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 0.3rem; }
+.sun-number { display: flex; align-items: center; gap: 0.5rem; }
+.sun-number b { font: 560 1.75rem/1 var(--display); font-stretch: 90%; }
+.sun-number span { font-size: 0.8rem; line-height: 1.2; color: var(--ink-2); }
+.sun-number small { display: block; font-size: 0.74rem; color: var(--ink-3); }
+.sun-what { font-size: 0.79rem; line-height: 1.28; color: var(--ink-2); }
+.sun .chips { align-self: flex-start; background: var(--ground); padding: 0.12rem; margin-left: -0.12rem; }
+.sun .chips button { font-size: 0.78rem; line-height: 1.25rem; padding: 0 0.34rem; }
+
+.sun-in[data-tall] { flex-direction: column; align-items: center; }
+.sun-in[data-tall] .sun-disc { flex: 1 1 0; height: auto; max-width: 100%; }
+.sun-in[data-tall] .sun-side { flex: none; width: 100%; gap: 0.45rem; }
+
+.sun-in[data-big] { gap: 1.6rem; }
+.sun-disc[data-whole] { border-radius: 0.4rem; height: auto; width: min(52%, 34rem); align-self: start; }
+.sun-in[data-big] .sun-side { justify-content: flex-start; gap: 0.6rem; overflow: auto; }
+.sun-in[data-big] .sun-number b { font-size: 2.6rem; }
+.sun-in[data-big] .sun-what { font-size: 0.9rem; line-height: 1.4; }
+.sun-all { display: grid; gap: 0.1rem; margin-top: 0.2rem; }
+.sun-all button { display: grid; grid-template-columns: 3.1rem 1fr; gap: 0.8rem; align-items: center; padding: 0.2rem 0.5rem; border-radius: 0.4rem; font-size: 0.82rem; line-height: 1.3; color: var(--ink-2); }
+.sun-all .sun-disc { height: 3.1rem; }
+.sun-all .sun-disc p { padding: 0; font-size: 0.72rem; }
+.sun-all button b { display: block; color: var(--ink); font: 600 0.95rem/1.25 var(--display); }
+.sun-all button:hover, .sun-all button[aria-pressed='true'] { background: var(--raised); }
+@container (max-width: 40rem) {
+  .sun-in[data-big] { display: block; }
+  .sun-disc[data-whole] { width: 100%; margin-bottom: 0.8rem; }
+  .sun-in[data-big] .sun-side { overflow: visible; }
+}

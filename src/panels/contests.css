@@ -1,0 +1,49 @@
+.contests { --midnight: color-mix(in srgb, var(--line) 50%, transparent); }
+.contests-week { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.contests-row, .contests-head { display: grid; grid-template-columns: var(--contests-cols); column-gap: 0.45rem; }
+.contests-head { flex: none; height: 0.95rem; }
+.contests-rows { position: relative; min-height: 0; display: flex; flex-direction: column; }
+.contests-week .contests-row { flex: 1 1 0; min-height: 0; }
+
+.contests-credit { align-self: center; font-size: 0.72rem; line-height: 1; color: var(--ink-3); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.15em; justify-self: start; }
+.contests-credit:hover { color: var(--ink); }
+
+.contests-name { align-self: center; min-width: 0; display: flex; gap: 0.3em; font-size: 0.84rem; line-height: 0.96rem; color: var(--ink-2); white-space: nowrap; }
+.contests-name > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.contests-name > :nth-child(2) { flex: none; }
+.contests-row[data-size='normal'] .contests-name { color: var(--ink); }
+.contests-row[data-size='major'] .contests-name { color: var(--ink); font-family: var(--display); font-weight: 620; font-size: 0.92rem; }
+.contests-row[data-other] .contests-name { color: var(--ink-3); }
+
+.contests-track, .contests-days { position: relative; overflow: hidden; }
+.contests-days b { position: absolute; top: 0; font: 480 0.72rem/0.95rem var(--display); font-stretch: 84%; color: var(--ink-3); text-align: center; white-space: nowrap; }
+.contests-days b[data-weekend] { color: var(--ink); font-weight: 600; }
+.contests-track i { position: absolute; top: 50%; height: 0.24rem; transform: translateY(-50%); border-radius: 2px; background: var(--ink-3); }
+.contests-track i[data-size='normal'] { height: 0.44rem; }
+.contests-track i[data-size='major'] { height: 0.7rem; background: var(--ink-2); }
+.contests-row[data-other] .contests-track i { background: var(--line-2); }
+.contests-row .contests-track i[data-on] { background: var(--open-3); }
+.contests-track em { position: absolute; top: 50%; transform: translateY(-50%); overflow: hidden; font: 480 0.76rem/1 var(--display); color: var(--ink-3); white-space: nowrap; }
+.contests-track em[data-on], .contests-date[data-on] { color: var(--open-4); }
+.contests-at { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--gold); pointer-events: none; }
+
+.contests-date { align-self: center; font: 480 0.8rem/1 var(--display); color: var(--ink-2); white-space: nowrap; }
+.contests-foot { flex: none; font-size: 0.78rem; line-height: 1rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Opened large */
+.contests-all { flex: 1; min-height: 0; overflow: auto; padding-right: 0.7rem; scrollbar-gutter: stable; }
+.contests-all .contests-row { column-gap: 0.8rem; min-height: 1.95rem; border-top: 1px solid var(--line); }
+.contests-all .contests-head { column-gap: 0.8rem; position: sticky; top: 0; z-index: 1; height: 1.5rem; background: var(--panel); }
+.contests-all .contests-days b { font-size: 0.8rem; line-height: 1.5rem; font-stretch: 100%; }
+.contests-all .contests-name { font-size: 0.92rem; line-height: 1.25; white-space: normal; padding: 0.25rem 0; }
+.contests-all .contests-name a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.18em; }
+.contests-all .contests-name a:hover { text-decoration-color: currentColor; }
+.contests-all .contests-row[data-size='major'] .contests-name { font-size: 0.98rem; }
+.contests-modes, .contests-when, .contests-long { align-self: center; font-size: 0.84rem; line-height: 1.25; color: var(--ink-2); }
+.contests-when { display: grid; padding: 0.25rem 0; white-space: nowrap; }
+.contests-long { white-space: nowrap; }
+.contests-all h3 { font: 600 1rem/1.3 var(--display); padding: 1.2rem 0 0.35rem; }
+.contests-all .contests-foot { font-size: 0.92rem; line-height: 1.8rem; }
+.contests-all[data-narrow] .contests-row { padding: 0.3rem 0; row-gap: 0.1rem; }
+.contests-all[data-narrow] .contests-when { padding: 0; grid-column: 1; }
+.contests-all[data-narrow] :is(.contests-modes, .contests-long, .contests-date) { justify-self: end; }

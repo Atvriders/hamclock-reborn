@@ -1,0 +1,15 @@
+.nets-box { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.nets-row { display: grid; grid-template-columns: 3.45rem minmax(0, 1fr) 2.6rem 1.6rem 3.1rem; column-gap: 0.45rem; align-items: center; align-content: center; white-space: nowrap; font-size: 0.85rem; border-top: 1px solid var(--line); }
+.rows > li:first-child > .nets-row { border-top: 0; }
+.nets-row:hover { background: var(--raised); }
+.nets-freq { font: 520 0.95rem/1.1 var(--display); text-align: right; }
+.nets-name { font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; }
+.nets-mode, .nets-count, .nets-time { font-size: 0.8rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.nets-count, .nets-time { text-align: right; }
+.nets-time { color: var(--ink-3); }
+.nets-more { grid-column: 2 / -1; font-size: 0.78rem; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+.nets-row[data-off] { opacity: 0.55; }
+.nets-row[data-on] .nets-freq { color: var(--open-4); }
+/* Not on the air yet: quieter, with its start where the others show their age */
+.nets-row[data-next] .nets-freq, .nets-row[data-next] .nets-name { color: var(--ink-2); }
+.nets-start { grid-column: 4 / 6; text-align: right; font-size: 0.8rem; color: var(--sky); white-space: nowrap; }

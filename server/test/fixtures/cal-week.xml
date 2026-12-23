@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>WA7BNM Contest Calendar</title>
+<link>https://www.contestcalendar.com</link>
+<description>Calendar of ham radio contests</description>
+<language>en-us</language>
+<lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+<copyright>2026 Bruce Horn, WA7BNM, All Rights Reserved</copyright>
+<atom:link href="https://www.contestcalendar.com/calendar.rss" rel="self" type="application/rss+xml" />
+<item>
+<title>SKCC Sprint</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=003h1w89</link>
+<description>0000Z-0200Z, Dec 23</description>
+<guid>https://www.contestcalendar.com/?g=00tqh1c0021004</guid>
+</item>
+<item>
+<title>CWops Test (CWT)</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=003h96mq</link>
+<description>1300Z-1400Z, Dec 23</description>
+<guid>https://www.contestcalendar.com/?g=00tqi1g0021038</guid>
+</item>
+<item>
+<title>CWops Test (CWT)</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=003ha97m</link>
+<description>1900Z-2000Z, Dec 23</description>
+<guid>https://www.contestcalendar.com/?g=00tqii40021043</guid>
+</item>
+<item>
+<title>CWops Test (CWT)</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbbsi</link>
+<description>0300Z-0400Z, Dec 24</description>
+<guid>https://www.contestcalendar.com/?g=00tqj4c0021048</guid>
+</item>
+<item>
+<title>CWops Test (CWT)</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=003hcede</link>
+<description>0700Z-0800Z, Dec 24</description>
+<guid>https://www.contestcalendar.com/?g=00tqjfg0021053</guid>
+</item>
+<item>
+<title>DARC Christmas Contest</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5qya</link>
+<description>0830Z-1059Z, Dec 26</description>
+<guid>https://www.contestcalendar.com/?g=00tqn8y0021022</guid>
+</item>
+<item>
+<title>Stew Perry Topband Challenge</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7oe7</link>
+<description>1500Z, Dec 26 to 1500Z, Dec 27</description>
+<guid>https://www.contestcalendar.com/?g=00tqnr00021031</guid>
+</item>
+<item>
+<title>Original QRP Contest</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7191</link>
+<description>1500Z, Dec 26 to 1500Z, Dec 27</description>
+<guid>https://www.contestcalendar.com/?g=00tqnr00021028</guid>
+</item>
+<item>
+<title>YOTA Contest</title>
+<link>https://www.contestcalendar.com/weeklycontdetails.php?ref=0038xrgo</link>
+<description>1000Z-2159Z, Dec 28</description>
+<guid>https://www.contestcalendar.com/?g=00tqr2g0019641</guid>
+</item>
+</channel>
+</rss>

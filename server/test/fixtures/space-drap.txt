@@ -1,0 +1,25 @@
+# DRAP Tabular Values
+# Product: D-Region Absorption         /images/drap2_tab.txt
+# Product Valid At : 2026-12-23 00:15 UTC
+#
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center.
+# Please send comments and suggestions to SWPC.Webmaster@noaa.gov
+#
+# Estimated Recovery Time : No Estimate
+#
+#  X-RAY Message : Normal X-ray Background
+#
+#  X-RAY Warning :  
+#
+#  Proton Message : Normal Proton Background
+#
+#  Proton Warning : 
+#
+# Frequency (MHz) as a function of Latitude and Longitude
+#
+      -178 -174 -170 -166 -162 -158 -154 -150 -146 -142 -138 -134
+-----------------------------------------------------------------
+ 89 |  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+  1 |  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+ -1 |  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+-89 |  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0

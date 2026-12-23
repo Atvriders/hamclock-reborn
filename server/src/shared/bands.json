@@ -1,0 +1,17 @@
+{
+  "note": "Amateur bands. lo/hi/khz are kHz. wspr is the band code used by wspr.live. f2: whether an F2-layer forecast is meaningful. cw/ssb/ft8 are where activity actually gathers (ssb = where DX and calling happen in most of the world).",
+  "bands": [
+    { "id": "160m", "m": 160, "lo": 1800, "hi": 2000, "khz": 1840, "wspr": 1, "f2": true, "group": "low", "cw": 1825, "ssb": 1845, "ft8": 1840 },
+    { "id": "80m", "m": 80, "lo": 3500, "hi": 4000, "khz": 3573, "wspr": 3, "f2": true, "group": "low", "cw": 3525, "ssb": 3795, "ft8": 3573 },
+    { "id": "60m", "m": 60, "lo": 5250, "hi": 5450, "khz": 5357, "wspr": 5, "f2": true, "group": "low", "cw": null, "ssb": 5357, "ft8": 5357 },
+    { "id": "40m", "m": 40, "lo": 7000, "hi": 7300, "khz": 7074, "wspr": 7, "f2": true, "group": "low", "cw": 7025, "ssb": 7180, "ft8": 7074 },
+    { "id": "30m", "m": 30, "lo": 10100, "hi": 10150, "khz": 10136, "wspr": 10, "f2": true, "group": "mid", "cw": 10110, "ssb": null, "ft8": 10136 },
+    { "id": "20m", "m": 20, "lo": 14000, "hi": 14350, "khz": 14074, "wspr": 14, "f2": true, "group": "mid", "cw": 14025, "ssb": 14195, "ft8": 14074 },
+    { "id": "17m", "m": 17, "lo": 18068, "hi": 18168, "khz": 18100, "wspr": 18, "f2": true, "group": "mid", "cw": 18080, "ssb": 18145, "ft8": 18100 },
+    { "id": "15m", "m": 15, "lo": 21000, "hi": 21450, "khz": 21074, "wspr": 21, "f2": true, "group": "high", "cw": 21025, "ssb": 21295, "ft8": 21074 },
+    { "id": "12m", "m": 12, "lo": 24890, "hi": 24990, "khz": 24915, "wspr": 24, "f2": true, "group": "high", "cw": 24900, "ssb": 24945, "ft8": 24915 },
+    { "id": "10m", "m": 10, "lo": 28000, "hi": 29700, "khz": 28074, "wspr": 28, "f2": true, "group": "high", "cw": 28025, "ssb": 28495, "ft8": 28074 },
+    { "id": "6m", "m": 6, "lo": 50000, "hi": 54000, "khz": 50313, "wspr": 50, "f2": false, "group": "high", "cw": 50090, "ssb": 50125, "ft8": 50313 },
+    { "id": "2m", "m": 2, "lo": 144000, "hi": 148000, "khz": 144174, "wspr": 144, "f2": false, "group": "high", "cw": 144050, "ssb": 144200, "ft8": 144174 }
+  ]
+}

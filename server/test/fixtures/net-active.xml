@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<NetLoggerXML>
+ <Header>
+  <CreationDateUTC>Wed 12/23/2026 00:59:43</CreationDateUTC>
+  <Copyright>The NetLogger System 2026</Copyright>
+  <APIVersion>1.3.5</APIVersion>
+  <TimeZone>UTC</TimeZone>
+ </Header>
+ <ServerList>
+  <ResponseCode>200 OK</ResponseCode>
+  <Server>
+   <ServerName>NETLOGGER</ServerName>
+   <ServerActiveNetCount>16</ServerActiveNetCount>
+   <Net>
+    <NetName>3905 40m SSB Early Net</NetName>
+    <AltNetName>3905 40m SSB Early Net</AltNetName>
+    <Frequency>7.277</Frequency>
+    <NetControl>K9DBB</NetControl>
+    <Date>2026-12-22 23:49:07</Date>
+    <Mode>SSB</Mode>
+    <Band>40m</Band>
+    <SubscriberCount>30</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>YLSYSTEM 40 METER EC SHRIMP BOAT</NetName>
+    <AltNetName>YLSYSTEM 40 METER EC SHRIMP BOAT</AltNetName>
+    <Frequency>7.255</Frequency>
+    <NetControl>NT8F</NetControl>
+    <Date>2026-12-22 23:28:41</Date>
+    <Mode>SSB</Mode>
+    <Band>40m</Band>
+    <SubscriberCount>21</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>QCWA 6 Meter Net EL KD2SL-L</NetName>
+    <AltNetName>QCWA 6 Meter Net EL KD2SL-L</AltNetName>
+    <Frequency>53.670</Frequency>
+    <NetControl>KB2GDZ KD2MTG</NetControl>
+    <Date>2026-12-22 23:30:02</Date>
+    <Mode>FM</Mode>
+    <Band>6m</Band>
+    <SubscriberCount>8</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>OMISS 40m SSB Net</NetName>
+    <AltNetName>OMISS 40m SSB Net</AltNetName>
+    <Frequency>7.xxx</Frequency>
+    <NetControl>N8TEN</NetControl>
+    <Date>2026-12-23 00:22:40</Date>
+    <Mode>SSB</Mode>
+    <Band>40m</Band>
+    <SubscriberCount>7</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>WVA Brandmeister DMR Net</NetName>
+    <AltNetName>WVA Brandmeister DMR Net</AltNetName>
+    <Frequency>3154 TG</Frequency>
+    <NetControl>AB8D</NetControl>
+    <Date>2026-12-23 00:19:18</Date>
+    <Mode>Digital</Mode>
+    <Band>70cm</Band>
+    <SubscriberCount>2</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>3916 Nets</NetName>
+    <AltNetName>3916 Nets</AltNetName>
+    <Frequency>3916.00</Frequency>
+    <NetControl>KE5GGY</NetControl>
+    <Date>2026-12-23 00:50:53</Date>
+    <Mode>SSB</Mode>
+    <Band>80m</Band>
+    <SubscriberCount>1</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>BARA 6 METER SSB NET</NetName>
+    <AltNetName>BARA 6 METER SSB NET</AltNetName>
+    <Frequency>50.140</Frequency>
+    <NetControl>KD8LNO-JAY</NetControl>
+    <Date>2026-12-23 00:27:27</Date>
+    <Mode>SSB</Mode>
+    <Band>6m</Band>
+    <SubscriberCount>1</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>Blue Ridge 2M SSB Net</NetName>
+    <AltNetName>Blue Ridge 2M SSB Net</AltNetName>
+    <Frequency>144.205</Frequency>
+    <NetControl>KO4JWT</NetControl>
+    <Date>2026-12-23 00:45:55</Date>
+    <Mode>SSB</Mode>
+    <Band>2m</Band>
+    <SubscriberCount>4</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>Crooked River Amatuer Radio</NetName>
+    <AltNetName>Crooked River Amatuer Radio</AltNetName>
+    <Frequency>146.640</Frequency>
+    <NetControl>k8rkz</NetControl>
+    <Date>2026-12-22 23:53:52</Date>
+    <Mode>FM</Mode>
+    <Band>2m</Band>
+    <SubscriberCount>1</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>FreeDV 40 meter Activity Net</NetName>
+    <AltNetName>FreeDV 40 meter Activity Net</AltNetName>
+    <Frequency>7.178.5</Frequency>
+    <NetControl>WA5QPZ</NetControl>
+    <Date>2026-12-23 00:52:14</Date>
+    <Mode>FreeDV</Mode>
+    <Band>40m</Band>
+    <SubscriberCount>17</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>MARG Hams Helping Hams Net</NetName>
+    <AltNetName>MARG Hams Helping Hams Net</AltNetName>
+    <Frequency>641490</Frequency>
+    <NetControl> KC9VGE</NetControl>
+    <Date>2026-12-23 00:50:55</Date>
+    <Mode>ALLSTAR</Mode>
+    <Band>2m</Band>
+    <SubscriberCount>2</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>PNW DMR HAPPY HOUR TG 3141</NetName>
+    <AltNetName>PNW DMR HAPPY HOUR TG 3141</AltNetName>
+    <Frequency>TG 3141</Frequency>
+    <NetControl>N5GB</NetControl>
+    <Date>2026-12-22 23:51:20</Date>
+    <Mode>DMR</Mode>
+    <Band>70cm</Band>
+    <SubscriberCount>6</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>The Rare Ones of New Orleans</NetName>
+    <AltNetName>The Rare Ones of New Orleans</AltNetName>
+    <Frequency>7.275</Frequency>
+    <NetControl>BIG JOHN</NetControl>
+    <Date>2026-12-23 00:38:05</Date>
+    <Mode>SSB</Mode>
+    <Band>40m</Band>
+    <SubscriberCount>7</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>TUESDAY NIGHT 325 NET</NetName>
+    <AltNetName>TUESDAY NIGHT 325 NET</AltNetName>
+    <Frequency>443.325</Frequency>
+    <NetControl>AG5UQ</NetControl>
+    <Date>2026-12-23 00:07:56</Date>
+    <Mode>SSB</Mode>
+    <Band>70cm</Band>
+    <SubscriberCount>1</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>VWS 40m JS8 7PM Olivia 8PM EDT</NetName>
+    <AltNetName>VWS 40m JS8 7PM Olivia 8PM EDT</AltNetName>
+    <Frequency>7073</Frequency>
+    <NetControl>WA4BQM</NetControl>
+    <Date>2026-12-22 23:46:53</Date>
+    <Mode>OLIVIA</Mode>
+    <Band>40m</Band>
+    <SubscriberCount>7</SubscriberCount>
+   </Net>
+   <Net>
+    <NetName>WASA NET</NetName>
+    <AltNetName>WASA NET</AltNetName>
+    <Frequency>7.188</Frequency>
+    <NetControl>KB3BXL</NetControl>
+    <Date>2026-12-22 22:13:27</Date>
+    <Mode>SSB</Mode>
+    <Band>40m</Band>
+    <SubscriberCount>25</SubscriberCount>
+   </Net>
+  </Server>
+  <Server>
+   <ServerName>NETLOGGER4</ServerName>
+   <ServerActiveNetCount>0</ServerActiveNetCount>
+  </Server>
+ </ServerList>
+</NetLoggerXML>

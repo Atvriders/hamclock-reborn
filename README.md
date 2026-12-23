@@ -2,64 +2,78 @@
 
 **[https://hamclock-reborn.org](https://hamclock-reborn.org/)**
 
-Modern, open-source, web-based ham radio dashboard featuring solar data, band conditions, DX cluster, satellite tracking, propagation prediction, and an interactive world map — all running in your browser.
+A full-screen dashboard for radio amateurs that answers one question: **what should I look for, and when?**
 
-## Features
+Which bands are open from your station right now, and where to point the antenna. Which rare station is on the air, and when you can work it. When the next satellite rises, when a contest will fill the bands, and whether the sun is about to spoil it all. It runs in any current browser, fills whatever screen it finds, from a phone to a 4K television, and needs no account and no API key.
 
-**Callsign Setup:**
-- Live callsign lookup via callook.info + HamDB.org (returns your actual registered grid square)
-- 188 prefix-to-country fallback auto-lookup
-- Skippable setup for anonymous use
+![The whole screen on a 1080p monitor: the next 24 hours of sky across the top, the world map in the middle, panels all around](docs/screen-dark.webp)
 
-**Solar and Space Weather:**
-- Solar data panel — SFI, SSN, X-Ray flux class, Kp bar graph, A-Index, Solar Wind speed (every 5 min)
-- SDO Solar images — 5 types (AIA 193/304/171, HMI Magnetogram, HMI Intensitygram), circular crop, click to expand, SOHO fallback URLs (every 15 min)
-- WSA-Enlil solar wind prediction widget (every 15 min)
-- DRAP D-Region Absorption Prediction widget (every 15 min)
-- Aurora oval forecast widget (NOAA northern hemisphere image + JSON data) (every 15 min)
-- X-Ray flux plot (NOAA GOES)
+| Light colours, map centred on the station | On a phone |
+|---|---|
+| ![The same screen in light colours with a round map: every direction from the middle is a beam heading](docs/screen-light.webp) | <img src="docs/screen-phone.webp" alt="The phone version: clock, sky, map and list in one column" width="240"> |
 
-**Propagation:**
-- KC2G MUF propagation map widget (every 15 min)
-- HF band conditions panel (80m-10m, day/night, Good/Fair/Poor colored dots) (every 10 min)
-- HRDLog propagation graph widget
-- VOACAP-style propagation prediction (DE to DX, per-band reliability table with distance, bearing, grid squares, SNR, best time)
-- Propagation heat map overlay on map (band-specific, grid-cell reliability shading from QTH)
+## What it shows
 
-**DX and Satellites:**
-- DX Cluster panel (3 fallback sources: HamQTH, DXWatch, HA8TKS; up to 30 spots; band-colored badges, mode detection) (every 2 min)
-- ISS pass prediction (countdown timer, max elevation, AOS/LOS azimuth, duration)
-- Satellite tracking (ISS, AO-91, SO-50, AO-73, PO-101 and more via SGP4 propagation) (positions every 30s, TLEs every 5 min)
-- Multiple TLE sources (CelesTrak, AMSAT, TLE API fallback)
+**The day ahead, across the top.** The clock flows into a drawing of the next 24 hours of sky over your station, with sunrise, sunset and flags for what is coming. Below it runs the best band to a place you choose, hour by hour. Drag along it and the whole screen moves to that time: the map, the bands, the night side of the Earth.
 
-**World Map (Leaflet):**
-- Day/night overlay (grid rectangle approach, updates every 60s)
-- Gray line (twilight boundary polylines with antimeridian-aware splitting)
-- 188 callsign prefix labels (zoom-scaled: major countries at zoom 2+, all at zoom 6+)
-- Maidenhead grid squares (toggleable)
-- DX spot markers with callsign tooltips
-- Satellite position markers
-- QTH home location marker with grid square display
-- DE-to-DX great circle path (click map to set DX endpoint)
-- Propagation heat map overlay (band-specific reliability from QTH)
-- 4 map styles: Dark, Satellite, Terrain, Light
-- Layer control panel with toggle checkboxes
+**What to look for.** Up to 14 suggestions, the best first, picked from everything on the screen for *your* station, bands and modes: an opening that is being heard at this moment, a rare station that should reach you, a satellite pass, a net, a thunderstorm on the way. Each one says why, where to point, how long it lasts, and whether it was heard, spotted or only forecast.
 
-**Layout:**
-- Desktop: CSS Grid 3-column layout (left sidebar, center map, right sidebar) with header and bottom band bar
-- Mobile responsive: 5-tab layout (Solar, Bands, DX, Space, Tools) with compact header and half-screen map
-- ErrorBoundary for crash protection
+**The map.** Every part of the world carries the bands that reach it now: the green ones have been heard, the plain ones are the forecast, the grey ones a maybe. The shading shows where the chosen band should reach, bright dots where stations near you were really heard in the last half hour. Add the greyline, the night side with its city lights, the aurora, DX spots and the ISS. Flat, or round with your station in the middle, so that every direction is the heading to turn to. Click anywhere to plan the path there.
 
-**General:**
-- UTC + local clocks with callsign display in header (updates every 1s)
-- Data flow status indicator in header (checks every 5s — green when data is fresh, red when stale)
-- Gray line status indicator — shows ACTIVE when your QTH is in the twilight zone (solar elevation 0° to -6°), updates every 30s
-- Bottom band bar (80m-6m with center frequencies, clickable band selection)
-- Classic ham radio aesthetic (green on black, monospace numbers)
-- All data from free public APIs — no API keys needed
-- Runs on Raspberry Pi (all models including Zero W)
+**Eighteen panels:**
+
+| Panel | The question it answers |
+|-------|-------------------------|
+| What to look for | I have half an hour. What should I do? |
+| Next 24 hours | When is the path to a chosen place open, and on which band? |
+| Bands now | Which band reaches which part of the world at this moment? |
+| DX on the air | Who has been spotted, and who of them should reach me? |
+| Space weather | Is it a good day for HF, and will it stay one? |
+| DXpeditions | Who is worth waiting for, and when can I work them from here? |
+| Contests | When will the bands be full, and what can I enter? |
+| Parks and summits | Which POTA, SOTA and WWFF stations can I really work? |
+| Satellites | What rises next, where do I point, and on which frequency, Doppler included? |
+| 27 days | Which days should I plan for? |
+| Greyline | Who shares my sunrise and sunset? |
+| 6 m and up | Is anything open by sporadic E, tropo, aurora, meteors or the moon? |
+| Flares | Is there a blackout, or was there one? |
+| Weather | Is the antenna safe, and is static on the way? |
+| Nets | Where can I check in now, and what meets later? |
+| Beacons | Which NCDXF beacon should I hear this very second? |
+| Moon | Is it a day for moon bounce? |
+| Sun | What is coming round the edge of the sun? |
+
+### It fits the screen
+
+- The layout is worked out for the window it is in. A bigger screen gets larger type *and* more panels, each column is filled from top to bottom, and on a phone it becomes one column.
+- Panels that don't fit share a place and take turns, and wait while you are looking at one. Click a panel's name to open it large, with everything it knows.
+- In the settings: the order of the panels and which ones you want, your bands and modes, calls and places to watch for, dark or light colours (or following the sun), miles or kilometres, UTC or local time, text size.
+
+### How far to trust it
+
+- **Heard** means measured: reports of the last half hour from [WSPR](https://www.wsprnet.org/), automatic stations that announce their own power, scaled to what a 100 W station would get.
+- **Forecast** is [KC2G's](https://prop.kc2g.com/) model of the ionosphere, which is fed by ionosondes around the world, put right by what was heard on the same path at the same hour yesterday. In a first check against a day of WSPR reports, a band it called open was open 8 times out of 10, and one it called closed was open 1 time in 20.
+- What isn't known is left blank, never shown as 0 or "good". When a source stops answering, the last data stays and says how old it is.
+
+### Privacy
+
+The page loads nothing from anywhere but its own server: no trackers, no outside fonts, no map tiles. Your station is stored in your browser. For the weather and for reception reports the page tells its server where you are; the server rounds that to about 10 km, uses it for that one answer and doesn't log it. The weather services see the rounded place, but not who asked.
 
 ---
+
+## Installation
+
+On any computer with [Docker](https://docs.docker.com/get-docker/):
+
+```bash
+git clone https://github.com/Atvriders/hamclock-reborn.git
+cd hamclock-reborn
+docker compose up -d
+```
+
+Open `http://localhost:3012`. There is nothing to configure. The first data arrives within half a minute; the reception history of the last 24 hours fills up over some 10 minutes.
+
+Without Docker, see [Native Install](#option-1-native-install-no-docker). The same steps work on other Linux computers and on a Mac, with Node.js 20 or newer.
 
 ## Raspberry Pi Installation
 
@@ -77,21 +91,17 @@ Modern, open-source, web-based ham radio dashboard featuring solar data, band co
 
 Docker images support amd64, arm64 (64-bit), and arm/v7 (32-bit). All Pi models except Pi Zero W and Pi 1 can use Docker.
 
+
 ### Raspberry Pi 1 — Lightweight Version
 
 The Pi 1 (700MHz ARMv6, 512MB RAM) cannot run the full version. A dedicated lightweight build is available:
 
-**[HamClock Pi1 Lite](https://github.com/Atvriders/hamclock-pi1)** — Same data, zero dependencies.
+**[HamClock Pi1 Lite](https://github.com/Atvriders/hamclock-pi1)** boots straight into a full-screen dashboard on the Pi's own monitor, with solar conditions, HF band conditions, DX spots, maps and clocks. It needs only Python: no Node.js, no browser, no build step.
 
 **One-line install** (no GitHub needed):
 ```bash
 curl -sL https://hamclock-reborn.org/downloads/pi1-install.sh | bash
 ```
-
-- Pure Python 3 + single HTML file (no React, no Node.js, no npm, no build step)
-- Shows: Solar conditions (SFI, Kp, SSN, A-Index, X-Ray, Solar Wind), HF band conditions (80m–10m), DX Cluster (30 live spots), UTC/local clocks
-- ~15MB memory footprint (vs 200MB+ for full version)
-- Kiosk mode: boots directly into fullscreen dashboard on the Pi's monitor
 
 ---
 
@@ -158,22 +168,22 @@ node --version   # Should show v20.11.0
 git clone https://github.com/Atvriders/hamclock-reborn.git
 cd hamclock-reborn
 
-# Install frontend dependencies
+# What the page is built from
 npm install
 
-# Install backend dependencies
+# What the server needs
 cd server && npm install && cd ..
 ```
 
 > **Pi Zero W / Pi 3 note:** `npm install` may take 10-15 minutes. Don't worry if it seems slow.
 
-#### Step 6: Build the Frontend
+#### Step 6: Build the Page
 
 ```bash
 npm run build
 ```
 
-> **Pi Zero W note:** Build takes ~5 minutes. If it runs out of memory, make sure swap is enabled (Step 3).
+> **Pi Zero W note:** Building needs about 400MB of memory. If it runs out, make sure swap is enabled (Step 3).
 
 #### Step 7: Install PM2 (Process Manager)
 
@@ -185,14 +195,10 @@ sudo npm install -g pm2
 
 #### Step 8: Start HamClock Reborn
 
-```bash
-# Start the backend API server
-cd server
-pm2 start src/server.js --name hamclock-backend
-cd ..
+One process serves both the page and its data:
 
-# Serve the frontend build
-pm2 serve dist 3012 --name hamclock-frontend --spa
+```bash
+PORT=3012 pm2 start server/src/server.js --name hamclock
 
 # Save PM2 config so it survives reboots
 pm2 save
@@ -219,7 +225,15 @@ git pull
 npm install
 cd server && npm install && cd ..
 npm run build
-pm2 restart all
+pm2 restart hamclock
+```
+
+If you installed version 1, it ran as two processes. Replace them once with the new one:
+
+```bash
+pm2 delete hamclock-backend hamclock-frontend
+PORT=3012 pm2 start server/src/server.js --name hamclock
+pm2 save
 ```
 
 ---
@@ -296,8 +310,6 @@ docker compose up -d
 
 This pulls pre-built multi-arch images (amd64, arm64, arm/v7) from GitHub Container Registry.
 
-Wait ~30 seconds for the backend to fetch initial data.
-
 #### Step 6: Open in Browser
 
 ```
@@ -322,32 +334,57 @@ docker compose up -d
 docker compose down
 
 # Check health
-curl http://localhost:3013/api/health
+curl http://localhost:3012/api/health
 ```
 
 ---
 
+## Server Settings
+
+All optional; everything works without them.
+
+| Variable | What it does | Default |
+|----------|--------------|---------|
+| `PORT` | Port the server listens on | `3013` |
+| `HAMCLOCK_CLIENT_NAME` | How the server introduces itself to the data sources. If you run a public copy, some of them like to know whose it is: `MyClock/1.0 (+https://example.org)` | `ham-dashboard/2.0` |
+| `HAMCLOCK_CACHE_DIR` | Where the last good data is kept, so that a restart doesn't begin with an empty screen | `server/data/cache` |
+| `HAMCLOCK_WEB_DIR` | The built page, for running without nginx | `dist` |
+| `HAMCLOCK_TELEMETRY_DIR` | Where diagnostics reports from Pi 1 clients are kept | `server/data/telemetry` |
+| `HAMCLOCK_DISABLE_POLLING` | `1` keeps the server off the network, for tests | – |
+
 ## API Endpoints
 
-| Endpoint | Description | Cache | Poll |
-|----------|-------------|-------|------|
-| `GET /api/solar` | Solar/space weather (Kp, SFI, SSN, A-Index, X-Ray, Solar Wind) | 5 min | 5 min |
-| `GET /api/bands` | HF band conditions (HamQSL XML) | 10 min | 10 min |
-| `GET /api/dxspots` | DX cluster spots (HamQTH/DXWatch/HA8TKS) | 2 min | 2 min |
-| `GET /api/satellites` | Satellite positions via SGP4 (CelesTrak/AMSAT TLEs) | 5 min | 30 sec |
-| `GET /api/callsign/:call` | Callsign lookup (callook.info + HamDB.org) | — | on-demand |
-| `GET /api/iss-pass?lat=&lng=` | ISS next pass prediction | — | on-demand |
-| `GET /api/propagation?fromLat=&fromLng=&toLat=&toLng=&band=` | HF propagation prediction | — | on-demand |
-| `GET /api/maps/muf` | MUF propagation map URL | 15 min | — |
-| `GET /api/maps/drap` | D-Region Absorption map URL | 15 min | — |
-| `GET /api/maps/aurora` | Aurora oval data + image URL | 15 min | — |
-| `GET /api/maps/foF2` | Critical frequency (foF2) map URL | 15 min | — |
-| `GET /api/solar/image` | NASA SDO image URLs (5 types) | 15 min | — |
-| `GET /api/solar/proxy/:type` | Proxy SDO images (aia193, aia304, aia171, hmi-mag, hmi-int) | 10 min | — |
-| `GET /api/status` | Data source load status and cache age | — | — |
-| `GET /api/health` | Server health check + cache status | — | — |
-| `POST /api/telemetry` | Receive one opt-in Pi 1 diagnostics report | — | — |
-| `GET /api/telemetry/reports?limit=N` | List received reports (metadata only) | no-store | — |
+The page's own data, as JSON. A source is asked once for everybody, on its own timetable, no matter how many people have the page open. Every part says when it was fetched, how long it counts as fresh, who it comes from, and what went wrong if anything did. The exact shapes are in [src/data/types.ts](src/data/types.ts).
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/v2/now` | Everything small that is the same for everybody: space weather, notices, 27-day outlook, aurora, band ratings, contests, DXpeditions, space events, nets |
+| `GET /api/v2/spots` | DX, POTA, SOTA and WWFF spots of the last hour, repeats merged, with country, place, band and mode |
+| `GET /api/v2/forecast` | The ionosphere for the next 24 hours, as a grid |
+| `GET /api/v2/sats` | Amateur satellites: orbits, frequencies, and whether they were heard lately |
+| `GET /api/v2/reception?lat=&lon=` | Who hears whom around a place: the last 30 minutes, and hour by hour for the last day |
+| `GET /api/v2/weather?lat=&lon=` | Weather, official warnings (USA) and tropo conditions for a place |
+| `GET /api/v2/country?call=` | The country a callsign belongs to |
+| `GET /api/v2/sun/:kind` | Latest picture of the sun: `0193`, `0171`, `0304`, `HMIB` or `HMIIC` |
+| `GET /api/v2/status` | Every source, when it last answered, and what is wrong with it if anything is |
+
+The addresses of version 1 still work, with the same fields:
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/solar` | Solar/space weather (Kp, SFI, SSN, A-Index, X-Ray, Solar Wind) |
+| `GET /api/bands` | HF band ratings for day and night (N0NBH, HamQSL) |
+| `GET /api/dxspots` | The 30 newest DX spots |
+| `GET /api/pota/spots`, `GET /api/sota/spots` | Parks and summits on the air |
+| `GET /api/satellites`, `GET /api/satellites/tles` | Satellite positions, orbital elements |
+| `GET /api/iss-pass?lat=&lng=` | Next ISS pass |
+| `GET /api/callsign/:call` | Callsign lookup (callook.info, HamDB.org) |
+| `GET /api/propagation?fromLat=&fromLng=&toLat=&toLng=&band=` | HF path forecast |
+| `GET /api/maps/muf`, `/drap`, `/aurora`, `/foF2` | Addresses of maps drawn elsewhere, and the aurora as data |
+| `GET /api/solar/image`, `GET /api/solar/proxy/:type` | Pictures of the sun |
+| `GET /api/status`, `GET /api/health` | State of the data, state of the server |
+| `POST /api/telemetry` | Receive one opt-in Pi 1 diagnostics report |
+| `GET /api/telemetry/reports?limit=N` | List received reports (metadata only) |
 
 ### Pi 1 Diagnostics Reports
 
@@ -396,62 +433,71 @@ personally identifying data.
 
 ## Data Sources
 
-All free, no API keys required:
+All free, no API keys, and most of them run by volunteers. Thank you.
 
-| Source | Data | Refresh |
-|--------|------|---------|
-| NOAA SWPC | Kp, SFI, SSN, X-ray flux, solar wind, MUF/DRAP/Aurora/foF2 maps | 5-15 min |
-| HamQSL | HF band conditions (80m-10m), A-Index, signal noise | 10 min |
-| HamQTH / DXWatch / HA8TKS | DX cluster spots (3 fallback sources) | 2 min |
-| CelesTrak / AMSAT | Amateur satellite TLEs (SGP4 propagation) | 5 min |
-| NASA SDO / SOHO | Real-time solar images (5 types + fallbacks) | 15 min |
-| KC2G | MUF propagation map (SVG) | 15 min |
-| callook.info / HamDB.org | Callsign → grid square lookup (registered address) | on-demand |
+| Source | Data | Asked |
+|--------|------|-------|
+| [NOAA SWPC](https://www.swpc.noaa.gov/) | Kp, solar wind, X-rays, flares, storm scales, HF absorption, aurora, solar flux, sunspots, forecasts | every 3-60 min |
+| [KC2G](https://prop.kc2g.com/) | The ionosphere for the next 24 hours | 45 min |
+| [WSPR.live](https://wspr.live/) | Who hears whom, from WSPRnet's reports | 10 min |
+| [Spothole](https://spothole.app/) | Spots: DX clusters, POTA, SOTA, WWFF; satellite activations and ARISS contacts | 75 s |
+| [HamQTH](https://www.hamqth.com/), [POTA](https://pota.app/), [SOTA](https://www.sota.org.uk/), [WWFF](https://wwff.co/) | Spots, when Spothole doesn't answer | 2 min, only then |
+| [NG3K ADXO](https://www.ng3k.com/) | Announced DXpeditions | 6 h |
+| [WA7BNM Contest Calendar](https://www.contestcalendar.com/) | Contests | 6 h |
+| [NetLogger](https://www.netlogger.org/) | Nets on the air | 3 min |
+| [AMSAT](https://www.amsat.org/) | Orbits, and which satellites were heard ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) | 1-6 h |
+| [N0NBH, HamQSL](https://www.hamqsl.com/) | Band ratings | 1 h |
+| [Club Log](https://clublog.org/), [country-files.com](https://www.country-files.com/) | Most wanted countries, prefixes | weekly |
+| [NASA SDO](https://sdo.gsfc.nasa.gov/), and [LMSAL](https://sdowww.lmsal.com/) while NASA's server is down | Pictures of the sun | when someone looks |
+| [Open-Meteo](https://open-meteo.com/), [National Weather Service](https://www.weather.gov/) | Weather and warnings | when someone looks |
+| [callook.info](https://callook.info/), [HamDB.org](https://hamdb.org/) | Callsign to grid square | when a callsign is entered |
+| [Natural Earth](https://www.naturalearthdata.com/) | Coastlines, city lights | built in |
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 18, TypeScript, Vite |
-| State | Zustand |
-| Backend | Express.js, Node.js |
-| Maps | Leaflet, react-leaflet, CartoDB/ESRI/OpenTopoMap tiles |
-| Satellites | satellite.js (SGP4 propagation) |
-| Deployment | Docker (multi-arch: amd64, arm64, armv7 32-bit) + GitHub Actions to GHCR |
+| Page | React 18, TypeScript, Vite, Zustand |
+| Map and charts | Drawn on canvas and as SVG, with d3-geo for the map |
+| Satellites | satellite.js (SGP4) |
+| Server | Node.js, Express |
+| Type | Saira and Atkinson Hyperlegible Next (SIL Open Font License), served by the site itself |
+| Deployment | Docker (amd64, arm64, arm/v7) built by GitHub Actions |
+
+### Working on it
+
+```bash
+npm install && (cd server && npm install)
+npm start          # server on 3013, page with live reload on 3012
+npm test           # Node 24; the tests in server/ also run on Node 20
+```
+
+[docs/DESIGN.md](docs/DESIGN.md) explains how the pieces fit together and how to add a source or a panel.
 
 ## Troubleshooting
 
-**No data showing:**
-- Check backend: `curl http://localhost:3013/api/health`
-- NOAA/CelesTrak may be temporarily down — data populates on next poll
-- Check browser console for errors
+**Something is blank or old:**
+- Settings, "Where the data comes from" lists every source and what is wrong with it. The same as JSON: `curl http://localhost:3012/api/v2/status`
+- Sources do go down now and then. The server keeps asking, more and more slowly, and shows the last good data with its age meanwhile.
 
-**Map not loading:**
-- Requires internet for map tiles (CartoDB CDN)
-- Clear browser cache
-
-**Satellites showing empty:**
-- CelesTrak can be slow — wait 30-60 seconds after startup
-- Falls back to AMSAT if CelesTrak is down
-- Check: `curl http://localhost:3013/api/satellites`
-
-**DX Cluster empty:**
-- Check: `curl http://localhost:3013/api/dxspots`
-- HamQTH may be temporarily down — DXWatch and HA8TKS are fallbacks
-
-**502 Bad Gateway:**
-- Backend not running or still starting
+**The page says it can't reach its server, or 502 Bad Gateway:**
+- The server isn't running or is still starting
 - Docker: `docker logs hamclock-backend`
-- Native: `pm2 logs hamclock-backend`
+- Native: `pm2 logs hamclock`
+
+**The page looks like an old version after an update:**
+- Reload it once with Ctrl+Shift+R (Cmd+Shift+R on a Mac)
 
 **Docker DNS issues:**
-- Backend container uses explicit DNS (`8.8.8.8`, `1.1.1.1`)
-- Check: `docker logs hamclock-backend` for DNS errors
+- The backend container uses explicit DNS servers (`8.8.8.8`, `1.1.1.1`)
+- Check `docker logs hamclock-backend` for DNS errors
 
-**Grid square wrong:**
-- Callsign lookup uses your FCC-registered address via callook.info
-- International callsigns use HamDB.org
-- You can manually edit the grid square on the setup screen
+**The grid square is wrong:**
+- The lookup uses the address you registered with the FCC (callook.info) or HamDB.org
+- Click your callsign at the top left and type the right grid square
+
+**Dragging the map or the time is slow:**
+- The map is drawn by the browser, which needs a working graphics driver to be smooth. A smaller window, or a lower screen resolution, helps on small computers.
 
 ## Why "Reborn"?
 

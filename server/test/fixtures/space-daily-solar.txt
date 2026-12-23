@@ -1,0 +1,18 @@
+:Product: Daily Solar Data            DSD.txt
+:Issued: 2025 UT 22 Dec 2026
+#
+#  Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+#  Please send comments and suggestions to SWPC.Webmaster@noaa.gov
+#
+#                Last 30 Days Daily Solar Data
+#
+#                         Sunspot       Stanford GOES15
+#           Radio  SESC     Area          Solar  X-Ray  ------ Flares ------
+#           Flux  Sunspot  10E-6   New     Mean  Bkgd    X-Ray      Optical
+#  Date     10.7cm Number  Hemis. Regions Field  Flux   C  M  X  S  1  2  3
+#--------------------------------------------------------------------------- 
+2026 12 17   86     30       50      0    -999      *   0  0  0  0  0  0  0
+2026 12 18   86     55       50      2    -999      *   0  0  0  1  0  0  0
+2026 12 19   84     43       40      0    -999      *   0  0  0  0  0  0  0
+2026 12 20   82     35       40      0    -999      *   0  0  0  0  0  0  0
+2026 12 21   84     27       40      0    -999      *   0  0  0  0  0  0  0

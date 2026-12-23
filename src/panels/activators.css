@@ -1,0 +1,7 @@
+/* The rows themselves are the DX panel's (.dx-row), so both lists read alike. */
+.activators-place { display: flex; gap: 0.4rem; font-size: 0.82rem; }
+.activators-place span { flex: none; }
+.activators-place i { flex: 1; min-width: 0; font-style: normal; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+/* Two letters of a name tell nobody anything: the code alone, and the name in the tooltip */
+@container (max-width: 22rem) { .activators-place i { display: none; } }
+.activators-kinds { flex: none; align-self: flex-start; margin-bottom: 0.4rem; background: var(--ground); }

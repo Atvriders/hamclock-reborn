@@ -1,0 +1,101 @@
+.satellites { container-type: size; padding-bottom: 0.45rem; }
+.satellites-credit { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.2em; }
+.satellites-credit:hover { color: var(--ink); }
+
+/* Every figure that sits in a column or changes by the second keeps its width */
+.satellites-in, .satellites-big { font-variant-numeric: tabular-nums; }
+.satellites-in { height: 100%; display: grid; grid-template-columns: min(100cqh, 46cqw, 100cqw - 13.9rem) minmax(0, 1fr); gap: 0 0.85rem; }
+.satellites-left { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.satellites-dome { flex: none; width: 100%; aspect-ratio: 1; }
+.satellites-dome svg { display: block; overflow: visible; }
+
+/* ── The dome ── */
+.satellites-ground { fill: var(--ground); }
+.satellites-sky { opacity: 0.5; }
+.satellites-star { fill: var(--ink); }
+.satellites-rings { fill: none; stroke: var(--ink); stroke-width: 1; opacity: 0.17; }
+.satellites-rim { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+.satellites-point { font: 580 0.76rem/1 var(--display); fill: var(--ink-2); text-anchor: middle; }
+.satellites-point[data-north] { fill: var(--ink); font-weight: 720; }
+.satellites-sun { fill: var(--gold); }
+.satellites-moon { fill: var(--ink-2); }
+.satellites-way { fill: none; stroke: var(--sky); stroke-width: 0.16rem; stroke-linecap: round; stroke-linejoin: round; }
+.satellites-minute { fill: var(--ink); }
+.satellites-rise { fill: var(--panel); stroke: var(--sky); stroke-width: 0.13rem; }
+.satellites-set { fill: var(--sky); }
+.satellites-label { font: 580 0.82rem/1 var(--display); font-variant-numeric: tabular-nums; fill: var(--ink); text-anchor: middle; }
+.satellites-bird circle { fill: var(--sky); opacity: 0.3; }
+.satellites-bird path { fill: var(--ink); stroke: var(--ground); stroke-width: 1.5; }
+
+/* By daylight a light chart instead of a dark hole in the panel */
+:root[data-theme='day'] .satellites-sky { opacity: 0.16; }
+:root[data-theme='day'] .satellites-star { display: none; }
+:root[data-theme='day'] .satellites-moon { fill: var(--panel); stroke: var(--ink-3); stroke-width: 1.5; }
+
+/* ── The pass on the dome, in words ── */
+.satellites-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.satellites-head { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.6rem; }
+/* The kind drops out of sight when the name needs the room */
+.satellites-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; height: 1.5rem; overflow: hidden; white-space: nowrap; }
+.satellites-name b { font: 620 1.27rem/1.5rem var(--display); color: var(--sky); }
+.satellites-name small { font-size: 0.76rem; color: var(--ink-3); }
+.satellites-when { font: 560 1.02rem/1.15 var(--display); white-space: nowrap; }
+.satellites-say { grid-column: 1 / -1; font-size: 0.8rem; line-height: 1.3; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.satellites-now { grid-column: 1 / -1; display: flex; gap: 0.45rem; font-size: 0.74rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+.satellites-now b { font: 600 1.17rem/1.23 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.satellites-now span:nth-child(3) { margin-left: auto; }
+.satellites-now span:nth-child(3) b { font-size: 0.98rem; font-weight: 560; }
+
+.satellites-list { margin-top: 0.2rem; border-top: 1px solid var(--line); }
+.satellites-row { display: grid; grid-template-columns: minmax(0, 1fr) 2.95rem 1.75rem 2.55rem; gap: 0.35rem; align-items: center; white-space: nowrap; border-top: 1px solid var(--line); }
+.rows > li:first-child > .satellites-row { border-top: 0; }
+.satellites-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35rem; height: 1.15rem; overflow: hidden; }
+.satellites-who b { font: 580 0.92rem/1.15rem var(--display); }
+.satellites-who small { font-size: 0.74rem; color: var(--ink-3); }
+.satellites-time, .satellites-el { font: 520 0.92rem/1 var(--display); font-variant-numeric: tabular-nums; text-align: right; }
+.satellites-row[data-up] .satellites-time { color: var(--sky); }
+.satellites-min { color: var(--ink-3); font-size: 0.74rem; text-align: right; }
+.satellites-row:hover { background: var(--raised); }
+
+/* ── Under the dome, whatever fits whole ── */
+.satellites-more { flex: 1; min-height: 0; display: flex; flex-flow: column wrap; justify-content: space-evenly; overflow: hidden; }
+/* Without something before it the first line would stay in sight, cut in half */
+.satellites-more::before { content: ''; width: 100%; height: 1px; }
+.satellites-more > * { width: 100%; }
+.satellites-how { flex: none; font-size: 0.8rem; line-height: 1.3; color: var(--ink-2); margin-top: 0.35rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+@container (min-height: 17rem) { .satellites-how { -webkit-line-clamp: 4; } }
+.satellites-big .satellites-how { display: block; }
+.satellites-how b { font-weight: 600; color: var(--ink); }
+.satellites-steps { border-collapse: collapse; font: 520 0.84rem/1.25 var(--display); font-variant-numeric: tabular-nums; margin-top: 0.35rem; }
+.satellites-steps th, .satellites-steps td { padding: 0.06rem 0 0.06rem 0.35rem; text-align: right; white-space: nowrap; }
+.satellites-steps th { font: 400 0.76rem/1.2 var(--text); color: var(--ink-3); }
+.satellites-steps tbody th { text-align: left; padding-left: 0; }
+.satellites-steps tbody th { color: var(--ink-2); }
+
+/* ── Opened large ── */
+.satellites-big { height: 100%; display: grid; grid-template-columns: min(32cqw, 23rem) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0 1.6rem; }
+.satellites-big .satellites-left { overflow: auto; padding-right: 0.2rem; }
+.satellites-big .satellites-dome { width: min(100%, 100cqh - 16rem); margin: 0 auto; }
+.satellites-big .satellites-head { margin-top: 0.6rem; }
+.satellites-big .satellites-more { flex: none; display: block; }
+.satellites-table { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.satellites-line { width: 100%; display: grid; grid-template-columns: minmax(5.8rem, 1fr) 5.5rem 4.2rem 5.5rem 5.6rem 5.6rem; gap: 0.4rem; align-items: center; min-height: 1.6rem; padding: 0 0.4rem; font-size: 0.84rem; color: var(--ink-2); white-space: nowrap; border-top: 1px solid var(--line); }
+.satellites-line b { font: 560 0.95rem/1.15rem var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.satellites-line > :nth-last-child(-n + 2) { font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; }
+.satellites-line.satellites-heads { border-top: 0; color: var(--ink-3); }
+.satellites-heads > span { font-size: 0.78rem; }
+button.satellites-line:hover { background: var(--raised); }
+.satellites-line[aria-pressed='true'] { background: var(--raised); }
+.satellites-line[aria-pressed='true'] .satellites-who b { color: var(--sky); }
+.satellites-line[data-silent], .satellites-line[data-silent] b { color: var(--ink-3); }
+.satellites-day { font: 600 0.92rem/1.2 var(--display); padding: 0.7rem 0.4rem 0.25rem; border-top: 1px solid var(--line); }
+.satellites-source { grid-column: 1 / -1; font-size: 0.8rem; color: var(--ink-3); padding-top: 0.5rem; }
+.satellites-line > span > small { font-size: 1em; }
+/* On a phone one below the other, and the list without the frequencies: they stand with the chosen pass */
+@container (max-width: 40rem) {
+  .satellites-big { display: block; overflow: auto; }
+  .satellites-big .satellites-dome { width: min(100%, 16rem); }
+  .satellites-big .satellites-left { overflow: visible; margin-bottom: 1rem; }
+  .satellites-line { grid-template-columns: minmax(0, 1fr) 5.2rem 2rem 5.2rem; padding: 0 0.2rem; }
+  .satellites-line > :nth-last-child(-n + 2), .satellites-line > span:not(.satellites-who) > small { display: none; }
+}

@@ -1,0 +1,56 @@
+.moon { container-type: size; }
+.moon-in { height: 100%; display: grid; grid-template-columns: min(100cqh, 40cqw) minmax(0, 1fr); gap: 0 1rem; }
+.moon-disc { width: 100%; aspect-ratio: 1; }
+.moon-disc canvas { display: block; width: 100%; height: 100%; }
+/* Lines that don't fit wrap into a second column nobody sees */
+.moon-facts { min-width: 0; min-height: 0; height: 100%; display: flex; flex-flow: column wrap; justify-content: center; overflow: hidden; font-size: 0.82rem; line-height: 1.3; color: var(--ink-2); }
+.moon-facts p { width: 100%; }
+.moon-name b { font: 600 1.05rem/1.2 var(--display); color: var(--ink); }
+.moon-name span { font: 520 1.05rem/1.2 var(--display); color: var(--ink-2); margin-left: 0.2rem; }
+.moon-where { display: flex; align-items: baseline; gap: 0.3rem; white-space: nowrap; }
+.moon-where b { font: 600 1.35rem/1.15 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.moon-where span { margin-right: 0.5rem; }
+.moon-where[data-down] b { font-size: 1.05rem; color: var(--ink-2); }
+.moon-verdict[data-good] { color: var(--open-4); }
+
+/* ── With more room: the coming days ── */
+.moon-in[data-tall] { grid-template-columns: 8.4rem minmax(0, 1fr); grid-template-rows: 8.4rem minmax(0, 1fr); gap: 0.6rem 1.2rem; }
+.moon-days { grid-column: 1 / -1; min-height: 0; display: flex; flex-direction: column; }
+.moon-in h3 { font: 600 1rem/1.3 var(--display); color: var(--ink); }
+.moon-key { flex: none; display: flex; align-items: baseline; gap: 0.9rem; font-size: 0.78rem; color: var(--ink-2); padding-bottom: 0.2rem; }
+.moon-key i { display: inline-block; width: 0.75rem; height: 0.55rem; border-radius: 0.14rem; margin-right: 0.35rem; background: var(--open-2); }
+.moon-key i[data-both], .moon-track i[data-both] { background: var(--open-4); }
+.moon-day { display: grid; grid-template-columns: 5rem 0.95rem minmax(0, 1fr) 2rem 3.7rem; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--ink-2); white-space: nowrap; }
+.moon-date { overflow: hidden; text-overflow: ellipsis; }
+.moon-day b { font: 580 0.9rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
+.moon-loss { font: 520 0.86rem/1 var(--display); font-variant-numeric: tabular-nums; text-align: right; }
+.moon-loss[data-good] { color: var(--open-4); }
+.moon-sign { display: block; width: 0.95rem; height: 0.95rem; }
+.moon-sign circle { fill: var(--line-2); }
+.moon-sign path { fill: #edf2ed; }
+:root[data-theme='day'] .moon-sign circle { fill: var(--ink-3); stroke: var(--ink-3); stroke-width: 0.14; }
+.moon-track { position: relative; height: 0.62rem; border-radius: 0.16rem; background: var(--raised); overflow: hidden; }
+.moon-track i { position: absolute; top: 0; bottom: 0; background: var(--open-2); }
+.moon-track u { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+.moon-hours { flex: none; font: 480 0.72rem/1.15rem var(--display); color: var(--ink-3); }
+.moon-hours > div { position: relative; height: 1.15rem; }
+.moon-hours > div span { position: absolute; transform: translateX(-50%); }
+.moon-hours > div span:first-child { transform: none; }
+.moon-hours > span { text-align: right; }
+
+.moon-in[data-big] { grid-template-columns: 12rem minmax(0, 15rem) minmax(0, 1fr); grid-template-rows: 12rem minmax(0, 1fr); gap: 1rem 1.6rem; }
+.moon-in[data-big] .moon-facts { font-size: 0.92rem; line-height: 1.45; }
+.moon-in[data-big] .moon-name b, .moon-in[data-big] .moon-name span { font-size: 1.35rem; }
+.moon-in[data-big] .moon-where b { font-size: 1.7rem; }
+.moon-month { min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.moon-in[data-big] .moon-day { grid-template-columns: 6.2rem 1.1rem minmax(0, 1fr) 2.6rem 4.2rem; gap: 0.8rem; font-size: 0.88rem; }
+.moon-in[data-big] .moon-track { height: 0.8rem; }
+.moon-in[data-big] .moon-sign { width: 1.1rem; height: 1.1rem; }
+@container (max-width: 44rem) {
+  .moon-in[data-big] { height: auto; grid-template-columns: 8rem minmax(0, 1fr); grid-template-rows: 8rem 10rem 24rem; gap: 0.8rem; }
+  .moon-in[data-big] .moon-facts { font-size: 0.82rem; line-height: 1.3; }
+  .moon-in[data-big] .moon-name b, .moon-in[data-big] .moon-name span, .moon-in[data-big] .moon-where b { font-size: 1.1rem; }
+  .moon-month { grid-column: 1 / -1; }
+  .moon-key { flex-wrap: wrap; }
+  .moon-in[data-big] .moon-day { grid-template-columns: 4.6rem 0.95rem minmax(0, 1fr) 2rem 3.5rem; gap: 0.35rem; font-size: 0.78rem; }
+}

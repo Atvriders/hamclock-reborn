@@ -1,0 +1,71 @@
+[
+ {
+  "id": "e10d2c31d6175b0b056086882893959fe2f854db09181f842dbc852e73bc84e5",
+  "dx_calls": [
+   "VA3VGR"
+  ],
+  "dx_grid": "FN25",
+  "freqs_modes": "436.888 down, FM",
+  "start_time": 1797992670.0,
+  "end_time": 1797993365.0,
+  "comment": "SSTV R36",
+  "activities": [
+   "Satellite"
+  ],
+  "activity_refs": [
+   {
+    "activity": "Satellite",
+    "id": "SO-131",
+    "ref_type": "SATELLITE"
+   }
+  ],
+  "source": "Hamsat",
+  "source_id": "2f3be797-030f-45b6-ac8d-e66857668ad0"
+ },
+ {
+  "id": "46e7f1bae014032297fc7f25f0558bdc761639e6fe61ca1b7b4f306a996791cf",
+  "dx_calls": [
+   "WH6WR"
+  ],
+  "dx_grid": "BL11",
+  "freqs_modes": "145.955 up, SSB",
+  "start_time": 1798010430.0,
+  "end_time": 1798011630.0,
+  "comment": "CQ New Zealand",
+  "activities": [
+   "Satellite"
+  ],
+  "activity_refs": [
+   {
+    "activity": "Satellite",
+    "id": "RS-44",
+    "ref_type": "SATELLITE"
+   }
+  ],
+  "source": "Hamsat",
+  "source_id": "8f9250b3-d192-4c2d-a6b7-88cb26fd0017"
+ },
+ {
+  "id": "8b7a3f58943e67797a4458bed6169cfd02352f407db54dab8628d2cdb2cd56ca",
+  "dx_calls": [
+   "OE5HKT/P"
+  ],
+  "dx_grid": "JN77iw",
+  "freqs_modes": "435.65 down, SSB",
+  "start_time": 1798015215.0,
+  "end_time": 1798016365.0,
+  "comment": "sota activation of OE/OO-291",
+  "activities": [
+   "Satellite"
+  ],
+  "activity_refs": [
+   {
+    "activity": "Satellite",
+    "id": "RS-44",
+    "ref_type": "SATELLITE"
+   }
+  ],
+  "source": "Hamsat",
+  "source_id": "efe44673-0e05-4420-81fe-bbd18f750e15"
+ }
+]
