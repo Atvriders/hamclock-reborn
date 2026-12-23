@@ -88,13 +88,15 @@ export function guessMode(khz, dxcc = null) {
 
 /** A comment fit to show: no links, mail addresses or control characters, at most 120 characters. */
 export function cleanComment(text, max = 120) {
-  const t = String(text ?? '')
+  // Strangers type these. Cut first, then look: a line of some thousand "@" would keep the patterns below busy for minutes.
+  const whole = (s) => s.replace(/[\ud800-\udbff]$/, ''); // never half an emoji
+  const t = whole(String(text ?? '').slice(0, 500))
     // Control characters, and the invisible ones that reverse or hide text
     .replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, ' ')
     .replace(/^\s*\[[^\]]*\b(?:feed|pota|sota|wwff|gma|parc)\b[^\]]*\]/i, ' ') // where GMA copied it from
-    .replace(/\S+@\S+\.\S+|(?:https?:|www\.)\S*|\b(?:[\w-]+\.)+[a-z]{2,}\/\S*/gi, ' ')
+    .replace(/[^\s@]+@[^\s@]+\.[^\s@]+|(?:https?:|www\.)\S*|\b(?:[\w-]+\.)+[a-z]{2,}\/\S*/gi, ' ')
     .replace(/\s+/g, ' ').trim();
-  return t.length <= max ? t : `${t.slice(0, max - 1).replace(/[\ud800-\udbff]$/, '').trimEnd()}…`; // never half an emoji
+  return t.length <= max ? t : `${whole(t.slice(0, max - 1)).trimEnd()}…`;
 }
 
 const KIND = { POTA: 'pota', SOTA: 'sota', WWFF: 'wwff' };

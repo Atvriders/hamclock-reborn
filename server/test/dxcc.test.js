@@ -66,6 +66,9 @@ describe('calls', () => {
     for (const x of ['', null, undefined, 42, {}, 'HELLO', 'WQNV', '73', 'TNX73', 'VP9', '/P', 'K1 ABC', '<b>', 'A'.repeat(500)]) assert.equal(lookupCall(x), null, String(x).slice(0, 20));
     assert.equal(looksLikeCall('HF0PAS'), true);
     assert.equal(looksLikeCall('CQ'), false);
+    const start = performance.now();
+    assert.equal(looksLikeCall(`K1ABC${'/'.repeat(100_000)}P`), false);
+    assert.ok(performance.now() - start < 200, 'a run of slashes costs no time');
   });
 
   test('the whole answer', () => {

@@ -131,8 +131,9 @@ const TELEMETRY_SECTIONS = ['app', 'host', 'display', 'versions', 'perf', 'serve
 // The global body-parser skips this exact path (see top of file). Match the
 // way Express matches: case-insensitively and ignoring a trailing slash.
 function isTelemetryIngestPath(p) {
-  const norm = String(p || '').toLowerCase().replace(/\/+$/, '');
-  return norm === TELEMETRY_ROUTE;
+  // A path this long isn't ours, and thousands of slashes would keep the pattern busy
+  if (!p || p.length > 100) return false;
+  return p.toLowerCase().replace(/\/+$/, '') === TELEMETRY_ROUTE;
 }
 
 // ---------------------------------------------------------------------------

@@ -123,8 +123,11 @@ const STATES = {
 // them are also prefixes (LH Norway, YL Latvia), but nobody means that.
 const NOT_A_PLACE = new Set('P M A B H J L N O Q R S T U V X Y Z PM MP LH LT LS HQ FF YL AA AE AG KT 2M 4M 6M'.split(' '));
 
-/** "k1abc-9 " and "K1ABC-#" -> "K1ABC" */
-export const bareCall = (call) => String(call ?? '').trim().toUpperCase().replace(/-.*$/, '').replace(/^\/+|\/+$/g, '');
+/** "k1abc-9 " and "K1ABC-#" -> "K1ABC"; '' when it is far too long for a call (thousands of slashes would keep the last pattern busy). */
+export function bareCall(call) {
+  const c = String(call ?? '').trim();
+  return c.length > 40 ? '' : c.toUpperCase().replace(/-.*$/, '').replace(/^\/+|\/+$/g, '');
+}
 
 /** Has the shape of a callsign, with or without /P, VP9/ and the like. */
 export function looksLikeCall(call) {

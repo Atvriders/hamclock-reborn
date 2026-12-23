@@ -248,6 +248,13 @@ describe('comments and places', () => {
     assert.equal(cleanComment('x'.repeat(500)).length, 120);
     assert.ok(cleanComment('😀'.repeat(200)).length <= 120 && cleanComment('😀'.repeat(200)).isWellFormed());
     assert.equal(cleanComment(null), '');
+    assert.equal(cleanComment(`${' '.repeat(499)}😀`), '');
+  });
+
+  test('a hostile comment costs no time', () => {
+    const start = performance.now();
+    for (const bit of ['@', 'a@', 'a.', 'a', '-', ' ', '[ pota ', 'www.', 'a@b.c ']) assert.ok(cleanComment(bit.repeat(200_000)).length <= 120);
+    assert.ok(performance.now() - start < 500, 'two thousand "@" once took four seconds');
   });
 
   test('locators', () => {
