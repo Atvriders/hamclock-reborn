@@ -317,6 +317,7 @@ export function mountLegacy(app, replace = {}) {
 
   get('/api/solar', () => solar(from.space()));
   get('/api/bands', () => bands(from.ratings(), from.space()));
+  // HamHQ Lite shows these while HamQTH has none: _dx_from_hamhq in its server.py
   get('/api/dxspots', () => newest(from.spots().data, 'dx', 30).map(dxSpot));
   get('/api/pota/spots', () => newest(from.spots().data, 'pota').map(potaSpot));
   get('/api/sota/spots', () => newest(from.spots().data, 'sota').map(sotaSpot));

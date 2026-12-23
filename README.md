@@ -374,7 +374,7 @@ The addresses of version 1 still work, with the same fields:
 |----------|-------------|
 | `GET /api/solar` | Solar/space weather (Kp, SFI, SSN, A-Index, X-Ray, Solar Wind) |
 | `GET /api/bands` | HF band ratings for day and night (N0NBH, HamQSL) |
-| `GET /api/dxspots` | The 30 newest DX spots |
+| `GET /api/dxspots` | The 30 newest DX spots. HamHQ Lite shows them while HamQTH has none |
 | `GET /api/pota/spots`, `GET /api/sota/spots` | Parks and summits on the air |
 | `GET /api/satellites`, `GET /api/satellites/tles` | Satellite positions, orbital elements |
 | `GET /api/iss-pass?lat=&lng=` | Next ISS pass |
