@@ -5,7 +5,7 @@
 //   (or node --test server/test/  — plain node:test, no dependencies)
 //
 // Each group boots the real server as a child process against a throwaway
-// storage directory and a free port, with HAMCLOCK_DISABLE_POLLING=1 so the
+// storage directory and a free port, with HAMHQ_DISABLE_POLLING=1 so the
 // suite never touches the network.
 
 import { test, describe, before, after } from 'node:test';
@@ -110,7 +110,7 @@ function freePort() {
 class Harness {
   constructor(env = {}) {
     this.extraEnv = env;
-    this.dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hamclock-telemetry-'));
+    this.dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hamhq-telemetry-'));
   }
 
   async start() {
@@ -119,8 +119,8 @@ class Harness {
       env: {
         ...process.env,
         PORT: String(this.port),
-        HAMCLOCK_TELEMETRY_DIR: this.dir,
-        HAMCLOCK_DISABLE_POLLING: '1',
+        HAMHQ_TELEMETRY_DIR: this.dir,
+        HAMHQ_DISABLE_POLLING: '1',
         ...this.extraEnv,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -553,7 +553,7 @@ describe('POST /api/telemetry — rate limiting', () => {
 
 // ===========================================================================
 describe('GET /api/telemetry/reports', () => {
-  const h = new Harness({ HAMCLOCK_TELEMETRY_RATE_HOUR: '50' });
+  const h = new Harness({ HAMHQ_TELEMETRY_RATE_HOUR: '50' });
   before(async () => {
     await h.start();
     await h.postJson(validReport(), { ip: '203.0.113.31' });
@@ -866,10 +866,10 @@ describe('GET /api/telemetry/reports — stored records with any `server` value'
 // ===========================================================================
 describe('storage is bounded and survives restart', () => {
   const h = new Harness({
-    HAMCLOCK_TELEMETRY_RATE_HOUR: '500',
-    HAMCLOCK_TELEMETRY_RATE_DAY: '500',
-    HAMCLOCK_TELEMETRY_MAX_PER_DEVICE: '3',
-    HAMCLOCK_TELEMETRY_MAX_REPORTS: '5',
+    HAMHQ_TELEMETRY_RATE_HOUR: '500',
+    HAMHQ_TELEMETRY_RATE_DAY: '500',
+    HAMHQ_TELEMETRY_MAX_PER_DEVICE: '3',
+    HAMHQ_TELEMETRY_MAX_REPORTS: '5',
   });
   before(() => h.start());
   after(() => h.cleanup());

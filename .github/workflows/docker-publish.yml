@@ -2,8 +2,8 @@ name: Build and Push Docker Images
 
 # CI-aware: same workflow runs on both Gitea Actions (act_runner) and GitHub
 # Actions. The registry it pushes to depends on which CI is running:
-#   - Gitea  → git.waterburp.com  (the canonical target — docker-compose pulls here)
-#   - GitHub → ghcr.io            (mirror; available as a backup pull source)
+#   - GitHub → ghcr.io            (docker-compose pulls from here)
+#   - Gitea  → git.waterburp.com
 # Both CIs use a secret named REGISTRY_TOKEN — on Gitea it's a Gitea PAT, on
 # GitHub it's a GitHub PAT with write:packages scope.
 #
@@ -19,6 +19,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     strategy:
       fail-fast: false
       matrix:
@@ -49,6 +52,8 @@ jobs:
           username: Atvriders
           password: ${{ secrets.REGISTRY_TOKEN }}
 
+      # The names from before the site was called HamHQ, so that whoever
+      # installed it then keeps getting updates without changing anything.
       - uses: docker/build-push-action@v5
         with:
           context: ${{ matrix.context }}
@@ -56,3 +61,21 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64,linux/arm/v7
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/hamclock-reborn-${{ matrix.name }}:latest
+
+      # The same build under its present name; everything comes from the cache of
+      # the step above. On GitHub it is pushed with this run's own token, because
+      # a package first made that way is public like the repository, while one
+      # made with a PAT starts out private.
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.server_url == 'https://github.com' && github.actor || 'Atvriders' }}
+          password: ${{ github.server_url == 'https://github.com' && secrets.GITHUB_TOKEN || secrets.REGISTRY_TOKEN }}
+
+      - uses: docker/build-push-action@v5
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          push: true
+          platforms: linux/amd64,linux/arm64,linux/arm/v7
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/hamhq-${{ matrix.name }}:latest

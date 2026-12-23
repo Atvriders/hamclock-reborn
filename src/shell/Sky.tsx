@@ -6,6 +6,7 @@ import { fullHours, time, when } from '../lib/format.ts';
 import { moonAt } from '../lib/moon.ts';
 import { rem, useDraw, useSize } from '../ui/canvas.ts';
 import { lift, paintMoon, paintSky, paintStation, paintSun } from './skyPicture.ts';
+import { spread } from '../layout/spread.ts';
 import { Clock } from './Clock.tsx';
 import { DayAhead } from './DayAhead.tsx';
 
@@ -69,6 +70,8 @@ export function Sky() {
 
   const hours = useMemo(() => fullHours(now, now + DAY_AHEAD, timeMode), [now, timeMode]);
   const every = size.w - x0 < em * 44 ? 6 : 3;
+  // "Sunrise 12:16Z" is about 6 em wide
+  const places = spread(events.map((e) => xOf(e.t)), em * 6.5, x0 + em * 4, size.w - em * 4.6);
 
   return (<>
     {phone && <Clock />}
@@ -86,8 +89,8 @@ export function Sky() {
               </span>
             ))}
           </div>
-          {events.map((e) => (
-            <span key={e.t} className="sky-sun" style={{ left: Math.max(x0 + em * 4, Math.min(xOf(e.t), size.w - em * 4.6)), top: horizon }}>
+          {events.map((e, i) => (
+            <span key={e.t} className="sky-sun" style={{ left: places[i], top: horizon }}>
               {e.kind === 'sunrise' ? 'Sunrise' : 'Sunset'} {time(e.t, timeMode)}
             </span>
           ))}

@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const folder = mkdtempSync(path.join(os.tmpdir(), 'dxcc-'));
-process.env.HAMCLOCK_CACHE_DIR = folder;
+process.env.HAMHQ_CACHE_DIR = folder;
 const { bareCall, ctyJson, entityByDxcc, entityByName, lookupCall, looksLikeCall, parseCty, parseWanted, rankOf } = await import('../src/feeds/dxcc.js');
 const { refresh } = await import('../src/feeds/core.js');
 after(() => { mock.restoreAll(); rmSync(folder, { recursive: true, force: true }); });

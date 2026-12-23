@@ -1,6 +1,6 @@
-# HamClock Reborn
+# <img src="public/icon.svg" alt="" width="34"> HamHQ
 
-**[https://hamclock-reborn.org](https://hamclock-reborn.org/)**
+**[hamHQ.app](https://hamhq.app/)**
 
 A full-screen dashboard for radio amateurs that answers one question: **what should I look for, and when?**
 
@@ -66,8 +66,8 @@ The page loads nothing from anywhere but its own server: no trackers, no outside
 On any computer with [Docker](https://docs.docker.com/get-docker/):
 
 ```bash
-git clone https://github.com/Atvriders/hamclock-reborn.git
-cd hamclock-reborn
+git clone https://github.com/Atvriders/hamclock-reborn.git hamhq
+cd hamhq
 docker compose up -d
 ```
 
@@ -87,7 +87,7 @@ Without Docker, see [Native Install](#option-1-native-install-no-docker). The sa
 | Pi 2 | 1GB | 32-bit | Docker or Native | Add swap recommended |
 | Pi Zero 2 W | 512MB | 64-bit or 32-bit | Native recommended | Add swap, Docker possible but tight |
 | Pi Zero W | 512MB | 32-bit | Native only | ARM6 unofficial Node.js, add swap |
-| **Pi 1** | 512MB | 32-bit | **[HamClock Pi1 Lite](https://github.com/Atvriders/hamclock-pi1)** | Lightweight version — see below |
+| **Pi 1** | 512MB | 32-bit | **[HamHQ Lite](https://github.com/Atvriders/hamclock-pi1)** | Lightweight version — see below |
 
 Docker images support amd64, arm64 (64-bit), and arm/v7 (32-bit). All Pi models except Pi Zero W and Pi 1 can use Docker.
 
@@ -96,11 +96,11 @@ Docker images support amd64, arm64 (64-bit), and arm/v7 (32-bit). All Pi models 
 
 The Pi 1 (700MHz ARMv6, 512MB RAM) cannot run the full version. A dedicated lightweight build is available:
 
-**[HamClock Pi1 Lite](https://github.com/Atvriders/hamclock-pi1)** boots straight into a full-screen dashboard on the Pi's own monitor, with solar conditions, HF band conditions, DX spots, maps and clocks. It needs only Python: no Node.js, no browser, no build step.
+**[HamHQ Lite](https://github.com/Atvriders/hamclock-pi1)** boots straight into a full-screen dashboard on the Pi's own monitor, with solar conditions, HF band conditions, DX spots, maps and clocks. It needs only Python: no Node.js, no browser, no build step.
 
 **One-line install** (no GitHub needed):
 ```bash
-curl -sL https://hamclock-reborn.org/downloads/pi1-install.sh | bash
+curl -sL https://hamhq.app/downloads/pi1-install.sh | bash
 ```
 
 ---
@@ -162,11 +162,11 @@ rm -rf node-v20.11.0-linux-armv6l*
 node --version   # Should show v20.11.0
 ```
 
-#### Step 5: Clone and Install HamClock Reborn
+#### Step 5: Clone and Install HamHQ
 
 ```bash
-git clone https://github.com/Atvriders/hamclock-reborn.git
-cd hamclock-reborn
+git clone https://github.com/Atvriders/hamclock-reborn.git hamhq
+cd hamhq
 
 # What the page is built from
 npm install
@@ -187,18 +187,18 @@ npm run build
 
 #### Step 7: Install PM2 (Process Manager)
 
-PM2 keeps HamClock running in the background and auto-starts on boot:
+PM2 keeps HamHQ running in the background and auto-starts on boot:
 
 ```bash
 sudo npm install -g pm2
 ```
 
-#### Step 8: Start HamClock Reborn
+#### Step 8: Start HamHQ
 
 One process serves both the page and its data:
 
 ```bash
-PORT=3012 pm2 start server/src/server.js --name hamclock
+PORT=3012 pm2 start server/src/server.js --name hamhq
 
 # Save PM2 config so it survives reboots
 pm2 save
@@ -220,19 +220,19 @@ Find your Pi's IP with `hostname -I`.
 #### Updating
 
 ```bash
-cd ~/hamclock-reborn
+cd ~/hamhq
 git pull
 npm install
 cd server && npm install && cd ..
 npm run build
-pm2 restart hamclock
+pm2 restart hamhq
 ```
 
-If you installed version 1, it ran as two processes. Replace them once with the new one:
+If `pm2 list` still shows it under its old name, replace that once:
 
 ```bash
-pm2 delete hamclock-backend hamclock-frontend
-PORT=3012 pm2 start server/src/server.js --name hamclock
+pm2 delete hamclock      # from version 1: pm2 delete hamclock-backend hamclock-frontend
+PORT=3012 pm2 start server/src/server.js --name hamhq
 pm2 save
 ```
 
@@ -303,8 +303,8 @@ docker-compose --version
 #### Step 5: Clone and Start
 
 ```bash
-git clone https://github.com/Atvriders/hamclock-reborn.git
-cd hamclock-reborn
+git clone https://github.com/Atvriders/hamclock-reborn.git hamhq
+cd hamhq
 docker compose up -d
 ```
 
@@ -320,8 +320,8 @@ http://<your-pi-ip>:3012
 
 ```bash
 # View logs
-docker logs hamclock-backend
-docker logs hamclock-frontend
+docker logs hamhq-backend
+docker logs hamhq-frontend
 
 # Restart
 docker compose restart
@@ -341,16 +341,16 @@ curl http://localhost:3012/api/health
 
 ## Server Settings
 
-All optional; everything works without them.
+All optional; everything works without them. The names from before, beginning with `HAMCLOCK_`, still work.
 
 | Variable | What it does | Default |
 |----------|--------------|---------|
 | `PORT` | Port the server listens on | `3013` |
-| `HAMCLOCK_CLIENT_NAME` | How the server introduces itself to the data sources. If you run a public copy, some of them like to know whose it is: `MyClock/1.0 (+https://example.org)` | `ham-dashboard/2.0` |
-| `HAMCLOCK_CACHE_DIR` | Where the last good data is kept, so that a restart doesn't begin with an empty screen | `server/data/cache` |
-| `HAMCLOCK_WEB_DIR` | The built page, for running without nginx | `dist` |
-| `HAMCLOCK_TELEMETRY_DIR` | Where diagnostics reports from Pi 1 clients are kept | `server/data/telemetry` |
-| `HAMCLOCK_DISABLE_POLLING` | `1` keeps the server off the network, for tests | – |
+| `HAMHQ_CLIENT_NAME` | How the server introduces itself to the data sources. If you run a public copy, some of them like to know whose it is: `MyShack/1.0 (+https://example.org)` | `ham-dashboard/2.0` |
+| `HAMHQ_CACHE_DIR` | Where the last good data is kept, so that a restart doesn't begin with an empty screen | `server/data/cache` |
+| `HAMHQ_WEB_DIR` | The built page, for running without nginx | `dist` |
+| `HAMHQ_TELEMETRY_DIR` | Where diagnostics reports from Pi 1 clients are kept | `server/data/telemetry` |
+| `HAMHQ_DISABLE_POLLING` | `1` keeps the server off the network, for tests | – |
 
 ## API Endpoints
 
@@ -388,8 +388,8 @@ The addresses of version 1 still work, with the same fields:
 
 ### Pi 1 Diagnostics Reports
 
-This backend accepts the optional diagnostics reports sent by the [HamClock
-Pi1](https://github.com/Atvriders/hamclock-pi1) pygame client. The project has
+This backend accepts the optional diagnostics reports sent by [HamHQ
+Lite](https://github.com/Atvriders/hamclock-pi1) on a Pi 1. The project has
 no ARMv6 hardware, so these reports are how real Pi 1 display drivers, colour
 depths, frame times, and MUF rasterize durations get measured at all.
 
@@ -398,7 +398,7 @@ confirms an on-screen dialog. Nothing is collected automatically, and this
 server never initiates contact with a Pi.
 
 **Where the data lands** (`server/data/telemetry/`, override with
-`HAMCLOCK_TELEMETRY_DIR`):
+`HAMHQ_TELEMETRY_DIR`):
 
 - `reports.jsonl` — one JSON line per accepted report. Holds the metadata, the
   Pi's own `/api/diagnostics` body, a salted **hash** of the sender IP and a
@@ -423,8 +423,8 @@ Ingest is hardened against abuse: 1 MB body cap, JSON-only, strict allow-list of
 top-level keys (unknown fields are rejected outright), schema pinning,
 screenshots validated as real PNGs by magic bytes, and per-IP rate limits on
 both the write and read routes. Relevant env vars:
-`HAMCLOCK_TELEMETRY_RATE_HOUR`, `HAMCLOCK_TELEMETRY_RATE_DAY`,
-`HAMCLOCK_TELEMETRY_MAX_PER_DEVICE`, `HAMCLOCK_TELEMETRY_MAX_REPORTS`.
+`HAMHQ_TELEMETRY_RATE_HOUR`, `HAMHQ_TELEMETRY_RATE_DAY`,
+`HAMHQ_TELEMETRY_MAX_PER_DEVICE`, `HAMHQ_TELEMETRY_MAX_REPORTS`.
 
 Note that a screenshot shows the operator's callsign in the header, so a report
 with one attached is not anonymous. The Pi client states this plainly in its
@@ -482,15 +482,15 @@ npm test           # Node 24; the tests in server/ also run on Node 20
 
 **The page says it can't reach its server, or 502 Bad Gateway:**
 - The server isn't running or is still starting
-- Docker: `docker logs hamclock-backend`
-- Native: `pm2 logs hamclock`
+- Docker: `docker logs hamhq-backend`
+- Native: `pm2 logs hamhq`
 
 **The page looks like an old version after an update:**
 - Reload it once with Ctrl+Shift+R (Cmd+Shift+R on a Mac)
 
 **Docker DNS issues:**
 - The backend container uses explicit DNS servers (`8.8.8.8`, `1.1.1.1`)
-- Check `docker logs hamclock-backend` for DNS errors
+- Check `docker logs hamhq-backend` for DNS errors
 
 **The grid square is wrong:**
 - The lookup uses the address you registered with the FCC (callook.info) or HamDB.org
@@ -499,11 +499,18 @@ npm test           # Node 24; the tests in server/ also run on Node 20
 **Dragging the map or the time is slow:**
 - The map is drawn by the browser, which needs a working graphics driver to be smooth. A smaller window, or a lower screen resolution, helps on small computers.
 
-## Why "Reborn"?
+## The name
 
-Inspired by the original HamClock by WB0OEW (Elwood Downey). HamClock Reborn is a modern, open-source alternative that runs in any browser — no dedicated hardware required (though it looks great on a Raspberry Pi with a touchscreen!).
+HQ as in headquarters: the one screen in the shack that knows what is going on. Until December 2026 this was HamClock Reborn, inspired by the original HamClock by WB0OEW (Elwood Downey).
 
-73 de the HamClock Reborn team
+If you installed it under the old name, update as usual. Nothing is lost:
+
+- **Docker:** `git pull`, then `docker compose up -d`. Leave your folder's name as it is, because Docker finds the stored data by it. The containers are now called `hamhq-frontend` and `hamhq-backend`. The old image names, `hamclock-reborn-…`, get the same updates.
+- **Without Docker:** see [Updating](#updating).
+- **HamHQ Lite on a Pi 1:** run the [one-line install](#raspberry-pi-1--lightweight-version) again.
+- Your callsign and settings stay in your browser, and server settings that begin with `HAMCLOCK_` still work.
+
+73 de the HamHQ team
 
 ---
 

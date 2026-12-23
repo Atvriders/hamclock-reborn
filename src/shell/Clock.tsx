@@ -1,6 +1,7 @@
 import { useApp, useSettings, useStation } from '../data/store.ts';
 import { useNow } from '../data/clock.ts';
 import { time } from '../lib/format.ts';
+import { Brand } from '../ui/marks.tsx';
 
 /** UTC large, because that's what goes in the log; local time underneath. */
 export function Clock() {
@@ -22,9 +23,10 @@ export function Clock() {
         <span>{other}</span>
       </div>
       <div className="clock-row">
+        <Brand />
         {at === null ? (
           <button type="button" className="station" data-new={!known || undefined} onClick={() => show('setup')} data-tip={known ? 'Change your callsign or place' : undefined}>
-            {known ? <><b>{station.call || 'My station'}</b> {station.grid}</> : <b>Set your callsign or grid</b>}
+            {known ? <><b>{station.call || 'My station'}</b> {station.grid}</> : <b>Set your station</b>}
           </button>
         ) : (
           <button type="button" className="back" onClick={() => look(null)}>Back to now</button>

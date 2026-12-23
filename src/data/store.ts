@@ -39,28 +39,28 @@ export const DEFAULTS: Settings = {
   order: [...DEFAULT_ORDER], hidden: [], bands: [], modes: [], watch: [], mapView: 'flat',
 };
 
-// The callsign and place keys are older than this version: keep them, so nobody has to set up twice
-const KEY = 'hamclock_settings';
-const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
+// Until the site was called HamHQ its keys began with "hamclock_": still read, so nobody has to set up twice
+const NAME = 'hamhq_', OLD = 'hamclock_';
+const read = (k: string): string | null => { try { return localStorage.getItem(NAME + k) ?? localStorage.getItem(OLD + k); } catch { return null; } };
 const write = (k: string, v: string | null) => {
-  try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private window */ }
+  try { if (v === null) localStorage.removeItem(NAME + k); else localStorage.setItem(NAME + k, v); localStorage.removeItem(OLD + k); } catch { /* private window */ }
 };
 
 export function loadStation(): Station | null {
-  const grid = (read('hamclock_grid') || '').trim();
-  const lat = parseFloat(read('hamclock_lat') || ''), lon = parseFloat(read('hamclock_lng') || '');
+  const grid = (read('grid') || '').trim();
+  const lat = parseFloat(read('lat') || ''), lon = parseFloat(read('lng') || '');
   const typed = gridToLatLon(grid);
   let at: LatLon | null = Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0) ? { lat, lon } : null;
   // A hand-typed grid used to be saved without moving the station: the grid is what the operator meant
   if (typed && (!at || !latLonToGrid(at.lat, at.lon, 6).toUpperCase().startsWith(grid.toUpperCase().slice(0, 4)))) at = typed;
   if (!at) return null;
-  return { ...at, call: (read('hamclock_callsign') || '').toUpperCase(), grid: typed ? grid : latLonToGrid(at.lat, at.lon, 6) };
+  return { ...at, call: (read('callsign') || '').toUpperCase(), grid: typed ? grid : latLonToGrid(at.lat, at.lon, 6) };
 }
 export function saveStation(s: Station | null) {
-  write('hamclock_callsign', s ? s.call : null);
-  write('hamclock_grid', s ? s.grid : null);
-  write('hamclock_lat', s ? String(s.lat) : null);
-  write('hamclock_lng', s ? String(s.lon) : null);
+  write('callsign', s ? s.call : null);
+  write('grid', s ? s.grid : null);
+  write('lat', s ? String(s.lat) : null);
+  write('lng', s ? String(s.lon) : null);
 }
 
 /** Saved settings from any earlier version, with whatever is missing or strange replaced. */
@@ -84,7 +84,7 @@ export function cleanSettings(raw: unknown): Settings {
     mapView: one(s.mapView, ['flat', 'beam'], 'flat'),
   };
 }
-const loadSettings = (): Settings => { try { return cleanSettings(JSON.parse(read(KEY) || '{}')); } catch { return cleanSettings({}); } };
+const loadSettings = (): Settings => { try { return cleanSettings(JSON.parse(read('settings') || '{}')); } catch { return cleanSettings({}); } };
 
 interface App {
   station: Station | null;
@@ -110,12 +110,12 @@ interface App {
 
 export const useApp = create<App>((set, get) => ({
   station: loadStation(),
-  skipped: read('hamclock_setup_skipped') === 'true' || read('hamclock_setup_skipped') === '1',
+  skipped: read('setup_skipped') === 'true' || read('setup_skipped') === '1',
   settings: loadSettings(),
   at: null, band: null, target: null, big: null, dialog: null,
   setStation: (station) => { saveStation(station); set({ station, target: null }); },
-  skip: () => { write('hamclock_setup_skipped', 'true'); set({ skipped: true, dialog: null }); },
-  set: (p) => { const settings = cleanSettings({ ...get().settings, ...p }); write(KEY, JSON.stringify(settings)); set({ settings }); },
+  skip: () => { write('setup_skipped', 'true'); set({ skipped: true, dialog: null }); },
+  set: (p) => { const settings = cleanSettings({ ...get().settings, ...p }); write('settings', JSON.stringify(settings)); set({ settings }); },
   look: (at) => set({ at }),
   pickBand: (band) => set({ band }),
   aim: (target) => set({ target }),

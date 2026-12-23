@@ -2,19 +2,23 @@ version: '3.8'
 
 services:
   frontend:
-    image: ghcr.io/atvriders/hamclock-reborn-frontend:latest
-    container_name: hamclock-frontend
+    image: ghcr.io/atvriders/hamhq-frontend:latest
+    container_name: hamhq-frontend
     ports:
       - "3012:3012"
     restart: unless-stopped
     depends_on:
       - backend
     networks:
-      - hamclock
+      hamclock:
+        # What this container was called before. A tunnel or proxy on this
+        # network that asks for it by that name still finds it.
+        aliases:
+          - hamclock-frontend
 
   backend:
-    image: ghcr.io/atvriders/hamclock-reborn-backend:latest
-    container_name: hamclock-backend
+    image: ghcr.io/atvriders/hamhq-backend:latest
+    container_name: hamhq-backend
     ports:
       - "3013:3013"
     restart: unless-stopped
@@ -38,6 +42,8 @@ services:
     networks:
       - hamclock
 
+# These two keep the names from before the site was called HamHQ. Docker finds
+# the stored data by the volume's name: under a new one it would start empty.
 volumes:
   hamclock-telemetry:
 

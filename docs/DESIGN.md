@@ -1,4 +1,4 @@
-# How HamClock Reborn works
+# How HamHQ works
 
 For anyone who wants to change it. It says what the program is for, how the
 pieces fit together, and how to add a source or a panel.
@@ -186,6 +186,10 @@ trouble; sky blue is the moon and satellites. Text wears text colours, and colou
 never the only sign of anything. Saira for figures and names people scan for,
 Atkinson Hyperlegible Next for sentences. Charts have one value axis, a tooltip with
 exact figures, and a sentence for people who can't see them.
+
+The name at the top is `Brand` in `ui/marks.tsx`. Its second H is two masts with the
+sun coming up between them, and `public/icon.svg` is that same H. The two PNG icons
+are the same drawing with more room around it, because phones crop them round.
 
 ## Tests
 

@@ -9,6 +9,7 @@ import { startFeeds } from './feeds/core.js';
 import { mountApi } from './api.js';
 import { mountLegacy } from './legacy.js';
 import { mountPage } from './page.js';
+import { env } from './env.js';
 
 const app = express();
 const PORT = Number.parseInt(process.env.PORT, 10) || 3013;
@@ -26,9 +27,9 @@ app.use((req, res, next) => {
   return globalJsonParser(req, res, next);
 });
 
-// HAMCLOCK_DISABLE_POLLING=1 keeps the process off the network altogether, for
+// HAMHQ_DISABLE_POLLING=1 keeps the process off the network altogether, for
 // tests: no feed starts, and what is normally fetched on request is not.
-const OFFLINE = process.env.HAMCLOCK_DISABLE_POLLING === '1';
+const OFFLINE = env('DISABLE_POLLING') === '1';
 const unplugged = {
   weather: async () => ({ data: null, at: null, freshMs: 0, error: 'this server runs without a network', source: '' }),
   sunImage: async () => null,
@@ -40,7 +41,7 @@ mountLegacy(app, OFFLINE ? unplugged : {});
 // ===========================================================================
 // OPT-IN DIAGNOSTICS TELEMETRY
 // ---------------------------------------------------------------------------
-// Receiving half of the HamClock Pi 1B opt-in diagnostics feature. The kiosk
+// Receiving half of the HamHQ Lite (Pi 1B) opt-in diagnostics feature. The kiosk
 // NEVER sends on its own: a report is transmitted only when the operator
 // presses "send" on the device, every single time. This endpoint just accepts
 // what arrives.
@@ -68,8 +69,8 @@ const __filename_srv = fileURLToPath(import.meta.url);
 const __dirname_srv = path.dirname(__filename_srv);
 
 function envInt(name, def, min, max) {
-  const raw = process.env[name];
-  if (raw === undefined || raw === '') return def;
+  const raw = env(name);
+  if (raw === undefined) return def;
   const n = Number.parseInt(raw, 10);
   if (!Number.isFinite(n) || n < min || n > max) return def;
   return n;
@@ -77,10 +78,10 @@ function envInt(name, def, min, max) {
 
 // Storage lives next to the app (server/data/... locally, /app/data/... in the
 // container image, whose WORKDIR is /app and entrypoint is src/server.js).
-// HAMCLOCK_TELEMETRY_DIR overrides it — used by the tests, and useful for
+// HAMHQ_TELEMETRY_DIR overrides it — used by the tests, and useful for
 // pointing at a mounted volume in production.
-const TELEMETRY_DIR = process.env.HAMCLOCK_TELEMETRY_DIR
-  ? path.resolve(process.env.HAMCLOCK_TELEMETRY_DIR)
+const TELEMETRY_DIR = env('TELEMETRY_DIR')
+  ? path.resolve(env('TELEMETRY_DIR'))
   : path.resolve(__dirname_srv, '..', 'data', 'telemetry');
 const TELEMETRY_SHOTS_DIR = path.join(TELEMETRY_DIR, 'shots');
 const TELEMETRY_LOG_PATH = path.join(TELEMETRY_DIR, 'reports.jsonl');
@@ -99,13 +100,13 @@ const TELEMETRY_LIMITS = {
   maxArray: 64,
   maxDepth: 6,
   // Rate limiting (per client IP)
-  perHour: envInt('HAMCLOCK_TELEMETRY_RATE_HOUR', 10, 1, 100_000),
-  perDay: envInt('HAMCLOCK_TELEMETRY_RATE_DAY', 60, 1, 1_000_000),
-  readsPerHour: envInt('HAMCLOCK_TELEMETRY_READ_RATE_HOUR', 120, 1, 1_000_000),
+  perHour: envInt('TELEMETRY_RATE_HOUR', 10, 1, 100_000),
+  perDay: envInt('TELEMETRY_RATE_DAY', 60, 1, 1_000_000),
+  readsPerHour: envInt('TELEMETRY_READ_RATE_HOUR', 120, 1, 1_000_000),
   maxRateKeys: 5_000,                // bounded: the key map is itself a DoS vector
   // Disk
-  maxReportsPerDevice: envInt('HAMCLOCK_TELEMETRY_MAX_PER_DEVICE', 25, 1, 100_000),
-  maxReportsTotal: envInt('HAMCLOCK_TELEMETRY_MAX_REPORTS', 500, 1, 1_000_000),
+  maxReportsPerDevice: envInt('TELEMETRY_MAX_PER_DEVICE', 25, 1, 100_000),
+  maxReportsTotal: envInt('TELEMETRY_MAX_REPORTS', 500, 1, 1_000_000),
   maxShotBytesTotal: 100 * 1024 * 1024,
   maxLogBytes: 32 * 1024 * 1024,
   // Read API
@@ -895,9 +896,9 @@ mountPage(app);
 // and fetch in the background
 // ---------------------------------------------------------------------------
 app.listen(PORT, () => {
-  console.log(`HamClock Reborn server running on http://localhost:${PORT}`);
+  console.log(`HamHQ server running on http://localhost:${PORT}`);
   if (OFFLINE) {
-    console.log('[startup] Background data fetches disabled (HAMCLOCK_DISABLE_POLLING=1)');
+    console.log('[startup] Background data fetches disabled (HAMHQ_DISABLE_POLLING=1)');
     return;
   }
   startFeeds().catch((err) => console.error(`[startup] Feeds did not start: ${err.message}`));

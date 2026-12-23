@@ -13,14 +13,15 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { env } from '../env.js';
 
 // Sources like to know who is calling. A generic name by default; whoever runs
-// a public copy can name it, e.g. HAMCLOCK_CLIENT_NAME="MyClock/1.0 (+https://…)".
-export const CLIENT_NAME = process.env.HAMCLOCK_CLIENT_NAME || 'ham-dashboard/2.0';
+// a public copy can name it, e.g. HAMHQ_CLIENT_NAME="MyShack/1.0 (+https://…)".
+export const CLIENT_NAME = env('CLIENT_NAME') || 'ham-dashboard/2.0';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const CACHE_DIR = process.env.HAMCLOCK_CACHE_DIR
-  ? path.resolve(process.env.HAMCLOCK_CACHE_DIR)
+export const CACHE_DIR = env('CACHE_DIR')
+  ? path.resolve(env('CACHE_DIR'))
   : path.resolve(HERE, '..', '..', 'data', 'cache');
 
 const MAX_BYTES = 12 * 1024 * 1024;

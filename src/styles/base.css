@@ -32,7 +32,12 @@ b, strong { font-weight: 650; }
 .clock-time small { font-size: 0.36em; font-weight: 450; color: var(--ink-3); margin-left: 0.28em; letter-spacing: 0; min-width: 1.35em; }
 .clock-side { display: grid; align-content: center; font-size: 0.8rem; line-height: 1.32; color: var(--ink-2); white-space: nowrap; }
 .clock-side span:first-child { color: var(--ink); font-weight: 600; }
-.clock-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.5rem; margin-top: 0.42rem; }
+.clock-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.5rem; margin: 0.42rem -2.4rem 0 0; }
+.brand { font: 500 1.35rem/1 var(--display); letter-spacing: 0.005em; color: var(--ink-2); white-space: nowrap; margin-right: 0.2rem; }
+.brand b { font-weight: 720; color: var(--ink); }
+.brand svg { width: 0.764em; height: 0.688em; fill: currentColor; }
+.brand .sun { fill: var(--sun); }
+.brand .land { fill: var(--open-3); }
 .station, .back { font-size: 0.86rem; padding: 0.2rem 0.65rem 0.22rem; border-radius: 1rem; background: var(--raised); color: var(--ink-2); white-space: nowrap; }
 .station b { color: var(--ink); font-family: var(--display); font-weight: 620; font-size: 1.05em; letter-spacing: 0.01em; margin-right: 0.15em; }
 .station:hover, .gear:hover { background: var(--line); }

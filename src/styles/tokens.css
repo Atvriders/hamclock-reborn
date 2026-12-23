@@ -23,6 +23,7 @@
   --gold: #eac55c;   /* sun, greyline, the time you're looking at */
   --coral: #fc8075;  /* trouble */
   --sky: #87c5f6;    /* moon and satellites */
+  --sun: #eac55c;    /* the one in our name; never text */
 
   --sea-day: #1d4259;
   --sea-night: #07141d;
@@ -59,6 +60,7 @@
   --gold: #8a5f00;
   --coral: #b3261e;
   --sky: #1f669c;
+  --sun: #d59412;
 
   --sea-day: #c3d9de;
   --sea-night: #7f9ba6;

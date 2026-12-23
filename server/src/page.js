@@ -5,9 +5,10 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { env } from './env.js';
 
-export const WEB_DIR = process.env.HAMCLOCK_WEB_DIR
-  ? path.resolve(process.env.HAMCLOCK_WEB_DIR)
+export const WEB_DIR = env('WEB_DIR')
+  ? path.resolve(env('WEB_DIR'))
   : fileURLToPath(new URL('../../dist', import.meta.url));
 
 /** Says whether there is a page to serve. */

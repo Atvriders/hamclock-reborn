@@ -29,5 +29,17 @@ export function Sign({ kind }: { kind: BriefItem['kind'] }) {
   return <svg className="sign" viewBox="0 0 24 24" aria-hidden><path d={SIGNS[kind]} /></svg>;
 }
 
+/**
+ * The name. The H of HQ is two masts with the sun coming up between them, drawn on the
+ * typeface's own grid (1000 to the em, capitals 688 high); public/icon.svg is the same H.
+ */
+export function Brand() {
+  return (
+    <h1 className="brand" aria-label="HamHQ">
+      <span aria-hidden>Ham<b><svg viewBox="0 0 764 688"><path className="sun" d="M244 316a138 138 0 0 1 276 0Z" /><path className="land" d="M232 316h300v136H232Z" /><path d="M60 0h172v688H60ZM532 0h172v688H532Z" /></svg>Q</b></span>
+    </h1>
+  );
+}
+
 /** The openness colours, as a small square with words beside it in a list. */
 export const Reach = ({ level, tip }: { level: number; tip?: string }) => <i className="reach" data-level={level} data-tip={tip} role="img" aria-label={tip ?? ''} />;

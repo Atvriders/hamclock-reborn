@@ -7,7 +7,7 @@ import path from 'node:path';
 
 // The feeds save what they fetch; keep that out of the repository
 const cache = mkdtempSync(path.join(tmpdir(), 'space-test-'));
-process.env.HAMCLOCK_CACHE_DIR = cache;
+process.env.HAMHQ_CACHE_DIR = cache;
 after(() => rmSync(cache, { recursive: true, force: true }));
 const s = await import('../src/feeds/space.js');
 const { feedStatus, NotModified, refresh } = await import('../src/feeds/core.js');

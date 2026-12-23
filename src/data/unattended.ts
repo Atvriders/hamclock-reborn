@@ -3,7 +3,7 @@
 import { trueNow } from './api.ts';
 import { useApp } from './store.ts';
 
-const MINUTE = 60_000, TRIED = 'hamclock_updated_to';
+const MINUTE = 60_000, TRIED = 'hamhq_updated_to';
 
 /** The script a page loads; its name changes with every version. */
 export const scriptOf = (html: string): string | null => /<script[^>]*\ssrc="([^"]*\/assets\/[^"]+\.js)"/.exec(html)?.[1] ?? null;

@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const folder = mkdtempSync(path.join(os.tmpdir(), 'spots-'));
-process.env.HAMCLOCK_CACHE_DIR = folder;
+process.env.HAMHQ_CACHE_DIR = folder;
 const { addReports, cleanComment, gridPoint, guessMode, mergeReports, parseHamqth, parsePota, parseSota, parseSpothole, parseWwff, spotholeUrl, spots } = await import('../src/feeds/spots.js');
 const { feedStatus, refresh } = await import('../src/feeds/core.js');
 after(() => rmSync(folder, { recursive: true, force: true }));

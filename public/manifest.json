@@ -1,6 +1,6 @@
 {
-  "name": "HamClock Reborn",
-  "short_name": "HamClock",
+  "name": "HamHQ",
+  "short_name": "HamHQ",
   "description": "A full-screen ham radio dashboard",
   "start_url": "/",
   "display": "fullscreen",

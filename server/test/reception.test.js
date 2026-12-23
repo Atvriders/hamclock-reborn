@@ -7,7 +7,7 @@ import path from 'node:path';
 
 // The feeds save what they fetch, so point them at a throwaway folder first
 const folder = mkdtempSync(path.join(os.tmpdir(), 'reception-'));
-process.env.HAMCLOCK_CACHE_DIR = folder;
+process.env.HAMHQ_CACHE_DIR = folder;
 const { parseTable, slice, wantedHours, loadHours, pauseAfter, reception, queryUrl } = await import('../src/feeds/reception.js');
 const { refresh, feedStatus } = await import('../src/feeds/core.js');
 after(() => rmSync(folder, { recursive: true, force: true }));
