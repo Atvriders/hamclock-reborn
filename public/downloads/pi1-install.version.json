@@ -1,8 +1,8 @@
 {
-  "built": "2026-11-05T11:36:33Z",
-  "commit": "ad0dfbb",
+  "built": "2026-12-23T00:09:26Z",
+  "commit": "8a06369",
   "installer": "https://hamclock-reborn.org/downloads/pi1-install.sh",
-  "sha256": "23a1a4a702357209b6621ca0d44ac5423371b55dc90e42b24823b64dd048e251",
-  "size": 520781,
-  "version": "1.0.12"
+  "sha256": "af884bf55578d08132f586c102c0ef045d7d60b88143f06cc9b83546495f05e8",
+  "size": 529521,
+  "version": "1.0.13"
 }
