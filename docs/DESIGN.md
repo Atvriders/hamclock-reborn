@@ -40,7 +40,7 @@ sources ──> server/src/feeds/*  ──>  /api/v2/*  ──>  src/data/*  ─
 `feeds/core.js` asks every outside source on its own timetable, once for all
 visitors. It keeps the last good answer in memory and on disk, spreads the
 questions after a start, waits longer and longer after failures, and introduces
-itself with one configurable name. A feed is a few lines:
+itself as HamHQ, or by the name set in `HAMHQ_CLIENT_NAME`. A feed is a few lines:
 
 ```js
 import { defineFeed, feed, getJson } from './core.js';

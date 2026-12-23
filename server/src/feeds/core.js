@@ -15,9 +15,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { env } from '../env.js';
 
-// Sources like to know who is calling. A generic name by default; whoever runs
-// a public copy can name it, e.g. HAMHQ_CLIENT_NAME="MyShack/1.0 (+https://…)".
-export const CLIENT_NAME = env('CLIENT_NAME') || 'ham-dashboard/2.0';
+// Sources ask to be told which program is calling, and where to find somebody if
+// it misbehaves. Whoever runs a public copy should give a name of their own, e.g.
+// HAMHQ_CLIENT_NAME="MyShack/1.0 (+https://…)".
+export const CLIENT_NAME = env('CLIENT_NAME') || 'HamHQ/2.0 (+https://hamhq.app)';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const CACHE_DIR = env('CACHE_DIR')

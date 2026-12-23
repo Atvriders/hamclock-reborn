@@ -87,7 +87,7 @@ Without Docker, see [Native Install](#option-1-native-install-no-docker). The sa
 | Pi 2 | 1GB | 32-bit | Docker or Native | Add swap recommended |
 | Pi Zero 2 W | 512MB | 64-bit or 32-bit | Native recommended | Add swap, Docker possible but tight |
 | Pi Zero W | 512MB | 32-bit | Native only | ARM6 unofficial Node.js, add swap |
-| **Pi 1** | 512MB | 32-bit | **[HamHQ Lite](https://github.com/Atvriders/hamclock-pi1)** | Lightweight version — see below |
+| **Pi 1** | 512MB | 32-bit | **[HamHQ Lite](https://github.com/Atvriders/hamhq-lite)** | Lightweight version — see below |
 
 Docker images support amd64, arm64 (64-bit), and arm/v7 (32-bit). All Pi models except Pi Zero W and Pi 1 can use Docker.
 
@@ -96,7 +96,7 @@ Docker images support amd64, arm64 (64-bit), and arm/v7 (32-bit). All Pi models 
 
 The Pi 1 (700MHz ARMv6, 512MB RAM) cannot run the full version. A dedicated lightweight build is available:
 
-**[HamHQ Lite](https://github.com/Atvriders/hamclock-pi1)** boots straight into a full-screen dashboard on the Pi's own monitor, with solar conditions, HF band conditions, DX spots, maps and clocks. It needs only Python: no Node.js, no browser, no build step.
+**[HamHQ Lite](https://github.com/Atvriders/hamhq-lite)** boots straight into a full-screen dashboard on the Pi's own monitor, with solar conditions, HF band conditions, DX spots, maps and clocks. It needs only Python: no Node.js, no browser, no build step.
 
 **One-line install** (no GitHub needed):
 ```bash
@@ -346,7 +346,7 @@ All optional; everything works without them. The names from before, beginning wi
 | Variable | What it does | Default |
 |----------|--------------|---------|
 | `PORT` | Port the server listens on | `3013` |
-| `HAMHQ_CLIENT_NAME` | How the server introduces itself to the data sources. If you run a public copy, some of them like to know whose it is: `MyShack/1.0 (+https://example.org)` | `ham-dashboard/2.0` |
+| `HAMHQ_CLIENT_NAME` | How the server introduces itself to the data sources. If you run a public copy, give it a name and address of its own, so that they reach you and not us: `MyShack/1.0 (+https://example.org)` | `HamHQ/2.0 (+https://hamhq.app)` |
 | `HAMHQ_CACHE_DIR` | Where the last good data is kept, so that a restart doesn't begin with an empty screen | `server/data/cache` |
 | `HAMHQ_WEB_DIR` | The built page, for running without nginx | `dist` |
 | `HAMHQ_TELEMETRY_DIR` | Where diagnostics reports from Pi 1 clients are kept | `server/data/telemetry` |
@@ -389,7 +389,7 @@ The addresses of version 1 still work, with the same fields:
 ### Pi 1 Diagnostics Reports
 
 This backend accepts the optional diagnostics reports sent by [HamHQ
-Lite](https://github.com/Atvriders/hamclock-pi1) on a Pi 1. The project has
+Lite](https://github.com/Atvriders/hamhq-lite) on a Pi 1. The project has
 no ARMv6 hardware, so these reports are how real Pi 1 display drivers, colour
 depths, frame times, and MUF rasterize durations get measured at all.
 

@@ -187,6 +187,7 @@ function Sources() {
           Coastlines and city lights are from <Home to="https://www.naturalearthdata.com/">Natural Earth</Home>.
         </p>
         <p className="hint">All of it is public and free, most of it run by volunteers.</p>
+        <p className="hint">Something wrong, or is one of these yours and HamHQ asks too often? Write to us on <Home to="https://github.com/Atvriders/hamhq/issues">GitHub</Home>, where the source code is too.</p>
       </fieldset>
     </section>
   );

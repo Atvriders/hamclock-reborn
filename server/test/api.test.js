@@ -401,13 +401,13 @@ describe('callsign lookup', () => {
     assert.deepEqual(await lookup(unknown)('1A2BC'), { callsign: '1A2BC', grid: null, lat: null, lng: null, name: null, country: null, source: null });
   });
 
-  test('only American calls go to the American database, and nobody learns who we are', async () => {
+  test('only American calls go to the American database, and HamDB is told which program asks', async () => {
     const find = lookup(unknown);
     for (const call of ['DL1ZZZ', 'W9ZZZ', 'AP2ZZZ']) await find(call);
     assert.deepEqual(asked, [
-      'https://api.hamdb.org/DL1ZZZ/json/ham-dashboard',
-      'https://callook.info/W9ZZZ/json', 'https://api.hamdb.org/W9ZZZ/json/ham-dashboard',
-      'https://api.hamdb.org/AP2ZZZ/json/ham-dashboard',
+      'https://api.hamdb.org/DL1ZZZ/json/hamhq',
+      'https://callook.info/W9ZZZ/json', 'https://api.hamdb.org/W9ZZZ/json/hamhq',
+      'https://api.hamdb.org/AP2ZZZ/json/hamhq',
     ]);
   });
 

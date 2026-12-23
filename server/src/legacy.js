@@ -155,7 +155,7 @@ export function callsignLookup({ getJson: get, lookupCall: country, perHour = 24
   }
   // The last part of the address is the name of the program that asks
   async function hamdb(call) {
-    const c = (await get(`https://api.hamdb.org/${call}/json/ham-dashboard`, { timeout: 8_000 }))?.hamdb?.callsign;
+    const c = (await get(`https://api.hamdb.org/${call}/json/hamhq`, { timeout: 8_000 }))?.hamdb?.callsign;
     const at = locator(c?.grid) && spot(parseFloat(c.lat), parseFloat(c.lon));
     return at ? { ...at, grid: c.grid, name: text([c.fname, c.name].filter(Boolean).join(' ')), country: text(c.country), source: 'hamdb' } : null;
   }
