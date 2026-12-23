@@ -507,7 +507,7 @@ If you installed it under the old name, update as usual. Nothing is lost:
 
 - **Docker:** `git pull`, then `docker compose up -d`. Leave your folder's name as it is, because Docker finds the stored data by it. The containers are now called `hamhq-frontend` and `hamhq-backend`. The old image names, `hamclock-reborn-…`, get the same updates.
 - **Without Docker:** see [Updating](#updating).
-- **HamHQ Lite on a Pi 1:** run the [one-line install](#raspberry-pi-1--lightweight-version) again.
+- **HamHQ Lite on a Pi 1:** it finds the new version by itself. If it doesn't, run the [one-line install](#raspberry-pi-1--lightweight-version) again; your settings stay.
 - Your callsign and settings stay in your browser, and server settings that begin with `HAMCLOCK_` still work.
 
 73 de the HamHQ team
