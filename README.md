@@ -66,7 +66,7 @@ The page loads nothing from anywhere but its own server: no trackers, no outside
 On any computer with [Docker](https://docs.docker.com/get-docker/):
 
 ```bash
-git clone https://github.com/Atvriders/hamclock-reborn.git hamhq
+git clone https://github.com/Atvriders/hamhq.git
 cd hamhq
 docker compose up -d
 ```
@@ -165,7 +165,7 @@ node --version   # Should show v20.11.0
 #### Step 5: Clone and Install HamHQ
 
 ```bash
-git clone https://github.com/Atvriders/hamclock-reborn.git hamhq
+git clone https://github.com/Atvriders/hamhq.git
 cd hamhq
 
 # What the page is built from
@@ -303,7 +303,7 @@ docker-compose --version
 #### Step 5: Clone and Start
 
 ```bash
-git clone https://github.com/Atvriders/hamclock-reborn.git hamhq
+git clone https://github.com/Atvriders/hamhq.git
 cd hamhq
 docker compose up -d
 ```
