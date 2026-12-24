@@ -20,7 +20,7 @@ const STEP = 5 * 60_000;
 export function Sky() {
   const root = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), disc = useRef<HTMLCanvasElement>(null);
   const size = useSize(root);
-  const here = useStation(), { timeMode, theme } = useSettings();
+  const here = useStation(), { timeMode } = useSettings();
   const now = useNow(60_000), at = useApp((s) => s.at), look = useApp((s) => s.look);
   const [held, setHeld] = useState(false);
 
@@ -36,7 +36,7 @@ export function Sky() {
   useDraw(canvas, size, (g, w, h) => {
     paintSky(g, w, h, { here, from, msPerPx, horizon, em, moon: (t) => moonAt(t, here).el });
     paintStation(g, x0, horizon, em);
-  }, [here.lat, here.lon, now, theme, horizon, x0]);
+  }, [here.lat, here.lon, now, horizon, x0]);
 
   const t = at ?? now, x = xOf(t);
   useDraw(disc, size, (g, w) => {

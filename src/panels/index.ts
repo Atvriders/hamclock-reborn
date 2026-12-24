@@ -19,6 +19,7 @@ import { Satellites, about as satellitesAbout } from './Satellites.tsx';
 import { Greyline, about as greylineAbout } from './Greyline.tsx';
 import { Beacons, about as beaconsAbout } from './Beacons.tsx';
 import { Moon, about as moonAbout } from './Moon.tsx';
+import { Log, about as logAbout } from './Log.tsx';
 
 export interface PanelInfo {
   title: string;
@@ -46,4 +47,6 @@ export const PANELS: Record<Exclude<PanelId, 'map'>, PanelInfo> = {
   beacons: { title: 'Beacons', Component: Beacons, about: beaconsAbout },
   moon: { title: 'Moon', Component: Moon, about: moonAbout },
   sun: { title: 'Sun', Component: Sun, about: sunAbout },
+  // A tab on another panel, see shell/Stage.tsx
+  log: { title: 'My log', Component: Log, about: logAbout },
 };

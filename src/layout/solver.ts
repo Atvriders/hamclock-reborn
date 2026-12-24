@@ -26,7 +26,10 @@ interface Spec {
   at: 'left' | 'right' | 'under';
 }
 
-export const SPECS: Record<Exclude<PanelId, 'map'>, Spec> = {
+/** Everything with a place of its own. The map always has one, the log is a tab on another panel. */
+type Id = Exclude<PanelId, 'map' | 'log'>;
+
+export const SPECS: Record<Id, Spec> = {
   brief:       { w: 21, h: 14,  ideal: 25,   grow: 4,   at: 'left' },
   planner:     { w: 30, h: 12,  ideal: 18,   grow: 2,   at: 'under' },
   bands:       { w: 21, h: 12,  ideal: 20,   grow: 2,   at: 'under' },
@@ -48,10 +51,9 @@ export const SPECS: Record<Exclude<PanelId, 'map'>, Spec> = {
 };
 
 /** Most useful first; settings can change it. */
-export const DEFAULT_ORDER = Object.keys(SPECS) as Exclude<PanelId, 'map'>[];
+export const DEFAULT_ORDER = Object.keys(SPECS) as Id[];
 
 export const GAP = 0.625;
-type Id = Exclude<PanelId, 'map'>;
 
 /** Root font size in px for a window: 16 at 1920 x 1080, gently more or less elsewhere. */
 export function rootSize(width: number, height: number, text = 1): number {
@@ -170,6 +172,18 @@ export function solve(W: number, H: number, panels: PanelId[]): Layout {
   const fixed = onOneScreen(W, H, panels);
   const crowded = fixed.cells.some((c) => c.ids.length > LONGEST_QUEUE || c.ids.some((id) => c.h < SPECS[id as Id].h - 0.01 || c.w < SPECS[id as Id].w - 0.01));
   return crowded ? scroll(W, panels.filter((p): p is Id => p !== 'map' && p in SPECS), panels.includes('map')) : fixed;
+}
+
+/**
+ * How high a banner may be, in rem, above panels that would have W x H to themselves:
+ * as high as wanted, or as much lower as it takes to keep everything on one screen.
+ * 0 when not even a narrow strip can be spared.
+ */
+export function bannerRoom(wanted: number, W: number, H: number, panels: PanelId[]): number {
+  const whole = (h: number) => solve(W, H - h, panels).mode !== 'scroll';
+  if (!wanted || !whole(0)) return wanted;
+  for (let h = wanted; h >= 2.5; h -= 0.25) if (whole(h)) return h;
+  return 0;
 }
 
 function onOneScreen(W: number, H: number, panels: PanelId[]): Layout {

@@ -9,6 +9,7 @@ import { emeLossDb, moonAt, moonEvents, moonPhases, moonWindows, type Moon as Mo
 import { DAY, HOUR } from '../lib/sun.ts';
 import { Chart, nearest } from '../ui/Chart.tsx';
 import { Body, Rows, type PanelProps } from '../ui/Panel.tsx';
+import { dyed } from '../lib/sky.ts';
 import { pixelRatio, rem, useDraw, useSize } from '../ui/canvas.ts';
 import './moon.css';
 
@@ -55,9 +56,7 @@ function paintMoonDisc(g: CanvasRenderingContext2D, size: number, lit: number, g
     // The moon scatters light so that a full one is as bright at the edge as in the middle
     const toSun = Math.max(0, x * turn * lx + z * lz), light = toSun > 0 ? Math.min(1, (2 * toSun) / (toSun + Math.max(0.05, z))) ** 0.75 : 0;
     const at = (j * n + i) * 4, dark = 0.5 + 0.5 * albedo;
-    px[at] = 36 * dark + (238 * albedo - 36 * dark) * light;
-    px[at + 1] = 56 * dark + (245 * albedo - 56 * dark) * light;
-    px[at + 2] = 66 * dark + (246 * albedo - 66 * dark) * light;
+    [px[at], px[at + 1], px[at + 2]] = dyed([36 * dark + (238 * albedo - 36 * dark) * light, 56 * dark + (245 * albedo - 56 * dark) * light, 66 * dark + (246 * albedo - 66 * dark) * light]);
     px[at + 3] = 255 * Math.min(1, edge);
   }
   const c = new OffscreenCanvas(n, n);

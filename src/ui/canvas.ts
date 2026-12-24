@@ -1,5 +1,6 @@
 // Small helpers for the drawn parts: sharp at any pixel ratio, sized by CSS.
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useTheme } from '../data/theme.ts';
 
 /** The size of an element in CSS px, following it as it changes, even if it appears later. */
 export function useSize<T extends HTMLElement>(ref: RefObject<T | null>): { w: number; h: number } {
@@ -44,19 +45,21 @@ export function useRevived(ref: RefObject<HTMLCanvasElement | null>): number {
   return n;
 }
 
-/** Draws when anything in `deps` changes, and again once the fonts have loaded. */
+/** Draws when anything in `deps` or the theme changes, and again once the fonts have loaded. */
 export function useDraw(ref: RefObject<HTMLCanvasElement | null>, size: { w: number; h: number }, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void, deps: unknown[]) {
-  const fonts = useFontsReady(), revived = useRevived(ref);
+  const fonts = useFontsReady(), revived = useRevived(ref), look = useTheme().id;
   useEffect(() => {
     if (ref.current && size.w > 0 && size.h > 0) draw(fit(ref.current, size.w, size.h), size.w, size.h);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [size.w, size.h, fonts, revived, ...deps]);
+  }, [size.w, size.h, fonts, revived, look, ...deps]);
 }
 
-let ready = typeof document === 'undefined' || document.fonts?.status === 'loaded';
+let ready = typeof document === 'undefined' || !document.fonts, loading: Promise<void> | null = null;
+/** Asks for the two typefaces by name. A canvas alone doesn't make the browser fetch them, and what is drawn first would keep the wrong letters. */
+const loadFonts = () => (loading ??= Promise.all(['--display', '--text'].map((name) => document.fonts.load(`600 16px ${token(name)}`))).then(() => {}, () => {}).then(() => { ready = true; }));
 export function useFontsReady(): boolean {
   const [ok, setOk] = useState(ready);
-  useEffect(() => { if (!ok) document.fonts?.ready.then(() => { ready = true; setOk(true); }); }, [ok]);
+  useEffect(() => { if (!ok) void loadFonts().then(() => setOk(true)); }, [ok]);
   return ok;
 }
 

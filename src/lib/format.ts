@@ -61,6 +61,14 @@ export function dayName(t: number, mode: TimeMode, now: number): string {
     : `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 }
 
+/** The day of something in the past: "23 Dec", and "23 Dec 2025" when that was another year. */
+export function date(t: number, mode: TimeMode, now: number): string {
+  const d = new Date(t), n = new Date(now), utc = mode === 'utc';
+  if (Number.isNaN(d.getTime())) return NONE;
+  const year = utc ? d.getUTCFullYear() : d.getFullYear();
+  return `${utc ? d.getUTCDate() : d.getDate()} ${MONTHS[utc ? d.getUTCMonth() : d.getMonth()]}${year === (utc ? n.getUTCFullYear() : n.getFullYear()) ? '' : ` ${year}`}`;
+}
+
 /** "14:05Z" today, "tomorrow 14:05Z", "Sat 26 Dec 14:05Z". */
 export function when(t: number, mode: TimeMode, now: number): string {
   const day = dayName(t, mode, now);

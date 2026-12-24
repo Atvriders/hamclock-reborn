@@ -44,8 +44,7 @@ b, strong { font-weight: 650; }
 .station[data-new] b { color: inherit; }
 .station[data-new]:hover { background: var(--ink); }
 
-.back, .station[data-new] { background: var(--gold); color: #1b1503; font-weight: 650; }
-:root[data-theme='day'] :is(.back, .station[data-new]) { color: #fff; }
+.back, .station[data-new] { background: var(--gold); color: var(--on-gold); font-weight: 650; }
 .gear { width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--raised); display: grid; place-items: center; }
 .gear svg { width: 1.1rem; stroke: var(--ink-2); fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .gear circle { fill: var(--raised); }
@@ -54,7 +53,7 @@ b, strong { font-weight: 650; }
 .sky-hours span { position: absolute; width: 1px; height: 0.22rem; background: var(--line-2); }
 .sky-hours span[data-big] { height: 0.38rem; background: var(--ink-3); }
 .sky-hours i { position: absolute; top: 0.46rem; left: 0; transform: translateX(-50%); font-style: normal; }
-.sky-sun { position: absolute; transform: translate(-50%, -1.75rem); font-size: 0.74rem; line-height: 1.2rem; padding: 0 0.5rem; border-radius: 0.6rem; background: rgb(8 23 26 / 0.6); color: #ffe3a0; white-space: nowrap; pointer-events: none; }
+.sky-sun { position: absolute; transform: translate(-50%, -1.75rem); font-size: 0.74rem; line-height: 1.2rem; padding: 0 0.5rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--chip) 60%, transparent); color: var(--chip-gold); white-space: nowrap; pointer-events: none; }
 
 .playhead { position: absolute; top: 0; bottom: 0; left: -0.75rem; width: 1.5rem; cursor: ew-resize; }
 .playhead::before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0.35rem; width: 2px; background: var(--gold); border-radius: 1px; }
@@ -62,22 +61,21 @@ b, strong { font-weight: 650; }
 .playhead[data-live]::before { opacity: 0.0; }
 .playhead[data-live]::after { background: var(--ink); }
 .playhead:hover::before { opacity: 1; }
-.playhead b { position: absolute; top: 0.4rem; left: 50%; white-space: nowrap; background: var(--gold); color: #1b1503; padding: 0.12rem 0.55rem 0.16rem; border-radius: 1rem; font: 620 0.92rem/1.3 var(--display); }
+.playhead b { position: absolute; top: 0.4rem; left: 50%; white-space: nowrap; background: var(--gold); color: var(--on-gold); padding: 0.12rem 0.55rem 0.16rem; border-radius: 1rem; font: 620 0.92rem/1.3 var(--display); }
 
-.flag { position: absolute; display: flex; align-items: flex-start; border-left: 1px solid rgb(237 242 237 / 0.42); padding-left: 0; pointer-events: none; }
-.flag span { pointer-events: auto; display: block; transform: translateX(-1px); padding: 0.1rem 0.5rem 0.15rem 0.45rem; font-size: 0.76rem; line-height: 1.3; white-space: nowrap; background: rgb(8 23 26 / 0.78); color: #edf2ed; border-radius: 0 0.6rem 0.6rem 0; }
-.flag:hover span { background: #193135; }
+.flag { position: absolute; display: flex; align-items: flex-start; border-left: 1px solid color-mix(in srgb, var(--chip-ink) 42%, transparent); padding-left: 0; pointer-events: none; }
+.flag span { pointer-events: auto; display: block; transform: translateX(-1px); padding: 0.1rem 0.5rem 0.15rem 0.45rem; font-size: 0.76rem; line-height: 1.3; white-space: nowrap; background: color-mix(in srgb, var(--chip) 78%, transparent); color: var(--chip-ink); border-radius: 0 0.6rem 0.6rem 0; }
+.flag:hover span { background: var(--chip-raised); }
 .flag[data-warn] { border-color: var(--coral); }
-.flag[data-warn] span { background: #5a2320; }
+.flag[data-warn] span { background: var(--chip-bad); }
 
 .lane { position: absolute; left: 0; right: 0; height: 1.5rem; font: 560 0.86rem/1.5rem var(--display); }
 .lane-name { position: absolute; left: 1.1rem; font: 400 0.8rem/1.5rem var(--text); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 0.6rem; }
 .lane-bit { position: absolute; height: 100%; overflow: hidden; padding-left: 0.45rem; white-space: nowrap; background: var(--open-1); color: var(--ink); opacity: 0.75; border-radius: 2px; }
-.lane-bit[data-sure] { background: var(--open-2); opacity: 1; color: #fff; }
+.lane-bit[data-sure] { background: var(--open-2); opacity: 1; color: var(--on-open-2); }
 .lane-bit[data-none] { background: var(--panel); color: var(--ink-3); font-weight: 400; opacity: 1; }
-:root[data-theme='day'] .lane-bit { color: var(--ink); }
 
-.notice { position: absolute; z-index: 5; left: 50%; top: calc(var(--head) + 0.6rem); transform: translateX(-50%); background: var(--raised); border: 1px solid var(--coral); color: var(--ink); padding: 0.35rem 0.9rem; border-radius: 1rem; font-size: 0.85rem; max-width: 90vw; }
+.notice { position: absolute; z-index: 5; left: 50%; top: calc(var(--strip) + var(--head) + 0.6rem); transform: translateX(-50%); background: var(--raised); border: 1px solid var(--coral); color: var(--ink); padding: 0.35rem 0.9rem; border-radius: 1rem; font-size: 0.85rem; max-width: 90vw; }
 
 /* On a phone the clock has its own block and the sky the full width below it */
 .app[data-phone] .clock { position: relative; width: auto; height: 7.1rem; background: none; }
@@ -92,17 +90,15 @@ b, strong { font-weight: 650; }
 
 .regions { position: absolute; inset: 0; pointer-events: none; }
 .region { position: absolute; left: 0; top: 0; font-size: 1em; pointer-events: auto; text-align: center; padding: 0.1rem 0.3rem; white-space: nowrap; border-radius: 0.4rem; }
-.region::before { content: ''; position: absolute; inset: -0.5rem -0.9rem; z-index: -1; background: radial-gradient(closest-side, rgb(8 23 26 / 0.36), rgb(8 23 26 / 0.24) 55%, transparent); }
+.region::before { content: ''; position: absolute; inset: -0.5rem -0.9rem; z-index: -1; background: radial-gradient(closest-side, var(--veil-soft), var(--veil-thin) 55%, transparent); }
 .region-bands { display: flex; justify-content: center; gap: 0.32rem; font: 520 1.3em/1.02 var(--display); font-stretch: 84%; }
 .region-bands b { font-weight: 470; color: var(--ink-2); text-shadow: 0 0 3px var(--ground), 0 0 6px var(--ground), 0 1px 2px var(--ground); }
 .region-bands b[data-level='3'], .region-bands b[data-level='4'] { color: var(--ink); font-weight: 680; }
 .region-bands b[data-level='4'] { color: var(--open-4); }
 .region-bands b[data-on] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .region-name { font-size: 0.74em; line-height: 1.1; color: var(--ink); opacity: 0.84; text-shadow: 0 0 3px var(--ground), 0 0 5px var(--ground); }
-.region:hover, .region[data-chosen] { background: rgb(8 23 26 / 0.5); }
+.region:hover, .region[data-chosen] { background: var(--veil-firm); }
 .region[data-chosen] .region-name { color: var(--gold); opacity: 1; }
-:root[data-theme='day'] .region::before { background: radial-gradient(closest-side, rgb(246 248 245 / 0.5), rgb(246 248 245 / 0.34) 55%, transparent); }
-:root[data-theme='day'] .region:hover, :root[data-theme='day'] .region[data-chosen] { background: rgb(246 248 245 / 0.8); }
 
 .map-bar { position: absolute; pointer-events: none; }
 .chips { display: flex; background: var(--panel-soft); border-radius: 0.5rem; padding: 0.16rem; pointer-events: auto; }
@@ -112,11 +108,16 @@ b, strong { font-weight: 650; }
 .map-bands { position: absolute; left: 0.5rem; bottom: 0.5rem; }
 .map-shape { position: absolute; right: 0.5rem; bottom: 0.5rem; }
 .map-key { position: absolute; left: 27rem; right: 10rem; bottom: 0.72rem; font-size: 0.75rem; line-height: 1.35rem; color: var(--ink-2); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.9em; height: 1.35rem; white-space: nowrap; overflow: hidden; text-shadow: 0 0 4px var(--ground); }
+/* A light map has no quiet dark places to write on */
+[data-tone='light'] .map-key { gap: 0 0.25em; color: var(--ink); text-shadow: none; }
+[data-tone='light'] .map-key > span { background: var(--panel-soft); border-radius: 0.35rem; padding: 0 0.45em; }
 /* What doesn't fit the line drops out whole; what the pointer is on may be cut */
 .map-key > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .map-key i { display: inline-block; vertical-align: -0.08em; margin-right: 0.35em; width: 0.7em; height: 0.7em; border-radius: 50%; }
 .map-key i[data-k='reach'] { background: var(--open-3); opacity: 0.75; border-radius: 0.15em; }
 .map-key i[data-k='heard'] { background: var(--open-4); }
+.map-key i[data-k='here'] { background: radial-gradient(circle, var(--ground) 28%, var(--gold) 34%); }
+.map-key .mode-mark { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: -0.08em; margin-right: 0.35em; }
 .map-key i[data-k='dx'] { background: var(--ink); box-shadow: 0 0 0 1px var(--ground); transform: scale(0.75); }
 /* Round the disc there is room above the band buttons, not beside them */
 .map-bar[data-view='beam'] .map-key { left: 0.7rem; right: auto; bottom: 2.6rem; display: grid; height: auto; text-align: left; }
@@ -127,7 +128,7 @@ b, strong { font-weight: 650; }
 .map-bar[data-narrow] .map-shape button { font-size: 0.78rem; }
 
 /* ── Panels ── */
-.panel { position: absolute; display: flex; flex-direction: column; background: var(--panel-soft); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.panel { position: absolute; display: flex; flex-direction: column; background: var(--panel-soft); border-radius: var(--radius); box-shadow: var(--edge); overflow: hidden; min-width: 0; }
 /* One line. The note takes what the names leave, and drops out of sight onto a second line when that is next to nothing. */
 .panel-top { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.5rem 0.75rem; height: 2.1rem; overflow: hidden; padding: 0.5rem 0.8rem 0; white-space: nowrap; font-family: var(--display); }
 .panel-names { display: flex; align-items: baseline; gap: 0.75rem; min-width: 0; max-width: 100%; }
@@ -317,7 +318,7 @@ b, strong { font-weight: 650; }
 
 /* ── Opened large, settings, tooltip ── */
 dialog { border: 0; padding: 0; color: inherit; background: none; max-width: none; max-height: none; }
-dialog::backdrop { background: rgb(4 13 16 / 0.72); }
+dialog::backdrop { background: var(--shade, rgb(4 13 16 / 0.72)); }
 .large { width: min(72rem, 94vw); height: min(54rem, 90vh); margin: auto; }
 .large .panel { position: relative; width: 100%; height: 100%; background: var(--panel); padding: 0.6rem 0.8rem; }
 .large .panel-top { flex-wrap: nowrap; height: auto; padding-bottom: 0.4rem; }
@@ -332,7 +333,7 @@ dialog::backdrop { background: rgb(4 13 16 / 0.72); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; } }
 
 .sheet { width: min(34rem, 94vw); max-height: 92vh; margin: auto; background: var(--panel); border-radius: 0.8rem; overflow: auto; }
-.sheet.settings { width: min(76rem, 96vw); }
+.sheet.settings { width: min(98rem, 96vw); }
 .sheet-in { padding: 1.1rem 1.4rem 1.4rem; }
 .sheet header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem; }
 .sheet h2 { font: 600 1.6rem/1.2 var(--display); }
@@ -351,11 +352,10 @@ dialog::backdrop { background: rgb(4 13 16 / 0.72); }
 .quiet:hover { background: var(--line); }
 .main { background: var(--open-3); color: var(--on-open); font-weight: 650; padding-inline: 1.6rem; }
 .main:hover { background: var(--open-4); }
-:root[data-theme='day'] .main:hover { background: var(--open-4); }
 button:disabled { opacity: 0.45; cursor: default; }
 .sheet .say { min-height: 1.3em; color: var(--ink); display: block; }
 .actions { display: flex; align-items: center; gap: 1.2rem; }
-.settings-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 2.4rem; }
+.settings-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0 2.2rem; }
 .settings .chips { display: inline-flex; gap: 2px; background: var(--ground); }
 .settings .chips.wrap { flex-wrap: wrap; }
 .settings .chips button { line-height: 1.75rem; }
@@ -363,6 +363,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .order li { display: flex; align-items: center; gap: 0.2rem; border-top: 1px solid var(--line); }
 .order li[data-off] label { color: var(--ink-3); }
 .order label { flex: 1; font-size: 0.92rem; color: var(--ink); padding: 0.24rem 0; cursor: pointer; }
+.order .hint { margin: 0 0.4rem 0 0; }
 .order button { width: 1.8rem; line-height: 1.6rem; text-align: center; border-radius: 0.35rem; color: var(--ink-2); }
 .order button:hover:not(:disabled) { background: var(--raised); }
 .sources li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.86rem; padding: 0.24rem 0; border-top: 1px solid var(--line); }

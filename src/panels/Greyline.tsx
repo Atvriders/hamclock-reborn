@@ -9,11 +9,11 @@ import { distance, fullHours, heading, span, time, until, when } from '../lib/fo
 import { bearingDeg, distanceKm, REGIONS } from '../lib/geo.ts';
 import { bandStates, bestMhz, type Forecast } from '../lib/prop.ts';
 import { heardAt, heardNow } from '../lib/reception.ts';
-import { css, skyColor, skyStrip } from '../lib/sky.ts';
+import { css, natural, skyColor, skyStrip } from '../lib/sky.ts';
 import { DAY, GREY_HI, GREY_LO, greylineWindows, HOUR, sharedNight, subsolar, sunElevation, sunEvents } from '../lib/sun.ts';
 import { Body, type PanelProps } from '../ui/Panel.tsx';
 import { Reach } from '../ui/marks.tsx';
-import { rem, useDraw, useSize } from '../ui/canvas.ts';
+import { rem, token, useDraw, useSize } from '../ui/canvas.ts';
 import './greyline.css';
 
 export const about = 'While the sun is within a few degrees of the horizon the layer that swallows the low bands is thin, and the one that carries them is still charged. That lasts about half an hour either side of sunrise and sunset. Listed are the far regions whose middle has the sun just as low at the same moment. Below them: when it is dark both here and there, which is what 160, 80 and 40 m need to go far. A dot means that the region was really heard on a low band at that hour yesterday; the band named is the forecast\'s choice.';
@@ -173,8 +173,8 @@ function Horizon({ part: p, t, here }: { part: Part; t: number; here: LatLon }) 
       g.fillStyle = c; g.fillRect(i, 0, 3.5, h);
     }
     const y = (e: number) => ground - (e / 7) * ground * 0.8;
-    g.fillStyle = '#ffd28a'; g.beginPath(); g.arc(x(at), y(sunElevation(at, here.lat, here.lon)), em * 0.34, 0, 7); g.fill();
-    g.fillStyle = '#08171a'; g.fillRect(0, ground, w, h - ground);
+    g.fillStyle = natural('#ffd28a'); g.beginPath(); g.arc(x(at), y(sunElevation(at, here.lat, here.lon)), em * 0.34, 0, 7); g.fill();
+    g.fillStyle = token('--chip'); g.fillRect(0, ground, w, h - ground);
   }, [p.start, p.end, at, here.lat, here.lon]);
   return <div ref={box} className="greyline-sky"><canvas ref={canvas} aria-hidden /></div>;
 }

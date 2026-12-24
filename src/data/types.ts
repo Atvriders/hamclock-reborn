@@ -322,6 +322,46 @@ export interface FeedStatus {
   everyMs: number;
 }
 
+// ── POST /api/v2/log and /api/v2/logbook ────────────────────────────────────
+// The operator's own logbook at QRZ.com. Its key goes along with every question.
+
+export interface Contact {
+  id: string;
+  call: string;
+  /** when it began; midnight when the log knows only the day */
+  t: number;
+  /** as logs write it, "20m" or "70cm": also bands the rest of the screen doesn't know */
+  band: string | null;
+  khz: number | null;
+  /** by the name people use: FT4, not MFSK */
+  mode: string | null;
+  group: ModeGroup | null;
+  /** the reports as text: "59", "-12" */
+  sent: string | null;
+  rcvd: string | null;
+  name: string | null;
+  qth: string | null;
+  entity: string | null;
+  lat: number | null;
+  lon: number | null;
+  /** false when lat/lon is only the middle of the state or country */
+  exact: boolean;
+  /** by QRZ, LoTW or card */
+  confirmed: boolean;
+}
+
+export interface LogPage {
+  contacts: Contact[];
+  /** QRZ's highest number among them; when there is `more`, go on after it */
+  last: number | null;
+  more: boolean;
+  /** how many there are altogether, if QRZ says so */
+  total: number | null;
+}
+
+/** What QRZ says about the whole logbook. */
+export interface LogBook { call: string | null; contacts: number | null; confirmed: number | null; countries: number | null }
+
 // ── GET /api/callsign/:call ─────────────────────────────────────────────────
 
 export interface CallsignInfo {
@@ -380,7 +420,7 @@ export interface Pass {
 export type PanelId =
   | 'map' | 'brief' | 'bands' | 'planner' | 'dx' | 'dxpeditions' | 'activators' | 'contests'
   | 'nets' | 'space' | 'xray' | 'outlook' | 'satellites' | 'greyline' | 'beacons' | 'moon'
-  | 'weather' | 'sun' | 'vhf';
+  | 'weather' | 'sun' | 'vhf' | 'log';
 
 export interface BriefItem {
   /** stable while it's the same opportunity, so the list doesn't jump about */

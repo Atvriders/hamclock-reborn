@@ -1,10 +1,11 @@
 .sun { container-type: size; }
 .sun-in { flex: 1; min-height: 0; display: flex; align-items: stretch; gap: 0.8rem; }
 /* The disc leaves the row of buttons beside it its full width */
-.sun-disc { position: relative; flex: none; align-self: center; height: min(100cqh, 100cqw - 14.3rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; display: grid; place-items: center; }
-.sun-disc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; user-select: none; }
+.sun-disc { position: relative; flex: none; align-self: center; height: min(100cqh, 100cqw - 14.3rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; isolation: isolate; background: #000; display: grid; place-items: center; }
+.sun-disc::after { content: ''; position: absolute; inset: 0; background: var(--tint); mix-blend-mode: multiply; }
+.sun-disc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; user-select: none; filter: var(--photo); }
 .sun-disc[data-ready] img { opacity: 1; }
-.sun-disc p { padding: 0 1rem; text-align: center; font-size: 0.78rem; line-height: 1.3; color: #b5c5c2; }
+.sun-disc p { padding: 0 1rem; text-align: center; font-size: 0.78rem; line-height: 1.3; color: var(--chip-ink); }
 .sun-side { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 0.3rem; }
 .sun-number { display: flex; align-items: center; gap: 0.5rem; }
 .sun-number b { font: 560 1.75rem/1 var(--display); font-stretch: 90%; }

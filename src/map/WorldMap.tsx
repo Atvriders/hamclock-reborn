@@ -1,22 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
-import type { BandId, LatLon, Spot } from '../data/types.ts';
+import type { BandId, Contact, LatLon, Spot } from '../data/types.ts';
 import { useData } from '../data/api.ts';
 import { useApp, useSettings, useStation } from '../data/store.ts';
 import { useNow, useViewTime } from '../data/clock.ts';
+import { useTheme } from '../data/theme.ts';
 import { trueNow } from '../data/api.ts';
 import { TABLE_BANDS, useDx, usePasses, usePlainForecast, useTable, useTarget, type RegionRow } from '../data/derive.ts';
 import { bearingDeg, distanceKm, latLonToGrid, region, regionOf } from '../lib/geo.ts';
 import { band as bandInfo } from '../lib/bands.ts';
 import { ago, distance, heading, mhz } from '../lib/format.ts';
+import { places, type Place } from '../lib/log.ts';
+import { aimAt, describeContact } from '../data/log.ts';
 import { footprintKm, position } from '../lib/sats.ts';
 import { fit, pixelRatio, rem, token, useFontsReady, useRevived } from '../ui/canvas.ts';
 import { showTip } from '../ui/Tip.tsx';
 import { loadAtlas, type Atlas } from './atlas.ts';
 import { coverage } from './coverage.ts';
 import { makeRaster, paintMoment, paintPath, paintPulse, paintRing, paintStill, lost, sprite, type Raster, type Still } from './paint.ts';
+import { layLog, paintLog, paintName } from './paintLog.ts';
 import { makeView, type Box, type Camera, type View } from './view.ts';
 import { overlap, placeNames, RegionLabels } from './RegionLabels.tsx';
-import { MapBar } from './MapBar.tsx';
+import { LogBands, LogSigns, MapBar, ReachBands, ReachSigns } from './MapBar.tsx';
 import { geoCircle } from 'd3-geo';
 
 /** The band most worth looking at: most regions, weighted to the far and the really heard. */
@@ -35,9 +39,13 @@ const HOME: Camera = { zoom: 1, lat: null, lon: null };
 const ARRIVAL = 2600; // ms a new spot's ring takes to fade
 const PULSE = { every: 9000, takes: 1700 }; // a signal setting off for the chosen place now and then
 
-export function WorldMap({ width, height, free }: { width: number; height: number; free: Box }) {
+/** What the map shows of the operator's log: the contacts themselves, which of them are new, and the bands there are to choose from. */
+export interface LogOnMap { contacts: Contact[]; fresh: string[]; bands: string[] }
+
+/** The world round the station: where the bands reach and who is on the air, or, with a `log`, the contacts made. */
+export function WorldMap({ width, height, free, log }: { width: number; height: number; free: Box; log?: LogOnMap | null }) {
   const base = useRef<HTMLCanvasElement>(null), live = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
-  const here = useStation(), { mapView, theme, bands, units } = useSettings();
+  const here = useStation(), { mapView, bands, units, timeMode } = useSettings(), look = useTheme(), theme = look.id;
   const [cam, setCam] = useState<Camera>(HOME), [atlas, setAtlas] = useState<Atlas | null>(null), [readout, setReadout] = useState<string | null>(null);
   const fonts = useFontsReady(), revived = useRevived(base);
   useEffect(() => { let on = true; loadAtlas().then((a) => on && setAtlas(a), () => setTimeout(() => on && loadAtlas().then(setAtlas, () => {}), 10_000)); return () => { on = false; }; }, []);
@@ -53,7 +61,7 @@ export function WorldMap({ width, height, free }: { width: number; height: numbe
   const { rows, live: isLive } = useTable(), { t } = useViewTime(60_000);
   const auto = useMemo(() => autoBand(rows, bands), [rows, bands]);
   const picked = useApp((s) => s.band), pick = useApp((s) => s.pickBand), band = picked ?? auto;
-  const nameEm = mark < em * 0.9 ? em * 0.82 : em, names = useMemo(() => placeNames(view, rows, nameEm, here), [view, rows, nameEm, here]);
+  const nameEm = mark < em * 0.9 ? em * 0.82 : em, names = useMemo(() => (log ? [] : placeNames(view, rows, nameEm, here)), [view, rows, nameEm, here, !log]); // eslint-disable-line react-hooks/exhaustive-deps
   const target = useTarget(), aim = useApp((s) => s.aim), dragging = useApp((s) => s.at !== null);
 
   // ── The picture ──
@@ -64,31 +72,67 @@ export function WorldMap({ width, height, free }: { width: number; height: numbe
   // on a slow computer it has to rest longer, or every step would be painted twice
   const [fine, setFine] = useState(true), cost = useRef(0);
   useEffect(() => { if (!dragging) { setFine(true); return; } setFine(false); const id = setTimeout(() => setFine(true), Math.max(260, Math.min(1200, cost.current * 5))); return () => clearTimeout(id); }, [t, dragging]);
-  const field = useMemo(() => (forecast && t <= forecast.to + 3_600_000 ? coverage(forecast, here, band, t, fine ? 4 : 10) : null), [forecast, here.lat, here.lon, band, t, fine]); // eslint-disable-line react-hooks/exhaustive-deps
+  const field = useMemo(() => (!log && forecast && t <= forecast.to + 3_600_000 ? coverage(forecast, here, band, t, fine ? 4 : 10) : null), [forecast, here.lat, here.lon, band, t, fine, !log]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const c = base.current;
     if (!c || width < 10) return;
     const frame = requestAnimationFrame(() => {
-      const ratio = pixelRatio(), key = `${view.key}/${ratio}/${theme}/${document.documentElement.dataset.theme}/${atlas ? 1 : 0}`;
+      const ratio = pixelRatio(), key = `${view.key}/${ratio}/${theme}/${atlas ? 1 : 0}`;
       if (still.current?.key !== key || [still.current.base, still.current.lines, still.current.lights].some(lost)) still.current = { ...paintStill(view, atlas, ratio, em, theme), key };
       const step = Math.max(4, Math.round(Math.sqrt((width * height) / (fine ? 90_000 : 40_000))));
       if (raster.current?.key !== `${view.key}/${step}`) raster.current = makeRaster(view, step);
       const from = performance.now(), g = fit(c, width, height, !fine && width * height * ratio * ratio > 3e6 ? 0.5 : 1);
-      paintMoment(g, view, still.current!, raster.current!, { t, field, aurora: isLive ? aurora : null, auroraBytes, day: document.documentElement.dataset.theme === 'day' }, ratio);
+      paintMoment(g, view, still.current!, raster.current!, { t, field, aurora: isLive && !log ? aurora : null, auroraBytes, day: look.light }, ratio);
       paintRing(g, view, em, units);
       cost.current = performance.now() - from;
     });
     return () => cancelAnimationFrame(frame);
-  }, [view, atlas, t, field, fine, aurora, auroraBytes, isLive, theme, em, units, fonts, revived, width, height]);
+  }, [view, atlas, t, field, fine, aurora, auroraBytes, isLive, look, em, units, fonts, revived, width, height, !log]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── What moves on top ──
-  const spots = useMapSpots(isLive), reception = useData((s) => s.reception?.data ?? null);
+  const spots = useMapSpots(isLive && !log), reception = useData((s) => s.reception?.data ?? null);
   const sats = useData((s) => s.sats?.data ?? null), passes = usePasses();
   const seen = useRef(new Map<string, number>());
+  const spotsOfLog = useMemo(() => (log ? places(log.contacts) : null), [log?.contacts]); // eslint-disable-line react-hooks/exhaustive-deps
+  const groups = useMemo(() => new Set(log?.contacts.map((x) => x.group)), [log?.contacts]);
+  // The contact the operator picked, else the newest one there is a place for
+  const shown = useMemo(() => (log ? log.contacts.find((x) => x.id === target.contact && x.lat !== null) ?? log.contacts.find((x) => x.lat !== null) ?? null : null), [log?.contacts, target.contact]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const c = live.current;
-    if (!c || width < 10) return;
+    if (!c || !spotsOfLog || width < 10) return;
+    const g = fit(c, width, height), layer = layLog(view, g, here, spotsOfLog), chosen = shown !== null && shown.id === target.contact, from = performance.now();
+    const fresh = log!.contacts.filter((x) => log!.fresh.includes(x.id) && x.lat !== null);
+    let frame = 0;
+    const draw = () => {
+      const g = fit(c, width, height), halo = token('--ground'), age = performance.now() - from;
+      g.save(); g.beginPath(); g.rect(free.x - em * 0.6, free.y - em * 0.6, free.w + em * 1.2, free.h + em * 1.2); g.clip();
+      paintLog(g, layer, mark);
+      if (shown) {
+        const to = { lat: shown.lat!, lon: shown.lon! };
+        if (chosen) paintPath(g, view, here, to, token('--gold'), Math.max(1.6, mark * 0.14));
+        for (const [x, y] of view.spots(to.lat, to.lon)) {
+          g.strokeStyle = token(chosen ? '--gold' : '--ink'); g.lineWidth = Math.max(1.5, mark * 0.1);
+          g.beginPath(); g.arc(x, y, mark * 0.48, 0, 7); g.stroke();
+          paintName(g, view, x, y, shown.call, em, token(chosen ? '--gold' : '--ink'));
+        }
+      }
+      if (age < ARRIVAL) for (const x of fresh) for (const [a, b] of view.spots(x.lat!, x.lon!)) {
+        const k = age / ARRIVAL;
+        g.globalAlpha = (1 - k) * 0.9; g.strokeStyle = token('--ink'); g.lineWidth = 2;
+        g.beginPath(); g.arc(a, b, mark * (0.5 + 3 * (1 - (1 - k) ** 3)), 0, 7); g.stroke(); g.globalAlpha = 1;
+      }
+      for (const [x, y] of view.spots(here.lat, here.lon)) paintHere(g, x, y, mark, halo);
+      g.restore();
+      if (age < ARRIVAL && fresh.length && !calm()) frame = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => cancelAnimationFrame(frame);
+  }, [view, spotsOfLog, shown, target.contact, log?.fresh, here, em, theme, fonts, revived, width, height]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const c = live.current;
+    if (!c || log || width < 10) return;
     const first = seen.current.size === 0, now = performance.now();
     for (const s of spots) if (!seen.current.has(s.id)) seen.current.set(s.id, first ? -Infinity : now);
     const up = new Set(passes.filter((p) => p.aos <= t && p.los >= t).map((p) => p.norad));
@@ -152,11 +196,7 @@ export function WorldMap({ width, height, free }: { width: number; height: numbe
         }
       }
 
-      for (const [x, y] of view.spots(here.lat, here.lon)) {
-        g.fillStyle = token('--gold'); g.strokeStyle = halo; g.lineWidth = 2;
-        g.beginPath(); g.arc(x, y, mark * 0.3, 0, 7); g.stroke(); g.fill();
-        g.fillStyle = halo; g.beginPath(); g.arc(x, y, mark * 0.1, 0, 7); g.fill();
-      }
+      for (const [x, y] of view.spots(here.lat, here.lon)) paintHere(g, x, y, mark, halo);
       const sent = performance.now() - pulse;
       if (sent >= 0 && sent < PULSE.takes) { moving = true; paintPulse(g, view, here, target, sent / PULSE.takes, token('--gold'), em); }
       g.restore();
@@ -169,7 +209,7 @@ export function WorldMap({ width, height, free }: { width: number; height: numbe
       pulse = performance.now(); cancelAnimationFrame(frame); draw();
     }, PULSE.every);
     return () => { cancelAnimationFrame(frame); clearInterval(send); };
-  }, [view, spots, reception, band, target, here, isLive, sats, passes, names, t, em, theme, fonts, revived, width, height]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [view, spots, reception, band, target, here, isLive, sats, passes, names, t, em, theme, fonts, revived, width, height, !log]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Hands ──
   const point = (e: { clientX: number; clientY: number }): [number, number] => {
@@ -179,6 +219,11 @@ export function WorldMap({ width, height, free }: { width: number; height: numbe
     let best: Spot | null = null, d = em * 0.8;
     for (const s of spots) for (const [a, b] of view.spots(s.lat!, s.lon!)) { const q = Math.hypot(a - x, b - y); if (q < d) { d = q; best = s; } }
     return best;
+  };
+  const nearContact = (x: number, y: number): Contact | null => {
+    let best: Place | null = null, d = em * 0.8;
+    for (const p of spotsOfLog ?? []) for (const [a, b] of view.spots(p.lat, p.lon)) { const q = Math.hypot(a - x, b - y); if (q <= d) { d = q; best = p; } }
+    return best?.c ?? null;
   };
   const drag = useRef<{ x: number; y: number; at: LatLon; moved: boolean } | null>(null);
   const move = (e: PointerEvent) => {
@@ -190,13 +235,14 @@ export function WorldMap({ width, height, free }: { width: number; height: numbe
       }
       return;
     }
-    const s = near(x, y);
-    showTip(s ? describe(s, here, units) : null, e.clientX, e.clientY);
+    const s = near(x, y), c = nearContact(x, y);
+    showTip(s ? describe(s, here, units) : c ? describeContact(c, here, { units, timeMode }, trueNow()) : null, e.clientX, e.clientY);
     setReadout(at ? `${latLonToGrid(at.lat, at.lon)}, ${distance(distanceKm(here, at), units)} at ${heading(bearingDeg(here, at))}` : null);
   };
   const click = (e: PointerEvent) => {
     const [x, y] = point(e), d = drag.current; drag.current = null;
     if (!d || d.moved || (e.target as HTMLElement).closest('button')) return;
+    if (log) { const c = nearContact(x, y); if (c || target.contact) aim(c && aimAt(c)); return; }
     const s = near(x, y), at = s ? { lat: s.lat!, lon: s.lon! } : view.at(x, y);
     if (!at) return;
     const id = regionOf(at.lat, at.lon);
@@ -221,12 +267,20 @@ export function WorldMap({ width, height, free }: { width: number; height: numbe
       onPointerDown={(e) => { const [x, y] = point(e), at = view.at(x, y); if (e.button === 0 && at && !(e.target as HTMLElement).closest('button')) drag.current = { x, y, at, moved: false }; }}
       onPointerMove={move} onPointerUp={click} onPointerLeave={() => { drag.current = null; showTip(null); setReadout(null); }}
       onDoubleClick={(e) => { const [x, y] = point(e); zoomAt(2, x, y); }}>
-      <canvas ref={base} className="map-paint" role="img" aria-label={`World map. ${bandInfo(band).label} reach from your station, day and night, and stations on the air.`} />
+      <canvas ref={base} className="map-paint" role="img" aria-label={log ? `World map with ${log.contacts.length} contacts from your log, day and night.` : `World map. ${bandInfo(band).label} reach from your station, day and night, and stations on the air.`} />
       <canvas ref={live} className="map-paint" aria-hidden />
       <RegionLabels placed={names} band={band} em={nameEm} />
-      <MapBar view={mapView} free={free} narrow={free.w < em * 44} band={picked} auto={auto} onBand={pick} readout={readout} zoomed={cam.zoom > 1} onReset={() => setCam(HOME)} live={isLive} />
+      <MapBar view={mapView} free={free} narrow={free.w < em * 44} readout={readout} zoomed={cam.zoom > 1} onReset={() => setCam(HOME)}
+        bands={log ? <LogBands bands={log.bands} /> : <ReachBands band={picked} auto={auto} onBand={pick} />} signs={log ? <><span><i data-k="here" />Your station</span> <LogSigns groups={groups} /></> : <ReachSigns band={band} live={isLive} />} />
     </div>
   );
+}
+
+/** The operator's own station, larger than anything else and with a hole in the middle. */
+function paintHere(g: CanvasRenderingContext2D, x: number, y: number, mark: number, halo: string) {
+  g.fillStyle = token('--gold'); g.strokeStyle = halo; g.lineWidth = 2;
+  g.beginPath(); g.arc(x, y, mark * 0.3, 0, 7); g.stroke(); g.fill();
+  g.fillStyle = halo; g.beginPath(); g.arc(x, y, mark * 0.1, 0, 7); g.fill();
 }
 
 const shortest = (d: number) => ((((d + 540) % 360) + 360) % 360) - 180;

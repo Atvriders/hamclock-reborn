@@ -27,8 +27,9 @@
 .moon-loss[data-good] { color: var(--open-4); }
 .moon-sign { display: block; width: 0.95rem; height: 0.95rem; }
 .moon-sign circle { fill: var(--line-2); }
-.moon-sign path { fill: #edf2ed; }
-:root[data-theme='day'] .moon-sign circle { fill: var(--ink-3); stroke: var(--ink-3); stroke-width: 0.14; }
+.moon-sign path { fill: var(--ink); }
+:root[data-tone='light'] .moon-sign circle { fill: var(--ink-3); stroke: var(--ink-3); stroke-width: 0.14; }
+:root[data-tone='light'] .moon-sign path { fill: var(--panel); }
 .moon-track { position: relative; height: 0.62rem; border-radius: 0.16rem; background: var(--raised); overflow: hidden; }
 .moon-track i { position: absolute; top: 0; bottom: 0; background: var(--open-2); }
 .moon-track u { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }

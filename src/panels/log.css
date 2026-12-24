@@ -1,0 +1,81 @@
+.log-body, .log-large { container-type: inline-size; }
+.log-row { display: flex; align-items: center; column-gap: 0.45rem; min-width: 0; font-size: 0.85rem; white-space: nowrap; border-top: 1px solid var(--line); }
+.rows > li:first-child > .log-row { border-top: 0; }
+.log-row > * { flex: none; overflow: hidden; text-overflow: ellipsis; }
+.log-row > .mode-mark { overflow: visible; }
+.log-when { display: flex; gap: 0.5rem; width: 2.95rem; color: var(--ink-2); font: 480 0.86rem/1.2 var(--display); }
+/* Where there is room for only one of them: the hour today, the day before that */
+.log-when:not([data-today]) .log-time, .log-when[data-today] .log-day { display: none; }
+.log-call { min-width: 4.45rem; font-size: 0.92rem; letter-spacing: 0.01em; }
+.log-row > .log-place { flex: 1 1 5rem; min-width: 0; color: var(--ink-2); }
+.log-band { width: 2.7rem; text-align: right; font: 520 0.9rem/1.2 var(--display); }
+.log-mode { width: 2.6rem; color: var(--ink-2); font-size: 0.8rem; }
+.log-name, .log-qth, .log-mhz, .log-rst, .log-km { display: none; color: var(--ink-2); font-size: 0.82rem; }
+.log-ok { width: 0.85rem; height: 0.85rem; }
+.log-ok svg { display: block; fill: none; stroke: var(--open-4); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.log-row:hover { background: var(--raised); }
+.log-row[data-chosen] { background: var(--raised); }
+.log-row[data-chosen] .log-call { color: var(--gold); }
+.log-row[data-fresh] { animation: log-new 6s ease-out; }
+@keyframes log-new { from { background: var(--open-1); } }
+.log-heads { display: none; border-top: 0; padding-bottom: 0.2rem; }
+.log-heads.log-row > * , .log-heads .log-when > * { font: 400 0.76rem/1.2 var(--text); color: var(--ink-3); }
+.log-heads:hover { background: none; }
+
+@container (min-width: 27.5rem) {
+  .log-row { column-gap: 0.55rem; }
+  .log-call { min-width: 5.2rem; }
+  .log-when { width: 7.2rem; }
+  .log-when > .log-day, .log-when[data-today] > .log-day { display: block; width: 3.4rem; }
+  .log-when > .log-time, .log-when:not([data-today]) > .log-time { display: block; }
+}
+@container (min-width: 36rem) { .log-rst { display: block; width: 2.3rem; text-align: right; } .log-heads { display: flex; } }
+@container (min-width: 42rem) { .log-name { display: block; width: 7rem; } }
+@container (min-width: 54rem) { .log-mhz { display: block; width: 4.2rem; text-align: right; } .log-km { display: block; width: 5.2rem; text-align: right; } }
+@container (min-width: 64rem) { .log-qth { display: block; width: 11rem; } .log-when { width: 9.4rem; } .log-when > .log-day, .log-when[data-today] > .log-day { width: 5.6rem; } }
+
+.log-ask { justify-items: center; gap: 0.9rem; font-size: 0.92rem; }
+.log-ask p { max-width: 26rem; color: var(--ink-2); }
+
+/* ── Opened large ── */
+.log-large { gap: 0.6rem; }
+.log-top { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.5rem 2rem; }
+.log-stats { display: flex; gap: 0.4rem 2.2rem; }
+.log-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
+.log-tools input { font: 400 0.95rem/1.3 var(--text); color: var(--ink); background: var(--ground); border: 1px solid var(--line-2); border-radius: 0.45rem; padding: 0.32rem 0.6rem; width: 19rem; max-width: 100%; }
+.log-tools input::placeholder { color: var(--ink-3); }
+.log-tools .chips { background: var(--ground); }
+.log-mid { flex: 0 0 42%; min-height: 13rem; display: flex; gap: 1.4rem; }
+/* As wide as one world is at this height, so that nothing is on it twice */
+.log-map { position: relative; flex: none; height: 100%; aspect-ratio: 2.2; max-width: 72%; overflow: hidden; border-radius: 0.4rem; }
+.log-bars { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.log-bars h3 { flex: none; display: flex; align-items: baseline; gap: 0.9rem; font: 600 1rem/1.3 var(--display); margin-bottom: 0.25rem; }
+.log-bars .mode-name { font: 400 0.76rem/1.3 var(--text); color: var(--ink-2); }
+.log-bars .mode-mark { margin-right: 0.35rem; vertical-align: -0.05rem; }
+.log-bar { flex: 0 1 1.7rem; min-height: 0; display: grid; grid-template-columns: 3.3rem minmax(0, 1fr) 2.8rem; align-items: center; gap: 0.6rem; border-radius: 0.3rem; font-size: 0.85rem; }
+.log-bar span { font: 520 0.9rem/1 var(--display); text-align: right; }
+.log-bar b { font: 520 0.86rem/1 var(--display); color: var(--ink-2); }
+.log-bar i { display: flex; gap: 2px; height: min(0.8rem, 60%); }
+.log-bar u { flex: none; background: var(--ink-3); border-radius: 1px; }
+.log-bar u:last-child { border-radius: 1px 0.25rem 0.25rem 1px; }
+.log-bar u[data-group='voice'] { background: var(--log-voice); }
+.log-bar u[data-group='cw'] { background: var(--log-cw); }
+.log-bar u[data-group='digital'] { background: var(--log-digital); }
+.log-bar[data-off] i { opacity: 0.4; }
+.log-bar:hover, .log-bar[aria-pressed='true'] { background: var(--raised); }
+.log-map .map { left: 0; top: 0; }
+.log-large .rows { min-height: 8rem; }
+.log-more { flex: none; font-size: 0.8rem; color: var(--ink-3); }
+@container (max-width: 44rem) {
+  .log-stats { flex-wrap: wrap; gap: 0.3rem 1.3rem; }
+  .log-mid { flex: none; display: block; }
+  .log-map { height: auto; width: 100%; max-width: none; }
+  .log-bars { margin-top: 0.6rem; }
+  .log-bar { flex: none; height: 1.6rem; }
+  .log-large .rows { flex: none; overflow: visible; }
+}
+
+.mode-mark { flex: none; width: 0.72rem; height: 0.72rem; fill: var(--ink-2); }
+.mode-mark[data-group='voice'] { fill: var(--log-voice); }
+.mode-mark[data-group='cw'] { fill: var(--log-cw); }
+.mode-mark[data-group='digital'] { fill: var(--log-digital); }

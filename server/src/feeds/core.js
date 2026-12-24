@@ -67,6 +67,23 @@ export async function getJson(url, opts) {
   const text = await getText(url, opts);
   try { return JSON.parse(text); } catch { throw new Error('answer was not JSON'); }
 }
+/**
+ * Sends a form and hands back the answer whatever its status: some sources explain
+ * a refusal in the text. What is in the form goes to this address and no other, so
+ * a redirect is an error.
+ */
+export async function postForm(url, fields, { timeout = 25_000 } = {}) {
+  const res = await fetch(url, {
+    method: 'POST', headers: { 'user-agent': CLIENT_NAME, accept: '*/*' }, body: new URLSearchParams(fields),
+    redirect: 'error', signal: AbortSignal.timeout(timeout),
+  });
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > MAX_BYTES) throw new Error('answer too large');
+  // The label may say Latin-1 while names arrive in UTF-8, so go by what fits
+  let text;
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { text = new TextDecoder('windows-1252').decode(buf); }
+  return { status: res.status, text };
+}
 /** Forget the validators, so the next conditional request fetches in full. */
 export const forget = (url) => validators.delete(url);
 

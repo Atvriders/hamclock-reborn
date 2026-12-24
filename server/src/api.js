@@ -1,6 +1,6 @@
 // The screen's own API: what the feeds know, as JSON. The shapes are in
-// src/data/types.ts. Nothing here waits for an outside source, except the two
-// answers that depend on the visitor's place or choice: weather and sun pictures.
+// src/data/types.ts. Nothing here waits for an outside source, except the answers
+// that depend on the visitor: weather, sun pictures and their own logbook.
 import { createHash } from 'node:crypto';
 import { feed, feedStatus, plainError } from './feeds/core.js';
 import './feeds/forecast.js';
@@ -12,11 +12,15 @@ import { sats } from './feeds/sats.js';
 import { weather } from './feeds/weather.js';
 import { reception } from './feeds/reception.js';
 import { lookupCall } from './feeds/dxcc.js';
+import { NoLog, readBook, readLog } from './feeds/qrz.js';
+import { clientIp, createRateLimiter, rateKey } from './visitors.js';
 
 const SOURCES = {
   space, outlook, notices, ratings, aurora, sunImage, contests, dxpeditions, events, nets, netsAhead, spots, sats, weather, reception,
   forecast: () => feed('forecast'),
   status: feedStatus,
+  log: readLog,
+  book: readBook,
 };
 const BUNDLE = ['space', 'outlook', 'notices', 'ratings', 'aurora', 'contests', 'dxpeditions', 'events', 'nets', 'netsAhead'];
 
@@ -37,6 +41,19 @@ export function degrees(value, max) {
 function place(query) {
   const lat = degrees(query.lat, 90), lon = degrees(query.lon, 180);
   return lat === null || lon === null ? null : { lat: Math.round(lat * 10) / 10 + 0, lon: Math.round(lon * 10) / 10 + 0 };
+}
+
+// ── Whose logbook, and which days ────────────────────────────────────────────
+
+const DATE = /^(19|20)\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
+/** What the browser asked for, or null if any of it is odd. Whatever else it sent is left behind. */
+export function logQuestion(body) {
+  const { key, from, to, after = 0 } = body && typeof body === 'object' ? body : {};
+  if (typeof key !== 'string' || !/^[A-Za-z0-9-]{8,64}$/.test(key)) return null;
+  if (from === undefined && to === undefined) return { key };
+  const dates = [from, to].every((d) => typeof d === 'string' && DATE.test(d)) && from <= to;
+  return dates && Number.isSafeInteger(after) && after >= 0 ? { key, from, to, after } : null;
 }
 
 // ── When something breaks ───────────────────────────────────────────────────
@@ -109,8 +126,14 @@ function shared(read, { bundle = false } = {}) {
   };
 }
 
-/** @param {object} replace  stand-ins for any of SOURCES (tests, or a server kept off the network) */
-export function mountApi(app, replace = {}) {
+/** How often one visitor may have QRZ asked, how many wrong keys they may try, and how much all of them together, per hour. */
+const LOG_LIMITS = { asks: 900, wrong: 20, everybody: 12_000 };
+
+/**
+ * @param {object} replace  stand-ins for any of SOURCES (tests, or a server kept off the network)
+ * @param {object} limits   see LOG_LIMITS
+ */
+export function mountApi(app, replace = {}, limits = {}) {
   const from = { ...SOURCES, ...replace };
   const get = (path, handler) => app.get(`/api/v2/${path}`, guarded(`/api/v2/${path}`, handler));
 
@@ -142,6 +165,37 @@ export function mountApi(app, replace = {}) {
     res.set({ 'Content-Type': picture.type || 'image/jpeg', 'Cache-Control': 'public, max-age=600' }).send(picture.buf);
   });
 
+  // The operator's own logbook. The key arrives in the body, where no log of addresses sees it.
+  const { asks, wrong, everybody } = { ...LOG_LIMITS, ...limits };
+  const often = createRateLimiter({ perHour: asks, maxKeys: 5_000 }), total = createRateLimiter({ perHour: everybody, maxKeys: 1 });
+  const mistakes = createRateLimiter({ perHour: wrong, maxKeys: 5_000 }), shut = new Map(); // visitor -> until when
+  const mine = (path, read) => app.post(`/api/v2/${path}`, guarded(`/api/v2/${path}`, async (req, res) => {
+    const no = (status, error, seconds) => void res.status(status).set(seconds ? { 'Retry-After': String(seconds) } : {}).json({ error });
+    res.set('Cache-Control', 'no-store');
+    // Only for our own page: another site has no business with a visitor's logbook
+    if (['cross-site', 'same-site'].includes(req.get('Sec-Fetch-Site'))) return no(403, 'This address is only for the page itself.');
+    const question = logQuestion(req.body), who = rateKey(clientIp(req)), now = Date.now();
+    if (!question || (path === 'log' && !question.from)) return no(400, 'That is not a logbook key as QRZ gives them.');
+    const closed = Math.ceil(((shut.get(who) ?? 0) - now) / 1000), mayAsk = closed > 0 ? { allowed: false, retryAfter: closed } : often(who);
+    if (!mayAsk.allowed) return no(429, closed > 0 ? 'Too many wrong keys. Please try again later.' : 'That was a lot of questions in one hour. Please try again later.', mayAsk.retryAfter);
+    const room = total('all');
+    if (!room.allowed) return no(503, 'Too many people are reading their logs right now. Please try again later.', room.retryAfter);
+    try {
+      res.json(await read(question));
+    } catch (err) {
+      if (!(err instanceof NoLog)) { complain(`/api/v2/${path}`, err); return no(502, `QRZ ${/^[a-z]/.test(plainError(err)) ? plainError(err) : 'gave an odd answer'}.`); }
+      if (err.status === 401) {
+        const again = mistakes(who);
+        if (!again.allowed) { shut.set(who, now + again.retryAfter * 1000); if (shut.size > 5_000) shut.delete(shut.keys().next().value); }
+      }
+      no(err.status, err.message);
+    }
+  }));
+  mine('log', (q) => from.log(q));
+  mine('logbook', (q) => from.book(q));
+
   get('status', (_req, res) => void res.set('Cache-Control', 'no-store').json(from.status()));
   app.use('/api/v2', (_req, res) => void res.status(404).json({ error: 'There is nothing at this address.' }));
+  // A body that is no JSON. Express would print it, and there may be a key in it.
+  app.use('/api/v2', (err, _req, res, _next) => void res.status(err.status >= 400 && err.status < 500 ? err.status : 400).json({ error: 'That could not be read.' }));
 }

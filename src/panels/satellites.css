@@ -28,9 +28,9 @@
 .satellites-bird path { fill: var(--ink); stroke: var(--ground); stroke-width: 1.5; }
 
 /* By daylight a light chart instead of a dark hole in the panel */
-:root[data-theme='day'] .satellites-sky { opacity: 0.16; }
-:root[data-theme='day'] .satellites-star { display: none; }
-:root[data-theme='day'] .satellites-moon { fill: var(--panel); stroke: var(--ink-3); stroke-width: 1.5; }
+:root[data-tone='light'] .satellites-sky { opacity: 0.16; }
+:root[data-tone='light'] .satellites-star { display: none; }
+:root[data-tone='light'] .satellites-moon { fill: var(--panel); stroke: var(--ink-3); stroke-width: 1.5; }
 
 /* ── The pass on the dome, in words ── */
 .satellites-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; }

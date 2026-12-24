@@ -1,5 +1,5 @@
 // Small drawn signs. One stroke weight, round ends, 24-unit grid.
-import type { BriefItem } from '../data/types.ts';
+import type { BriefItem, ModeGroup } from '../data/types.ts';
 import { heading } from '../lib/format.ts';
 
 /** Which way to turn the antenna, readable at a glance. */
@@ -40,6 +40,13 @@ export function Brand() {
     </h1>
   );
 }
+
+/** Voice a disc, CW a diamond, digital a square: the same signs as on the map. */
+export const ModeMark = ({ group }: { group: ModeGroup | null }) => (
+  <svg className="mode-mark" data-group={group ?? 'other'} viewBox="0 0 10 10" aria-hidden>
+    {group === 'cw' ? <path d="M5 .2 9.800 5 5 9.800 .2 5Z" /> : group === 'digital' ? <rect x="1.600" y="1.600" width="6.800" height="6.800" /> : <circle cx="5" cy="5" r="3.800" />}
+  </svg>
+);
 
 /** The openness colours, as a small square with words beside it in a list. */
 export const Reach = ({ level, tip }: { level: number; tip?: string }) => <i className="reach" data-level={level} data-tip={tip} role="img" aria-label={tip ?? ''} />;

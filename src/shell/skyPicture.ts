@@ -2,7 +2,7 @@
 // at the left edge to a day ahead at the right, with the sun and moon where they
 // will really be.
 import type { LatLon } from '../data/types.ts';
-import { darkness, skyColor, css } from '../lib/sky.ts';
+import { css, darkness, natural, skyColor } from '../lib/sky.ts';
 import { sunElevation } from '../lib/sun.ts';
 import { seeded, token } from '../ui/canvas.ts';
 
@@ -50,7 +50,7 @@ export function paintSky(g: CanvasRenderingContext2D, w: number, h: number, s: S
       const t = (n + r()) * slot, x = (t - s.from) / s.msPerPx, up = r(), bright = r(), y = (1 - 0.16 - up * 0.82) * s.horizon;
       const a = darkness(sunElevation(t, s.here.lat, s.here.lon));
       if (a <= 0.05 || x < 0 || x > w) continue;
-      g.fillStyle = `rgb(226 238 240 / ${(a * (0.16 + 0.62 * bright ** 3)).toFixed(3)})`;
+      g.fillStyle = natural('#e2eef0', +(a * (0.16 + 0.62 * bright ** 3)).toFixed(3));
       const size = s.em * (0.045 + 0.06 * bright ** 4);
       g.beginPath(); g.arc(x, y, size, 0, 7); g.fill();
     }
@@ -73,10 +73,10 @@ export function paintSky(g: CanvasRenderingContext2D, w: number, h: number, s: S
   };
   g.lineWidth = 1.5;
   curve((t) => sunElevation(t, s.here.lat, s.here.lon));
-  g.strokeStyle = 'rgb(255 233 178 / 0.5)'; g.stroke();
+  g.strokeStyle = natural('#ffe9b2', 0.5); g.stroke();
   if (s.moon) {
     curve(s.moon);
-    g.strokeStyle = 'rgb(190 220 245 / 0.34)'; g.setLineDash([2, 4]); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = natural('#bedcf5', 0.34); g.setLineDash([2, 4]); g.stroke(); g.setLineDash([]);
   }
 
   // A thin bright seam where the day meets the ground
@@ -90,22 +90,22 @@ export function paintSky(g: CanvasRenderingContext2D, w: number, h: number, s: S
 export function paintSun(g: CanvasRenderingContext2D, x: number, y: number, r: number, elevation: number) {
   const warm = elevation < 8;
   const glow = g.createRadialGradient(x, y, 0, x, y, r * 6);
-  glow.addColorStop(0, warm ? 'rgb(255 196 112 / 0.65)' : 'rgb(255 244 208 / 0.6)');
-  glow.addColorStop(0.25, warm ? 'rgb(255 176 92 / 0.25)' : 'rgb(255 240 200 / 0.22)');
-  glow.addColorStop(1, 'rgb(255 200 120 / 0)');
+  glow.addColorStop(0, warm ? natural('#ffc470', 0.65) : natural('#fff4d0', 0.6));
+  glow.addColorStop(0.25, warm ? natural('#ffb05c', 0.25) : natural('#fff0c8', 0.22));
+  glow.addColorStop(1, natural('#ffc878', 0));
   g.fillStyle = glow;
   g.fillRect(x - r * 6, y - r * 6, r * 12, r * 12);
-  g.fillStyle = warm ? '#ffd28a' : '#fff3cf';
+  g.fillStyle = natural(warm ? '#ffd28a' : '#fff3cf');
   g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
 }
 
 /** The moon with its real phase: 0 new, 0.5 full, lit on the right while it grows. */
 export function paintMoon(g: CanvasRenderingContext2D, x: number, y: number, r: number, phase: number) {
-  g.fillStyle = '#33505c';
+  g.fillStyle = natural('#33505c');
   g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   const lit = (1 - Math.cos(phase * 2 * Math.PI)) / 2, grows = phase < 0.5;
   if (lit < 0.015) return;
-  g.fillStyle = '#e9f1f4';
+  g.fillStyle = natural('#e9f1f4');
   g.beginPath();
   g.arc(x, y, r, -Math.PI / 2, Math.PI / 2, !grows);
   g.ellipse(x, y, r * Math.abs(1 - 2 * lit), r, 0, Math.PI / 2, -Math.PI / 2, grows ? lit < 0.5 : lit >= 0.5);
@@ -114,7 +114,7 @@ export function paintMoon(g: CanvasRenderingContext2D, x: number, y: number, r: 
 
 /** A small tower with a beam antenna, standing where "now" meets the horizon. */
 export function paintStation(g: CanvasRenderingContext2D, x: number, ground: number, em: number) {
-  const h = em * 2.7, w = em * 0.2, shade = '#2b4a52';
+  const h = em * 2.7, w = em * 0.2, shade = token('--chip-raised');
   g.strokeStyle = shade; g.lineCap = 'round'; g.lineJoin = 'round';
   g.lineWidth = Math.max(1.4, em * 0.085);
   const line = (...p: number[]) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); };
@@ -132,6 +132,6 @@ export function paintStation(g: CanvasRenderingContext2D, x: number, ground: num
   g.fillStyle = shade;
   g.beginPath(); g.roundRect(x + em * 0.75, ground - em * 0.72, em * 1.35, em * 0.75, [em * 0.08, em * 0.08, 0, 0]); g.fill();
   g.beginPath(); g.moveTo(x + em * 0.6, ground - em * 0.68); g.lineTo(x + em * 1.42, ground - em * 1.18); g.lineTo(x + em * 2.24, ground - em * 0.68); g.fill();
-  g.fillStyle = '#ffd38a';
+  g.fillStyle = natural('#ffd38a');
   g.fillRect(x + em * 1.25, ground - em * 0.5, em * 0.22, em * 0.24);
 }

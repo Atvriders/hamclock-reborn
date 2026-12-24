@@ -1,0 +1,29 @@
+/* ── Picking a theme ── */
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: 0.55rem; }
+.theme { display: grid; gap: 0.2rem; font-size: 0.78rem; line-height: 1.25; text-align: center; color: var(--ink-2); border-radius: 0.5rem; }
+.theme:hover { color: var(--ink); }
+.theme[aria-pressed='true'] { color: var(--ink); font-weight: 650; }
+.theme > span:first-child { border-radius: 0.45rem; box-shadow: 0 0 0 1px var(--line-2); }
+.theme:hover > span:first-child { box-shadow: 0 0 0 1px var(--ink-2); }
+.theme[aria-pressed='true'] > span:first-child { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--gold); }
+.sample { display: grid; grid-template-rows: 1fr 1.25rem; height: 3.5rem; overflow: hidden; border-radius: 0.45rem; background: var(--ground); }
+.sample i { font-style: normal; display: flex; align-items: center; min-width: 0; }
+.sample-map { position: relative; background: linear-gradient(100deg, var(--sea-day) 40%, var(--sea-night) 74%); }
+.sample-map b { position: absolute; background: var(--land-day); border-radius: 46% 54% 60% 40% / 55% 40% 60% 45%; left: 14%; top: 18%; width: 26%; height: 48%; }
+.sample-map b + b { left: 60%; top: 34%; width: 24%; height: 42%; opacity: 0.4; }
+.sample-map u { position: absolute; left: 26%; top: 34%; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 1.5px var(--ground); }
+.sample-panel { gap: 0.16rem; padding: 0 0.35rem; background: var(--panel); }
+.sample-panel b { font: 650 0.78rem/1 var(--display); color: var(--ink); margin-right: auto; }
+.sample-panel u { width: 0.55rem; height: 0.55rem; border-radius: 0.12rem; }
+.sample-panel u[data-level='2'] { background: var(--open-2); }
+.sample-panel u[data-level='3'] { background: var(--open-3); }
+.sample-panel u[data-level='4'] { background: var(--open-4); }
+/* Following the sun: day and night, cut across */
+.sample-two { position: relative; display: block; }
+.sample-two .sample + .sample { position: absolute; inset: 0; clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); }
+
+.log-key .pair { margin: 0; }
+.sheet form.log-key { margin: 0; gap: 0; }
+.log-set .say, .log-set .chips { margin-top: 0.5rem; }
+.log-set .say { min-height: 0; }
+.sheet .bad { color: var(--coral); }

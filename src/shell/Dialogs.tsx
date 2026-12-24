@@ -6,10 +6,15 @@ import { BANDS } from '../lib/bands.ts';
 import { gridToLatLon, latLonToGrid } from '../lib/geo.ts';
 import { ago } from '../lib/format.ts';
 import { PANELS } from '../panels/index.ts';
+import { LogSettings } from './LogSettings.tsx';
+import { ThemePicker } from './ThemePicker.tsx';
+import { BannerSettings } from './BannerSettings.tsx';
+import { Failsafe } from './Failsafe.tsx';
+import './settings.css';
 
 export function Dialogs() {
   const dialog = useApp((s) => s.dialog);
-  return dialog === 'setup' ? <Setup /> : dialog === 'settings' ? <SettingsDialog /> : null;
+  return dialog === 'setup' ? <Setup /> : dialog ? <SettingsDialog first={dialog === 'log' ? '#qrz-key' : undefined} /> : null;
 }
 
 function Sheet({ title, children, className = '', first }: { title: string; children: ReactNode; className?: string; /** what the keyboard starts on, instead of the close button */ first?: string }) {
@@ -108,29 +113,33 @@ function PickMany<T extends string>({ name, hint, value, options, onChange }: { 
   );
 }
 
-function SettingsDialog() {
+function SettingsDialog({ first }: { first?: string }) {
   const s = useSettings(), set = useApp((a) => a.set), show = useApp((a) => a.show), station = useApp((a) => a.station);
   const [watch, setWatch] = useState(s.watch.join(', '));
   const move = (p: PanelId, by: number) => { const o = [...s.order], i = o.indexOf(p), j = i + by; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; set({ order: o }); };
   return (
-    <Sheet title="Settings" className="settings">
+    <Sheet title="Settings" className="settings" first={first}>
       <div className="settings-cols">
         <section>
           <fieldset><legend>Station</legend>
             <p className="pair"><span><b>{station?.call || 'No callsign'}</b> {station?.grid ?? `guessing ${NOWHERE.grid} from your time zone`}</span><button type="button" className="quiet" onClick={() => show('setup')}>Change</button></p>
           </fieldset>
+          <LogSettings />
           <PickMany name="Bands you can use" hint="The brief and the map leave out the rest." value={s.bands} onChange={(bands) => set({ bands })} options={BANDS.map((b) => [b.id, String(b.metres)])} />
           <PickMany<ModeGroup> name="Modes you use" hint="The brief only suggests what you can work." value={s.modes} onChange={(modes) => set({ modes })} options={[['voice', 'Voice'], ['cw', 'CW'], ['digital', 'Digital']]} />
           <fieldset><legend>Watch for</legend>
             <textarea rows={2} value={watch} spellCheck={false} placeholder="3Y0K, VP8, Bouvet" onChange={(e) => setWatch(e.target.value)} onBlur={() => set({ watch: watch.split(/[\s,;]+(?=\S)/) })} aria-label="Callsigns, prefixes or places to watch for" />
             <p className="hint">Callsigns, prefixes or places. A match goes to the top of the brief and the DX list.</p>
           </fieldset>
-          <Pick name="Colours" k="theme" options={[['night', 'Dark'], ['day', 'Light'], ['sun', 'Follow the sun']]} />
           <Pick name="Units" k="units" options={[['metric', 'Kilometres'], ['imperial', 'Miles']]} />
           <Pick name="Times" k="timeMode" options={[['utc', 'UTC'], ['local', 'Local']]} />
           <fieldset><legend>Text size</legend>
             <span className="pair"><input type="range" min={0.75} max={1.5} step={0.05} value={s.text} aria-label="Text size" onChange={(e) => set({ text: Number(e.target.value) })} /><output>{Math.round(s.text * 100)}%</output></span>
           </fieldset>
+        </section>
+        <section>
+          <ThemePicker />
+          <Failsafe name="The banner"><BannerSettings /></Failsafe>
         </section>
         <section>
           <fieldset><legend>Panels</legend>
@@ -146,6 +155,10 @@ function SettingsDialog() {
                   </li>
                 );
               })}
+              <li data-off={s.hidden.includes('log') || undefined}>
+                <label><input type="checkbox" checked={!s.hidden.includes('log')} onChange={() => set({ hidden: s.hidden.includes('log') ? s.hidden.filter((h) => h !== 'log') : [...s.hidden, 'log'] })} /> {PANELS.log.title}</label>
+                <span className="hint">a tab, no place of its own</span>
+              </li>
             </ol>
             <button type="button" className="link" onClick={() => set({ order: DEFAULTS.order, hidden: [] })}>Put the panels back as they were</button>
           </fieldset>
@@ -183,10 +196,11 @@ function Sources() {
         </ul>
         <p className="hint">
           Asked for when needed: weather from <Home to="https://open-meteo.com/">Open-Meteo</Home> and the <Home to="https://www.weather.gov/">National Weather Service</Home>, pictures of the sun
-          from <Home to="https://sdo.gsfc.nasa.gov/">NASA’s SDO</Home>, callsigns from <Home to="https://callook.info/">callook.info</Home> and <Home to="https://hamdb.org/">HamDB</Home>.
+          from <Home to="https://sdo.gsfc.nasa.gov/">NASA’s SDO</Home>, callsigns from <Home to="https://callook.info/">callook.info</Home> and <Home to="https://hamdb.org/">HamDB</Home>,
+          and your own log, if you connect it, from <Home to="https://logbook.qrz.com/">QRZ</Home>.
           Coastlines and city lights are from <Home to="https://www.naturalearthdata.com/">Natural Earth</Home>.
         </p>
-        <p className="hint">All of it is public and free, most of it run by volunteers.</p>
+        <p className="hint">Apart from your log all of it is public and free, most of it run by volunteers.</p>
         <p className="hint">Something wrong, or is one of these yours and HamHQ asks too often? Write to us on <Home to="https://github.com/Atvriders/hamhq/issues">GitHub</Home>, where the source code is too.</p>
       </fieldset>
     </section>

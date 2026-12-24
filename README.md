@@ -12,6 +12,10 @@ Which bands are open from your station right now, and where to point the antenna
 |---|---|
 | ![The same screen in light colours with a round map: every direction from the middle is a beam heading](docs/screen-light.webp) | <img src="docs/screen-phone.webp" alt="The phone version: clock, sky, map and list in one column" width="240"> |
 
+| Your own log on the map, with a banner |
+|---|
+| ![The stone age colours: a banner with a callsign carved into a slab, lines on the map from the station to every contact, and the newest contacts in a list](docs/screen-log.webp) |
+
 ## What it shows
 
 **The day ahead, across the top.** The clock flows into a drawing of the next 24 hours of sky over your station, with sunrise, sunset and flags for what is coming. Below it runs the best band to a place you choose, hour by hour. Drag along it and the whole screen moves to that time: the map, the bands, the night side of the Earth.
@@ -43,11 +47,15 @@ Which bands are open from your station right now, and where to point the antenna
 | Moon | Is it a day for moon bounce? |
 | Sun | What is coming round the edge of the sun? |
 
+**Your own log.** Connect your logbook at QRZ.com, and a tab next to "Next 24 hours" lists your newest contacts while the map shows where they were: a line to every station, in its own colour and shape for voice, CW and digital, for one band or all. A contact logged anywhere appears about two minutes later. Opened large, it counts stations, countries and confirmations, and every contact can be searched. See [Connecting your QRZ logbook](#connecting-your-qrz-logbook).
+
 ### It fits the screen
 
 - The layout is worked out for the window it is in. A bigger screen gets larger type *and* more panels, each column is filled from top to bottom, and on a phone it becomes one column.
 - Panels that don't fit share a place and take turns, and wait while you are looking at one. Click a panel's name to open it large, with everything it knows.
-- In the settings: the order of the panels and which ones you want, your bands and modes, calls and places to watch for, dark or light colours (or following the sun), miles or kilometres, UTC or local time, text size.
+- In the settings: the order of the panels and which ones you want, your bands and modes, calls and places to watch for, miles or kilometres, UTC or local time, text size.
+- **Eleven sets of colours**, among them Black for OLED screens, Red light for a dark shack or an observatory, Outdoors for bright sun, the Amber and Green screens of old terminals, Neon and Stone age. Or light by day and dark by night, following the sun.
+- **A banner across the top**, if you want one: your callsign and a line of your own in one of five drawn scenes, or your own picture.
 
 ### How far to trust it
 
@@ -59,7 +67,19 @@ Which bands are open from your station right now, and where to point the antenna
 
 The page loads nothing from anywhere but its own server: no trackers, no outside fonts, no map tiles. Your station is stored in your browser. For the weather and for reception reports the page tells its server where you are; the server rounds that to about 10 km, uses it for that one answer and doesn't log it. The weather services see the rounded place, but not who asked.
 
+The key to your QRZ logbook and your banner picture are stored in your browser too. The key goes to the server with every question about your log; the server passes it on to QRZ, and neither keeps nor logs the key or the contacts. The picture never leaves the browser.
+
 ---
+
+## Connecting your QRZ logbook
+
+1. QRZ lets other programs read a logbook only with a paid subscription, XML or higher. That is their rule, not ours.
+2. Get the API key of your logbook as [QRZ describes](https://www.qrz.com/docs/logbook30/api). It looks like `1A2B-3C4D-5E6F-7A8B`.
+3. In HamHQ, open the tab **My log** and click **Connect your QRZ logbook**, or find "Your logbook at QRZ" in the settings. Paste the key.
+
+The key would also allow changes to your log, so treat it like a password. HamHQ only ever reads: its server knows two questions, "which contacts" and "how many". On a screen that others use, "Disconnect" in the settings removes the key from that browser.
+
+A contact is drawn at the place your log has for it. When there is none, the line goes to the middle of the state or country, and its distance has a ~.
 
 ## Installation
 
@@ -366,6 +386,8 @@ The page's own data, as JSON. A source is asked once for everybody, on its own t
 | `GET /api/v2/weather?lat=&lon=` | Weather, official warnings (USA) and tropo conditions for a place |
 | `GET /api/v2/country?call=` | The country a callsign belongs to |
 | `GET /api/v2/sun/:kind` | Latest picture of the sun: `0193`, `0171`, `0304`, `HMIB` or `HMIIC` |
+| `POST /api/v2/log` | Contacts from the QRZ logbook whose key is in the question, as JSON: `{ "key", "from", "to", "after" }`. Nothing is kept |
+| `POST /api/v2/logbook` | The callsign and the totals of that logbook: `{ "key" }` |
 | `GET /api/v2/status` | Every source, when it last answered, and what is wrong with it if anything is |
 
 The addresses of version 1 still work, with the same fields:
@@ -433,7 +455,7 @@ personally identifying data.
 
 ## Data Sources
 
-All free, no API keys, and most of them run by volunteers. Thank you.
+All free, no API keys, and most of them run by volunteers. Thank you. The one exception is your own log, if you connect it.
 
 | Source | Data | Asked |
 |--------|------|-------|
@@ -451,6 +473,7 @@ All free, no API keys, and most of them run by volunteers. Thank you.
 | [NASA SDO](https://sdo.gsfc.nasa.gov/), and [LMSAL](https://sdowww.lmsal.com/) while NASA's server is down | Pictures of the sun | when someone looks |
 | [Open-Meteo](https://open-meteo.com/), [National Weather Service](https://www.weather.gov/) | Weather and warnings | when someone looks |
 | [callook.info](https://callook.info/), [HamDB.org](https://hamdb.org/) | Callsign to grid square | when a callsign is entered |
+| [QRZ.com](https://logbook.qrz.com/) | Your own log, with your own key | 2 min while it is on the screen, only if you connect it |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coastlines, city lights | built in |
 
 ## Tech Stack
@@ -491,6 +514,10 @@ npm test           # Node 24; the tests in server/ also run on Node 20
 **Docker DNS issues:**
 - The backend container uses explicit DNS servers (`8.8.8.8`, `1.1.1.1`)
 - Check `docker logs hamhq-backend` for DNS errors
+
+**My log stays empty, or QRZ turns the key away:**
+- The panel says what QRZ answered. "Doesn't know this key": copy it again, or make a new one at QRZ. "Only with a paid subscription": QRZ opens a logbook to other programs only with XML or higher.
+- The log shows the last 90 days unless you choose another period, in the settings or in the large view.
 
 **The grid square is wrong:**
 - The lookup uses the address you registered with the FCC (callook.info) or HamDB.org

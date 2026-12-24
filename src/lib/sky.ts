@@ -10,6 +10,14 @@ const hex = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2),
 const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
+// In a theme with only one colour the sky has that colour too, as light and as dark as the real one
+let tint: RGB | null = null;
+/** `white` is what white turns into; #ffffff leaves nature as it is. */
+export const dye = (white: string) => { tint = /^#(?!f{6})[0-9a-f]{6}$/i.test(white) ? hex(white) : null; };
+export const dyed = (c: RGB): RGB => { if (!tint) return c; const l = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; return [tint[0] * l, tint[1] * l, tint[2] * l]; };
+/** A colour of something in the sky, the same in every theme that has more than one. */
+export const natural = (h: string, alpha = 1): string => css(dyed(hex(h)), alpha);
+
 // sun elevation, colour at the horizon, about a third of the way up, at the top
 const STOPS: [number, RGB, RGB, RGB][] = ([
   [-18, '#0b2029', '#081922', '#06131b'],
@@ -30,7 +38,7 @@ export function skyColor(elevation: number, up: number): RGB {
   const [e0, a0, b0, c0] = STOPS[i], [e1, a1, b1, c1] = STOPS[i + 1];
   const t = Math.max(0, Math.min(1, (elevation - e0) / (e1 - e0)));
   const low = mix(a0, a1, t), mid = mix(b0, b1, t), top = mix(c0, c1, t);
-  return up < 0.3 ? mix(low, mid, smooth(up / 0.3)) : mix(mid, top, smooth((up - 0.3) / 0.7));
+  return dyed(up < 0.3 ? mix(low, mid, smooth(up / 0.3)) : mix(mid, top, smooth((up - 0.3) / 0.7)));
 }
 
 /** 0 in full daylight, 1 once the sky is dark: for stars, city lights, shading. */

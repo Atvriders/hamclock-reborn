@@ -22,7 +22,7 @@ the next day, from *their* station. Three rules decide most arguments:
 sources ──> server/src/feeds/*  ──>  /api/v2/*  ──>  src/data/*  ──>  src/lib/*  ──>  the screen
             asks each source         JSON, the       fetches,        the maths,      src/shell   frame, sky, dialogs
             once for everybody,      shapes in       shares and      no clock,       src/map     the world
-            keeps the last answer    data/types.ts   dates it        no network      src/panels  eighteen panels
+            keeps the last answer    data/types.ts   dates it        no network      src/panels  eighteen panels, the log
 ```
 
 - **`src/data/types.ts`** is the contract between server and screen. Its comments
@@ -67,6 +67,26 @@ export const thing = () => feed('thing'); // { data, at, freshMs, error, source 
 Add the new part to `types.ts`, to `api.js`, and to the source table in the
 README. Answers that depend on where the visitor is (`weather.js`) use
 `defineKeyed`, which shares and limits them.
+
+### The operator's own log
+
+`feeds/qrz.js` is no feed: it belongs to one visitor, who sends the key to their
+QRZ logbook along with every question. The key can do anything to that log, so:
+
+- It comes in the body of a POST, never in an address, and appears in no log line,
+  no error message and no file. Contacts aren't kept either.
+- The server knows two questions, `FETCH` and `STATUS`. No code path sends another,
+  and `qrz.test.js` checks that.
+- `visitors.js` limits how often one address may ask, more strictly after wrong keys,
+  so that nobody can use the server to try keys out.
+- `NoLog` carries a sentence for the reader. 401 and 403 mean that asking again is
+  pointless, and the page stops until there is another key.
+
+The page (`data/log.ts`) asks only while the log can be seen: the chosen period once,
+newest year first, then every two minutes only for what came after the newest known
+contact, and all of it again once an hour, because contacts are corrected and deleted
+too. We had no subscription to test against. The parser follows QRZ's description and
+one real refusal, takes several spellings, and turns what it doesn't know into `null`.
 
 ### Addresses
 
@@ -141,6 +161,17 @@ share a place and take turns. `SPECS` holds each panel's smallest and comfortabl
 size. On phones, and in windows too small for the whole picture, everything is on
 one long page.
 
+**The log** (`panels/Log.tsx`) has no place of its own. Its name stands next to
+"Next 24 hours", or next to another panel in the middle when that one is hidden, and
+it never takes turns: while it is in front the map belongs to it, and shows contacts
+(`map/paintLog.ts`) instead of what is open.
+
+**Banner** (`shell/Banner.tsx`). Off until asked for. `shell/scenes.ts` draws it for any
+width, in hundredths of its height, and leaves out what would stand behind the words.
+Its height is taken from the stage: at most 15 % of a monitor, 20 % of a phone. An operator's
+own picture is made smaller in the browser (`shell/ownPicture.ts`) until it fits what a
+browser will keep, and stays there.
+
 **Map** (`map/`). Drawn on canvas with d3-geo from coastlines that come with the
 page. `paint.ts` draws the sea, night, aurora, reach and marks, `coverage.ts` works
 out where the chosen band should reach, `RegionLabels.tsx` finds room for the names.
@@ -180,12 +211,21 @@ to `PanelId` in `types.ts`, to `SPECS` in the solver and to `panels/index.ts`.
 
 ### Look
 
-Colours come only from `styles/tokens.css`, which has a dark and a light set. Green
-means open, in four steps; gold is attention (rare, watched, the sun); coral is
-trouble; sky blue is the moon and satellites. Text wears text colours, and colour is
-never the only sign of anything. Saira for figures and names people scan for,
+Colours come only from `styles/tokens.css`, which has one block per theme. The "open"
+colour has four steps, green in most themes; gold is attention (rare, watched, the
+sun); coral is trouble; sky blue is the moon and satellites. Text wears text colours,
+and colour is never the only sign of anything: a contact is a disc for voice, a diamond
+for CW and a square for digital. Saira for figures and names people scan for,
 Atkinson Hyperlegible Next for sentences. Charts have one value axis, a tooltip with
 exact figures, and a sentence for people who can't see them.
+
+A new theme is a line in `lib/themes.ts` and a block in `tokens.css`; the settings, the
+map and the drawings follow by themselves. `themes.test.ts` then checks that every name
+is there, that words can be read, that the steps go one way, and that the three kinds of
+contact can be told apart by colour-blind eyes. What is the same for all light or all
+dark themes hangs on `data-tone`. Themes of a single colour set `--tint`: skies are mixed
+with it (`dye` in `lib/sky.ts`), photographs are turned grey and multiplied by it. So
+never write a colour into a stylesheet or a drawing; only the scenes of the banner may.
 
 The name at the top is `Brand` in `ui/marks.tsx`. Its second H is two masts with the
 sun coming up between them, and `public/icon.svg` is that same H. The two PNG icons
@@ -197,4 +237,4 @@ are the same drawing with more room around it, because phones crop them round.
 `node:test`, pass `now` in instead of reading the clock, and must hold in any time
 zone and on any date. Fixtures in `server/test/fixtures/` are real answers cut down
 to the smallest piece that still proves the point. Looks can't be tested that way:
-open the page at a few sizes, dark and light, before calling a change done.
+open the page at a few sizes, dark, light and in one colour, before calling a change done.

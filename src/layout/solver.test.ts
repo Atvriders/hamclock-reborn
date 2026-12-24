@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_ORDER, GAP, rootSize, solve, SPECS, type Layout, type Rect } from './solver.ts';
+import { bannerRoom, DEFAULT_ORDER, GAP, rootSize, solve, SPECS, type Layout, type Rect } from './solver.ts';
 import type { PanelId } from '../data/types.ts';
 
 const ALL: PanelId[] = ['map', ...DEFAULT_ORDER];
@@ -82,4 +82,22 @@ test('type size follows the window', () => {
   assert.equal(rootSize(390, 844), 16);
   assert.ok(rootSize(1366, 768) >= 13);
   assert.equal(rootSize(1920, 1080, 1.25), 20);
+});
+
+test('a banner never costs the one-screen layout, and gets what it asks for on ordinary screens', () => {
+  const rooms = (w: number, h: number) => { const rem = rootSize(w, h), W = w / rem - 1.25, H = h / rem - HEADER - 1.5; return { W, H, wanted: [5, 6.5, 8.5].map((r) => Math.min(r, (0.15 * h) / rem)) }; };
+  for (let w = 900; w <= 2600; w += 61) for (let h = 560; h <= 1500; h += 47) {
+    const { W, H, wanted } = rooms(w, h), whole = solve(W, H, ALL).mode !== 'scroll';
+    for (const want of wanted) {
+      const got = bannerRoom(want, W, H, ALL);
+      if (!whole) { assert.equal(got, want, `${w}x${h}`); continue; }
+      assert.ok(got === 0 || (got >= 2.5 && got <= want), `${w}x${h}: ${got}`);
+      assert.notEqual(solve(W, H - got, ALL).mode, 'scroll', `${w}x${h}: ${got}`);
+    }
+  }
+  // A browser on a small laptop: lower than asked. Lower still, and there is nothing to spare
+  { const { W, H, wanted } = rooms(1366, 650), got = bannerRoom(wanted[1], W, H, ALL); assert.ok(got >= 4 && got < wanted[1], String(got)); }
+  { const { W, H, wanted } = rooms(1280, 600); assert.equal(bannerRoom(wanted[1], W, H, ALL), 0); }
+  for (const [w, h] of [[1366, 768], [1440, 900], [1600, 900], [1920, 1080], [2560, 1440], [3840, 2160], [1080, 1920]]) { const { W, H, wanted } = rooms(w, h); assert.deepEqual(wanted.map((r) => bannerRoom(r, W, H, ALL)), wanted, `${w}x${h}`); }
+  assert.equal(bannerRoom(0, 100, 50, ALL), 0);
 });

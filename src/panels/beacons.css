@@ -56,7 +56,7 @@ button.beacons-row:hover { background: var(--raised); }
 .beacons-line .beacons-dir { font-size: 0.86rem; padding-right: 0.5rem; }
 .beacons-cell { font: 520 0.82rem/1.2rem var(--display); font-variant-numeric: tabular-nums; text-align: center; border-radius: 2px; color: var(--ink-3); background: color-mix(in srgb, var(--raised) 62%, transparent); }
 .beacons-cell[data-level='1'] { background: var(--open-1); color: var(--ink); }
-.beacons-cell[data-level='2'] { background: var(--open-2); color: #fff; }
+.beacons-cell[data-level='2'] { background: var(--open-2); color: var(--on-open-2); }
 .beacons-cell[data-now] { box-shadow: 0 0 0 2px var(--gold); }
 button.beacons-line:hover, .beacons-line[aria-pressed='true'] { background: var(--raised); }
 @container (max-width: 44rem) { .beacons-big { display: block; } .beacons-line { grid-template-columns: 3.8rem minmax(0, 1fr) repeat(5, 2.4rem); } .beacons-line > :nth-child(3) { display: none; } }
